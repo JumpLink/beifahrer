@@ -93,7 +93,52 @@ function shellPage(deeper: (target: Hit, shell: Hit) => Hit | null, targetShadow
   return target;
 }
 
+// A fixed header covers the target whenever the page was last scrolled with one of `bad` blocks.
+function headerPage(initiallyCovered: boolean, bad: Array<'nearest' | 'center'>) {
+  const el = fake();
+  const header: Hit = { tagName: 'HEADER', textContent: 'App bar', contains: () => false };
+  const scrolls: string[] = [];
+  let restored = 0;
+  let covered = initiallyCovered;
+  el.scrollIntoView = (o) => {
+    scrolls.push(o.block);
+    covered = bad.includes(o.block);
+  };
+  el.getRootNode = () => ({ elementFromPoint: () => (covered ? header : el) });
+  const env = { saveScroll: () => () => void restored++ };
+  return { el, scrolls, env, restored: () => restored };
+}
+
 export default async () => {
+  await describe('planClick scrolling', async () => {
+    await it('does not scroll an element that is in view and reachable', async () => {
+      const page = headerPage(false, []);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.scrolls.length).toBe(0);
+      expect(page.restored()).toBe(0);
+    });
+
+    await it('tries nearest first when the target is covered where it is', async () => {
+      const page = headerPage(true, ['center']);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.scrolls).toStrictEqual(['nearest']);
+    });
+
+    await it('falls back to center when nearest leaves it under a fixed header', async () => {
+      const page = headerPage(true, ['nearest']);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.scrolls).toStrictEqual(['nearest', 'center']);
+    });
+
+    await it('restores the scroll and names the cover when no position shows it uncovered', async () => {
+      const page = headerPage(true, ['nearest', 'center']);
+      const plan = planClick(page.el, VIEW, page.env);
+      expect(plan.ok).toBe(false);
+      if (!plan.ok) expect(plan.message.includes('<header> "App bar"')).toBe(true);
+      expect(page.restored()).toBe(1);
+    });
+  });
+
   await describe('planClick across shadow trees', async () => {
     await it('is not covered when the document hit is a shell and the target is slotted into it', async () => {
       const plan = planClick(

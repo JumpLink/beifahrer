@@ -166,6 +166,11 @@ const FIXTURE = `<!doctype html><html><head><title>Beifahrer fixture</title></he
 <beifahrer-tabbable tabindex="0">Tabbable action</beifahrer-tabbable>
 <!-- A page shell with an open root that slots the page's content, and a button host whose label
      reaches its one native <button tabindex=0> through a slot (a design-system layout). -->
+<!-- A fixed app bar over the top-right corner: a button that sits under it is really covered, and a
+     button far down the page must still be reachable without ending up under the bar. -->
+<div id="app-bar" style="position:fixed;top:0;right:0;width:220px;height:36px;z-index:50;background:#ddd">App bar</div>
+<button id="under-bar" style="position:fixed;top:4px;right:10px;z-index:10">Under bar</button>
+<button id="far-action" style="margin-top:2400px;display:block" onclick="document.getElementById('far-clicks').textContent='far-clicks:1'">Far action</button><span id="far-clicks">far-clicks:0</span>
 <beifahrer-shell><beifahrer-slot-button id="slot-save">Save draft</beifahrer-slot-button><beifahrer-slot-button disabled aria-disabled="true">Publish now</beifahrer-slot-button><span id="slot-clicks">slot-clicks:0</span></beifahrer-shell>
 <!-- Issue #30: one frame on the page's own origin (127.0.0.1, like the page) and one on another
      (localhost — the same server, a different origin). The second is the negative case:
@@ -3006,6 +3011,28 @@ async function shadowDom(browser, client, allowed) {
       !/covered/.test(slotClick.text) &&
       /slot-clicks:1/.test(await outputOf(client, allowed)),
     slotClick.text.slice(0, 300),
+  );
+  const far = await tool(client, 'page_find', { tabId: allowed.tabId, role: 'button', name: 'Far action' });
+  const farRef = far.error ? null : JSON.parse(far.text).matches[0]?.ref;
+  const farClick = farRef
+    ? await tool(client, 'page_click', { tabId: allowed.tabId, ref: farRef })
+    : { error: true, text: 'no ref' };
+  check(
+    browser,
+    'a button far down the page is scrolled to and clicked, not reported covered by the fixed bar',
+    !farClick.error && /far-clicks:1/.test(await outputOf(client, allowed)),
+    farClick.text.slice(0, 300),
+  );
+  const under = await tool(client, 'page_find', { tabId: allowed.tabId, role: 'button', name: 'Under bar' });
+  const underRef = under.error ? null : JSON.parse(under.text).matches[0]?.ref;
+  const underClick = underRef
+    ? await tool(client, 'page_click', { tabId: allowed.tabId, ref: underRef })
+    : { error: true, text: 'no ref' };
+  check(
+    browser,
+    'a button really under the fixed bar is still reported covered, naming the bar',
+    !!underClick.error && /covered by <div#app-bar>/.test(underClick.text),
+    underClick.text.slice(0, 300),
   );
   const disabledHost = await tool(client, 'page_find', {
     tabId: allowed.tabId,

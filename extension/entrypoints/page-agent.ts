@@ -340,6 +340,24 @@ function interruptibleSleep(ms: number, token: number): Promise<void> {
   });
 }
 
+/** Scroll offsets of the window and of every ancestor (through slots and shadow hosts); the returned function puts them back. */
+function saveScroll(el: Element): () => void {
+  const saved: Array<{ node: Element; left: number; top: number }> = [];
+  let node: Element | null = el;
+  for (let depth = 0; node && depth < 256; depth++) {
+    saved.push({ node, left: node.scrollLeft, top: node.scrollTop });
+    const host: Element | undefined = (node.getRootNode() as ShadowRoot).host;
+    node = node.assignedSlot ?? node.parentElement ?? host ?? null;
+  }
+  const { scrollX, scrollY } = window;
+  return () => {
+    for (const s of saved)
+      if (s.node.scrollTop !== s.top || s.node.scrollLeft !== s.left)
+        s.node.scrollTo({ left: s.left, top: s.top, behavior: 'instant' });
+    window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+  };
+}
+
 function refOf(el: Element): string {
   const s = state();
   let id = s.ids.get(el);
@@ -1361,7 +1379,11 @@ function click(ref: string, fallback = false): PageResponse {
     target.click();
     return { ok: true, data: { ref } };
   }
-  const plan = planClick(target, { width: window.innerWidth, height: window.innerHeight });
+  const plan = planClick(
+    target,
+    { width: window.innerWidth, height: window.innerHeight },
+    { saveScroll: () => saveScroll(target) },
+  );
   if (!plan.ok) return { ok: false, code: 'failed', message: `${ref}: ${plan.message}` };
   target.focus?.();
   pointerClick(target, plan, (type, at) => {

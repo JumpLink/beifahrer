@@ -36,7 +36,11 @@ export interface ClickElement extends Hit {
   closest(selector: string): unknown;
   checkVisibility?(options: { checkOpacity: boolean; checkVisibilityCSS: boolean }): boolean;
   getBoundingClientRect(): Rect;
-  scrollIntoView(options: { block: 'center'; inline: 'center'; behavior: 'instant' }): void;
+  scrollIntoView(options: {
+    block: 'center' | 'nearest';
+    inline: 'center' | 'nearest';
+    behavior: 'instant';
+  }): void;
   getRootNode(): unknown;
 }
 
@@ -93,23 +97,15 @@ function reachesTarget(hit: Hit, target: Hit): boolean {
   return false;
 }
 
-export function planClick(el: ClickElement, view: { width: number; height: number }): ClickPlan {
-  if (!el.isConnected)
-    return { ok: false, message: 'the element is no longer in the page — outline the page again' };
-  if (el.matches(':disabled')) return { ok: false, message: 'the element is disabled' };
-  if (el.closest('[inert]'))
-    return { ok: false, message: 'the element is inside an inert region and cannot be clicked' };
-  if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
-    return { ok: false, message: 'the element is not visible (hidden, transparent or not rendered)' };
-  let rect = el.getBoundingClientRect();
-  if (!inside(view, rect)) {
-    el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
-    rect = el.getBoundingClientRect();
-  }
-  if (rect.width <= 0 || rect.height <= 0)
-    return { ok: false, message: 'the element has no size on the page' };
-  if (!inside(view, rect))
-    return { ok: false, message: 'the element is outside the visible area even after scrolling to it' };
+/** Lets the caller undo the scrolling a plan did: window and every scrollable ancestor, shadow roots included. */
+export interface ClickEnv {
+  saveScroll(): () => void;
+}
+
+type Probe = { ok: true; x: number; y: number; hit: Hit | null } | { ok: false; message: string };
+
+/** Hit-test the centre of `rect`: what would a pointer there reach? */
+function probe(el: ClickElement, rect: Rect): Probe {
   const x = rect.x + rect.width / 2;
   const y = rect.y + rect.height / 2;
   const root = el.getRootNode() as { elementFromPoint?(x: number, y: number): Hit | null };
@@ -124,6 +120,51 @@ export function planClick(el: ClickElement, view: { width: number; height: numbe
   // A hit inside the target's own shadow root is the target as far as the caller is concerned: events
   // go to the host, and its fallback test looks at the host, not at the native button it wraps.
   return { ok: true, x, y, hit: composed && hit && !el.contains(hit) ? el : hit };
+}
+
+const hasSize = (r: Rect): boolean => r.width > 0 && r.height > 0;
+
+export function planClick(
+  el: ClickElement,
+  view: { width: number; height: number },
+  env?: ClickEnv,
+): ClickPlan {
+  if (!el.isConnected)
+    return { ok: false, message: 'the element is no longer in the page — outline the page again' };
+  if (el.matches(':disabled')) return { ok: false, message: 'the element is disabled' };
+  if (el.closest('[inert]'))
+    return { ok: false, message: 'the element is inside an inert region and cannot be clicked' };
+  if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+    return { ok: false, message: 'the element is not visible (hidden, transparent or not rendered)' };
+  let rect = el.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0)
+    return { ok: false, message: 'the element has no size on the page' };
+  // Where it already is, in view and reachable, nothing is scrolled: a person would just click, and a
+  // scroll can move a sticky bar under a fixed header that the page never shows together.
+  let failure: string | null = null;
+  if (inside(view, rect)) {
+    const here = probe(el, rect);
+    if (here.ok) return here;
+    failure = here.message;
+  }
+  // 'nearest' moves the least; 'center' is the fallback. If neither shows it uncovered, put the page
+  // back where the person left it, so a refused click leaves no trace.
+  const restore = env?.saveScroll();
+  let moved = false;
+  for (const block of ['nearest', 'center'] as const) {
+    el.scrollIntoView({ block, inline: block, behavior: 'instant' });
+    moved = true;
+    rect = el.getBoundingClientRect();
+    if (!hasSize(rect) || !inside(view, rect)) continue;
+    const there = probe(el, rect);
+    if (there.ok) return there;
+    failure ??= there.message;
+  }
+  if (moved) restore?.();
+  return {
+    ok: false,
+    message: failure ?? 'the element is outside the visible area even after scrolling to it',
+  };
 }
 
 /** The events a pointer sends before and for a click, as plain descriptions the caller turns into events. */
