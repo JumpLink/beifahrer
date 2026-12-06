@@ -1,15 +1,15 @@
 {
   "lockfileVersion": 4,
   "requested": [
-    "@gjsify/cli@0.64.59",
-    "@gjsify/site@0.64.59",
-    "@gjsify/adwaita-app@0.64.59",
-    "@gjsify/adwaita-core@0.64.59",
-    "@gjsify/distribution@0.64.59",
-    "@gjsify/mcp@0.64.59",
-    "@gjsify/node-gi@0.64.59",
-    "@gjsify/utils@0.64.59",
-    "@gjsify/ws@0.64.59",
+    "@gjsify/cli@0.64.65",
+    "@gjsify/site@0.64.65",
+    "@gjsify/adwaita-app@0.64.65",
+    "@gjsify/adwaita-core@0.64.65",
+    "@gjsify/distribution@0.64.65",
+    "@gjsify/mcp@0.64.65",
+    "@gjsify/node-gi@0.64.65",
+    "@gjsify/utils@0.64.65",
+    "@gjsify/ws@0.64.65",
     "@modelcontextprotocol/sdk@^1.30.1",
     "ws@^8.21.3",
     "yargs@^18.2.0",
@@ -21,10 +21,10 @@
     "@girs/gtk-4.0@5.4.0",
     "@girs/xdp-1.0@5.4.0",
     "@girs/xdpgtk4-1.0@5.4.0",
-    "@gjsify/node-globals@0.64.59",
-    "@gjsify/rolldown-native@0.64.59",
-    "@gjsify/runtime@0.64.59",
-    "@gjsify/unit@0.64.59",
+    "@gjsify/node-globals@0.64.65",
+    "@gjsify/rolldown-native@0.64.65",
+    "@gjsify/runtime@0.64.65",
+    "@gjsify/unit@0.64.65",
     "@types/node@^26.6.2",
     "@types/ws@^8.18.1",
     "@types/yargs@^17.0.35",
@@ -32,12 +32,12 @@
     "oxlint@^1.85.0",
     "qrcode-generator@2.0.4",
     "typescript@^6.0.3",
-    "@gjsify/node-runtime-darwin-arm64@0.64.59",
-    "@gjsify/node-runtime-darwin-x64@0.64.59",
-    "@gjsify/node-runtime-win32-x64@0.64.59",
-    "@gjsify/adwaita-icons@0.64.59",
-    "@gjsify/adwaita-web@0.64.59",
-    "@gjsify/app-settings@0.64.59",
+    "@gjsify/node-runtime-darwin-arm64@0.64.65",
+    "@gjsify/node-runtime-darwin-x64@0.64.65",
+    "@gjsify/node-runtime-win32-x64@0.64.65",
+    "@gjsify/adwaita-icons@0.64.65",
+    "@gjsify/adwaita-web@0.64.65",
+    "@gjsify/app-settings@0.64.65",
     "@wxt-dev/browser@^0.3.0",
     "jsqr@1.4.0",
     "@girs/gdkpixbuf-2.0@5.4.0",
@@ -676,65 +676,65 @@
       }
     },
     "node_modules/@gjsify/abort-controller": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/abort-controller/-/abort-controller-0.64.59.tgz",
-      "integrity": "sha512-DQqiAWoXkua1ZzqcZt4zufrQBFFJPGjtwCbBb3aPwe3jK+JYBENA2Tihk0nF3BOJtHPv2a+vMiNS6VsP25IZkw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/abort-controller/-/abort-controller-0.64.65.tgz",
+      "integrity": "sha512-yA6+ylqqpHWlbts/0yeg7McQ0gsjLOBrTtblY6h63jJVQUzhNdGfOV9wEbwfKJPnmrMRapIwctQ1ovmSTQf9qw==",
       "dependencies": {
-        "@gjsify/dom-events": "0.64.59"
+        "@gjsify/dom-events": "0.64.65"
       }
     },
     "node_modules/@gjsify/adwaita-app": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-app/-/adwaita-app-0.64.59.tgz",
-      "integrity": "sha512-PreRreE7hUUGwKtumaTGY5zaP4gyZWfAAhmRe8gWp8FD3/3S3gNLJnttWAZUz10tNoNTdalqXeSKswEmFv7Zyg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-app/-/adwaita-app-0.64.65.tgz",
+      "integrity": "sha512-JSgzUMxfpnZukwqokLhUMBdp+qAhk2brwBTHB16lKTMd7LFV8LVKWF15Qwz/xa1U+xoAHRSBiqNXqE2A/DgrXg==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/adw-1": "5.4.0",
         "@girs/gdk-4.0": "5.4.0",
         "@girs/gio-2.0": "5.4.0",
         "@girs/gtk-4.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/devtools": "0.64.59",
+        "@gjsify/devtools": "0.64.65",
         "@girs/gobject-2.0": "5.4.0",
-        "@gjsify/adwaita-core": "0.64.59"
+        "@gjsify/adwaita-core": "0.64.65"
       },
       "optionalDependencies": {
-        "@gjsify/gtk-quartz-native": "0.64.59"
+        "@gjsify/gtk-quartz-native": "0.64.65"
       }
     },
     "node_modules/@gjsify/adwaita-core": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-core/-/adwaita-core-0.64.59.tgz",
-      "integrity": "sha512-ife9/K17+K/AT/lCmHX/Ah9VDVr/rPYvlh9KLl6QZGa0Hb6jh37QorO8QiQ2/VT1QfElqfUUyUehnmcKzprC4w=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-core/-/adwaita-core-0.64.65.tgz",
+      "integrity": "sha512-SdjIaMLO3ZBEly9JejXTt6qgclbkKS9Z+UuQeO5J3WImZs6f/Y1iAFKYsZde4COFMSmzOfFnoO5DaTG+6vAhSQ=="
     },
     "node_modules/@gjsify/adwaita-fonts": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-fonts/-/adwaita-fonts-0.64.59.tgz",
-      "integrity": "sha512-4XLbP2P/P4umfYbzZnnV0jeDi6M9abehACuC5tQstkKU7LIymSxsyRFSjKmKuVfE1oVz4pBKjrnthpufbq/iJg=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-fonts/-/adwaita-fonts-0.64.65.tgz",
+      "integrity": "sha512-R1/i4T2BjKf7xGtqZF+NlG9S0V5iQ15vugEUqXFmcoATQ9dSKrxiKO8xzYxkiOnOGY5QDACRPlYQ9osqkWU2yQ=="
     },
     "node_modules/@gjsify/adwaita-icons": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-icons/-/adwaita-icons-0.64.59.tgz",
-      "integrity": "sha512-rov+WNBG8AYTkeWcvQieYX/gl+CW3zskSfJ6P/ZMTdNWc97NFSK/a3pRUzfW0op2QqH4hPUYJkWPlIHTbHNrYQ=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-icons/-/adwaita-icons-0.64.65.tgz",
+      "integrity": "sha512-TdEpMB5xXOxnbHZ5QJ/7N4pImMXdpyhpNY5+ytzco8kehF1pXhsj6QR0azkX35REMIEZKKAApt4yn+cYDqjLMA=="
     },
     "node_modules/@gjsify/adwaita-web": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-web/-/adwaita-web-0.64.59.tgz",
-      "integrity": "sha512-/vrDIT+KyTDqencA5QN8jsjg1PkLMdQr88Nb2SnT/nkjX+neLyxGM1fspHu1G5m1/0Scd66YW6id6tlscywRcQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/adwaita-web/-/adwaita-web-0.64.65.tgz",
+      "integrity": "sha512-dTs7V8Odz7CDwnPjmEf/+L48zgCfkezq+7RycJAp5QWtDZvu1/l7vjRJuPAbLquqD62l6iaGa88ye88bi18eiA==",
       "dependencies": {
         "@codemirror/view": "^6.43.4",
         "@lezer/highlight": "^1.2.3",
         "@codemirror/state": "^6.7.0",
         "@codemirror/commands": "^6.10.4",
         "@codemirror/language": "^6.12.4",
-        "@gjsify/adwaita-core": "0.64.59",
-        "@gjsify/adwaita-fonts": "0.64.59",
-        "@gjsify/adwaita-icons": "0.64.59",
-        "@gjsify/gtksource-core": "0.64.59"
+        "@gjsify/adwaita-core": "0.64.65",
+        "@gjsify/adwaita-fonts": "0.64.65",
+        "@gjsify/adwaita-icons": "0.64.65",
+        "@gjsify/gtksource-core": "0.64.65"
       },
       "peerDependencies": {
-        "@gjsify/app-settings": "0.64.59"
+        "@gjsify/app-settings": "0.64.65"
       },
       "peerDependenciesMeta": {
         "@gjsify/app-settings": {
@@ -743,11 +743,11 @@
       }
     },
     "node_modules/@gjsify/app-settings": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/app-settings/-/app-settings-0.64.59.tgz",
-      "integrity": "sha512-qq8gzsygoB+XoYX3zeJsqXHWXGgXz0d0lFJcvwyqHE6/6bVNBwrPvp5slnvaMDunaO6dvpxbnFyRSZY24NL6Kw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/app-settings/-/app-settings-0.64.65.tgz",
+      "integrity": "sha512-8bh49+m+w41ezqqYehi052xk5qah3Ug+ydi0BDsBohidXvBIeG0fMC9cqdYIbn4ScTgnANryBvBatAc75uddwA==",
       "dependencies": {
-        "@gjsify/adwaita-core": "0.64.59"
+        "@gjsify/adwaita-core": "0.64.65"
       },
       "peerDependencies": {
         "@nativescript/core": "*"
@@ -759,22 +759,22 @@
       }
     },
     "node_modules/@gjsify/assert": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/assert/-/assert-0.64.59.tgz",
-      "integrity": "sha512-Cg46kfm7B5AiOFvu38XWYEovfyyhZ9cpEtNVXs5XylB1lSj//NDX7tnsc2pSSq0uUuWsUx2r3kIy7pKsVNPRMA=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/assert/-/assert-0.64.65.tgz",
+      "integrity": "sha512-n7gb6PsgM6dWjhsJKQ6NrNMadmzPoFy7/K1xJxGsCyoi5mlzsoXO/nc1Pand0qpcDESKm/Bzu/M3x5xHjmKldQ=="
     },
     "node_modules/@gjsify/async_hooks": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/async_hooks/-/async_hooks-0.64.59.tgz",
-      "integrity": "sha512-Fr7IPsiCisnz2eKnqdYj2kzgVwvJGRV8WVm/6gL0/ffb9Nd6qYOO8VFBQBxhOaVn5ERXQqtEDHNhxSj6/Cil3g==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/async_hooks/-/async_hooks-0.64.65.tgz",
+      "integrity": "sha512-Yr9MIOm4QedcAOcMJStFUTADSZitPFZlRhPvU2ENU8YWArCf6bVCZY1BCg9f3wYKRjIa7yPXOXdzpp5VajvsiQ==",
       "dependencies": {
-        "@gjsify/events": "0.64.59"
+        "@gjsify/events": "0.64.65"
       }
     },
     "node_modules/@gjsify/blueprint": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/blueprint/-/blueprint-0.64.59.tgz",
-      "integrity": "sha512-dXIEdxEK1FCTBa8wcXjUQfMWqBfxOVFIU0hydc252RSuSEEh/LRReZ6CowBmSEFn0bJs1TzsdDI6fg5smfgk8Q==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/blueprint/-/blueprint-0.64.65.tgz",
+      "integrity": "sha512-yBBvk5O+QGShhcqyjebe5xTYI/Cz70jfgjlgeqUbTCWBgTrLdyiNFtzFx1CctLsQ+zo2NQ+BlvvF528YQyw1eQ==",
       "dependencies": {
         "@girs/adw-1": "5.4.0",
         "@girs/gdk-4.0": "5.4.0",
@@ -788,17 +788,17 @@
       }
     },
     "node_modules/@gjsify/buffer": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/buffer/-/buffer-0.64.59.tgz",
-      "integrity": "sha512-QrZCEXjY7MZn2+tJrU459s0r7/k1VMmDKQ7sZJJj75Yb0JSZrfA3IUlL2vkCGTQi2ImB1hiJsODTcOuLqONOxQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/buffer/-/buffer-0.64.65.tgz",
+      "integrity": "sha512-D7KqBBi6mgdERezZm8YDBBUTQR445VrpD1WOvGc9Q96yfRuhpH6Em0ijlIHTX4Gwijk0ESGn5sF7TNdvX8/xWw==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59"
+        "@gjsify/utils": "0.64.65"
       }
     },
     "node_modules/@gjsify/canvas2d-core": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/canvas2d-core/-/canvas2d-core-0.64.59.tgz",
-      "integrity": "sha512-wNOS86T/sZQ1byEhcegbkfb4TOiiImGxT58SyezcipbR+3RI8TxUhf3ihIA/ho+wvza6vAf90wt78nJ8xTMTNA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/canvas2d-core/-/canvas2d-core-0.64.65.tgz",
+      "integrity": "sha512-rpXsuxufZxKegAqK6drmdDp/V35/rJ0//ZaxRd109+HlUpVrbEozxUbtAOV3tOThaIIKYXmXoRgR/WyYX5zsIQ==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gdk-4.0": "5.4.0",
@@ -811,50 +811,50 @@
       }
     },
     "node_modules/@gjsify/child_process": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/child_process/-/child_process-0.64.59.tgz",
-      "integrity": "sha512-r7+uE+UZ4C8oJtCnZ6Whs0amly/nb1mR3oOqITI1yN1o12UXJOqhfCmychvnsQJ6pl19YkYXFjEdopK0LTSmRg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/child_process/-/child_process-0.64.65.tgz",
+      "integrity": "sha512-6fvpMMf2avva3BsrOSymWX2nP/PNk33KYBJ1nA+quf0da1drBrcnT20ugm3icUCuZACfPFGvc4E0VrfsCFl1pw==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/sab-native": "0.64.59",
-        "@gjsify/ipc-channel": "0.64.59"
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/sab-native": "0.64.65",
+        "@gjsify/ipc-channel": "0.64.65"
       }
     },
     "node_modules/@gjsify/cli": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/cli/-/cli-0.64.59.tgz",
-      "integrity": "sha512-c0G1ln1ZdJ6bhb8mIhuG+D9atie8hWvxYbaDEIhSWfiOUlTa65er6qKBhQRjA/60zqDa6vqLsq2gWMEo/+5kSA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/cli/-/cli-0.64.65.tgz",
+      "integrity": "sha512-iOZmOORxnwptm0ztoSO3vSelIS39SYsG7JhCJql9NRPC58P3DYh4hgDPUZCIARbzxrsjz9/GFbbjeFB35Z3fxg==",
       "dependencies": {
         "acorn": "^8.17.0",
         "yargs": "^18.0.0",
         "rolldown": "^1.1.4",
         "pkg-types": "^2.3.1",
-        "@gjsify/tar": "0.64.59",
-        "@gjsify/tsc": "0.64.59",
+        "@gjsify/tar": "0.64.65",
+        "@gjsify/tsc": "0.64.65",
         "cosmiconfig": "^9.0.2",
         "get-tsconfig": "^4.14.0",
-        "@gjsify/utils": "0.64.59",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/semver": "0.64.59",
-        "@gjsify/blueprint": "0.64.59",
-        "@gjsify/workspace": "0.64.59",
-        "@gjsify/create-app": "0.64.59",
-        "@gjsify/resolve-npm": "0.64.59",
-        "@gjsify/node-globals": "0.64.59",
-        "@gjsify/npm-registry": "0.64.59",
-        "@gjsify/web-polyfills": "0.64.59",
-        "@gjsify/node-polyfills": "0.64.59",
-        "@gjsify/rolldown-plugin-pnp": "0.64.59",
-        "@gjsify/vite-plugin-blueprint": "0.64.59",
-        "@gjsify/rolldown-plugin-gjsify": "0.64.59"
+        "@gjsify/utils": "0.64.65",
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/semver": "0.64.65",
+        "@gjsify/blueprint": "0.64.65",
+        "@gjsify/workspace": "0.64.65",
+        "@gjsify/create-app": "0.64.65",
+        "@gjsify/resolve-npm": "0.64.65",
+        "@gjsify/node-globals": "0.64.65",
+        "@gjsify/npm-registry": "0.64.65",
+        "@gjsify/web-polyfills": "0.64.65",
+        "@gjsify/node-polyfills": "0.64.65",
+        "@gjsify/rolldown-plugin-pnp": "0.64.65",
+        "@gjsify/vite-plugin-blueprint": "0.64.65",
+        "@gjsify/rolldown-plugin-gjsify": "0.64.65"
       },
       "peerDependencies": {
-        "@gjsify/oxfmt-native": "0.64.59",
-        "@gjsify/rolldown-native": "0.64.59"
+        "@gjsify/oxfmt-native": "0.64.65",
+        "@gjsify/rolldown-native": "0.64.65"
       },
       "peerDependenciesMeta": {
         "@gjsify/oxfmt-native": {
@@ -869,62 +869,62 @@
       }
     },
     "node_modules/@gjsify/cluster": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/cluster/-/cluster-0.64.59.tgz",
-      "integrity": "sha512-IMkHV8AHqwFqRoiePwboYgIUHbgjSX/62te6Ja48tGaY3Thh0zFXVIH5bS6ctee6qg6mBvQ7ITa8g4ecB1l9lw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/cluster/-/cluster-0.64.65.tgz",
+      "integrity": "sha512-YuqzB4W0WRYJW26mcbUYRWnrULXHX9hyN3XMMs9k1HjRLN/a+T5oQ+01k8vwa0R5bLmhKsDLGtlszXH2p4X1+g==",
       "dependencies": {
-        "@gjsify/events": "0.64.59"
+        "@gjsify/events": "0.64.65"
       }
     },
     "node_modules/@gjsify/compression-streams": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/compression-streams/-/compression-streams-0.64.59.tgz",
-      "integrity": "sha512-PVL8SrbzlfFCfiJRJFcaSH5bvR20092ULUFhtJJaAEeXXFwCi4ePgoD334rItUdCZ6P+1HExgg0v7UxywQxtuw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/compression-streams/-/compression-streams-0.64.65.tgz",
+      "integrity": "sha512-3pUh/65ox+m4mtqK8TJomzCtrugZRsIbq1y78rhoAdiF0aBcxWIGixRw9Vo4F/esnfQdPmGcMrRkKR7sFQbjkw==",
       "dependencies": {
-        "@gjsify/web-streams": "0.64.59"
+        "@gjsify/web-streams": "0.64.65"
       }
     },
     "node_modules/@gjsify/console": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/console/-/console-0.64.59.tgz",
-      "integrity": "sha512-WhNyu1uI2+Z1doOgf6Za9QJyHngqxAqXiLtTYSYXjhb7Hf/alyfLH+qBR29wsZ6TUKWFnF8Z1IKNTifp2RFeyA=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/console/-/console-0.64.65.tgz",
+      "integrity": "sha512-GtXB6RV7hAIBUwM3cV5Do91RcxxpI1vxi7k7gSqCcFeoysZB7eKBY9LC8sw2Y7riD+wBpk8brgZ6e10L8CIg5g=="
     },
     "node_modules/@gjsify/constants": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/constants/-/constants-0.64.59.tgz",
-      "integrity": "sha512-fwX/SEy8BXqBXr9n6uTOOE1t+oURuNkqFMQL+iJP3EepgEttTElFOZmQgXli3xHH0pcAlXD5TSERpAX85Xm0qA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/constants/-/constants-0.64.65.tgz",
+      "integrity": "sha512-3WzJ5BWSzH7Sc/gDYMsnC4fQS4ybmhgiR4oMmP7CG//Rs9WD2l2cTzplORnSJyv+fzRKM+3yjPrj11gsjA5kyQ==",
       "dependencies": {
-        "@gjsify/fs": "0.64.59",
-        "@gjsify/os": "0.64.59",
-        "@gjsify/crypto": "0.64.59"
+        "@gjsify/fs": "0.64.65",
+        "@gjsify/os": "0.64.65",
+        "@gjsify/crypto": "0.64.65"
       }
     },
     "node_modules/@gjsify/create-app": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/create-app/-/create-app-0.64.59.tgz",
-      "integrity": "sha512-Pmr1wP9N/7m3/idUc1pZey1GCe4Rs+WgHVHhgFbySuwRglCqxEAsfyHcPiushMSZBsnMi8896O6MJKRJdmeFmA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/create-app/-/create-app-0.64.65.tgz",
+      "integrity": "sha512-zZWxDUYaAiTfhN4VKm+lVgbHYPIh76Psvg4v4x2cjWY8WeXuAXA9SwHFveOrvnc2xmGFtXMSQ4PWVmZRtuQMdg==",
       "dependencies": {
         "yargs": "^18.0.0"
       },
       "bin": "./lib/index.js"
     },
     "node_modules/@gjsify/crypto": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/crypto/-/crypto-0.64.59.tgz",
-      "integrity": "sha512-rgIx71pqOgQcyZ0UEo27stOdWlbXWDp1gM10sgcXL0SRc++U+K2nHoCr2aJG44MaBgVre+9BIkIdK8gT0iXyXQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/crypto/-/crypto-0.64.65.tgz",
+      "integrity": "sha512-XvwOtMph3LnkvMbEiQLkRDCe9rQ5z/StRor0iPRjJmR3wQITL8af5aKerdjBCH9NACdwOlXXx1Ie9bzOey2IbQ==",
       "dependencies": {
         "@noble/curves": "^2.4.0",
         "@noble/hashes": "^2.4.0",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/stream": "0.64.59",
-        "@gjsify/webcrypto": "0.64.59"
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/stream": "0.64.65",
+        "@gjsify/webcrypto": "0.64.65"
       }
     },
     "node_modules/@gjsify/devtools": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/devtools/-/devtools-0.64.59.tgz",
-      "integrity": "sha512-rwtHZnUPrCpsBuwUZk8ujs97C/EOHNxEtX8HrhRWDBA6K/sUlJX1r3YaPGkmHCZPCOdExmIslyqI4124xDoG8g==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/devtools/-/devtools-0.64.65.tgz",
+      "integrity": "sha512-1M9gKcV7dcJAy786A+znqSke2Vr2yV8TJIh0tfDRP2WEiJEhDH+cx1370dskPMJlioYrMlgf3NBCXy7RDWKv5g==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/adw-1": "5.4.0",
@@ -934,174 +934,174 @@
         "@girs/glib-2.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0",
         "@girs/graphene-1.0": "5.4.0",
-        "@gjsify/devtools-protocol": "0.64.59"
+        "@gjsify/devtools-protocol": "0.64.65"
       }
     },
     "node_modules/@gjsify/devtools-protocol": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/devtools-protocol/-/devtools-protocol-0.64.59.tgz",
-      "integrity": "sha512-uxycwpheq72mYNtgNQskFYI76aPeqVGKicoe+cQUEPUAXsjyVUEIiW7rejfwPcjepjSjQGHclX+U/6RioyarGA=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/devtools-protocol/-/devtools-protocol-0.64.65.tgz",
+      "integrity": "sha512-1wfMaUbCuE4VpRzO1h29w67KS9AAwSa078UWyqI4sW5tGlcIV9EAncee0HAcGie2oZFz7ZCM4HLoxL5EUTa2yQ=="
     },
     "node_modules/@gjsify/dgram": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/dgram/-/dgram-0.64.59.tgz",
-      "integrity": "sha512-1FZ9zsn3mHzlIevhSskn8LCURUe0Ks7ekP4/gQphEuVXp/zYDZcm6GgYY0oKFu/vfnEd1NP0Clxl1BJBJoX9YQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/dgram/-/dgram-0.64.65.tgz",
+      "integrity": "sha512-pa0SjA4jzXSIRf2Go4jafJD80XSiGSIWk5qWeBGPXHlBjBaGTTF/OLgOkWkT/TAWfn53WjvfHl09Ug0fRM0QQA==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/events": "0.64.59"
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/events": "0.64.65"
       }
     },
     "node_modules/@gjsify/diagnostics_channel": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/diagnostics_channel/-/diagnostics_channel-0.64.59.tgz",
-      "integrity": "sha512-HwUZFFN1e06xQIGEwivpxQPSxEMD6JbXdcXgmzy9PykqFiRWdKQRMtReQMyhczxsNCOvdAQ+EsuwZHDPSbEWsg=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/diagnostics_channel/-/diagnostics_channel-0.64.65.tgz",
+      "integrity": "sha512-QEvib1ja2X8RRmqv7r6dNZ2lcKSUbQtfU9o8DiyjIU4i3MZ7TthLQ2NamBFOBj9aJW3r24C+6FLO0GsUbX83KA=="
     },
     "node_modules/@gjsify/distribution": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/distribution/-/distribution-0.64.59.tgz",
-      "integrity": "sha512-RqYklJSpWnUgGI+fy2pwNJvR1ZjLao54b218hcnHM2HPBZzeHdB51W6A9q7xCwyiEN5X2e0aqDZP2MxJTOO9Sw=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/distribution/-/distribution-0.64.65.tgz",
+      "integrity": "sha512-0fKlxW0jv1UBYX5KC5p+EFTZhTBhDXOoGTL7jLYy+5JFjQ9qhuKeU6FjgLNEpRqLSz67p6S26jHpAxfn2IB+hw=="
     },
     "node_modules/@gjsify/dns": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/dns/-/dns-0.64.59.tgz",
-      "integrity": "sha512-a9OyiOVqj+irvmab3uPYwQgFGNCvA886fQSqs9dhp26pNcKth7Kgd464/wwiOmCv7Q7aZEBASW52IxDdiUE14g==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/dns/-/dns-0.64.65.tgz",
+      "integrity": "sha512-7R+ehTLUksW+XwiymfDy3KY6XPlUq0flPKq1kNfLMHIe/LszXYGF0WHTorsr1MkQlfiFmsEPaKmMBrmYXDmQMw==",
       "dependencies": {
-        "@gjsify/net": "0.64.59",
+        "@gjsify/net": "0.64.65",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/dom-elements": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/dom-elements/-/dom-elements-0.64.59.tgz",
-      "integrity": "sha512-y1yOLI89D6TQeQcH3NhES2xFMfH/ylpj+yV3Ud3hC+S6xSKCxqE4+q63LCnJZHI2Fil9OofTqqRSKqlPAZr/jA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/dom-elements/-/dom-elements-0.64.65.tgz",
+      "integrity": "sha512-Gpi6mDvt0yVHNBH7AquuQiHcHG9pNsUfsxHKbXIQLMO2nfqnw6mQjavvF8ujMLgKFK3cFsGcUk57NuxGMw6z1A==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gst-1.0": "5.4.0",
-        "@gjsify/fetch": "0.64.59",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/fetch": "0.64.65",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/domparser": "0.64.59",
-        "@gjsify/dom-events": "0.64.59",
+        "@gjsify/domparser": "0.64.65",
+        "@gjsify/dom-events": "0.64.65",
         "@girs/gdkpixbuf-2.0": "5.4.0",
-        "@gjsify/node-globals": "0.64.59",
-        "@gjsify/canvas2d-core": "0.64.59",
-        "@gjsify/abort-controller": "0.64.59"
+        "@gjsify/node-globals": "0.64.65",
+        "@gjsify/canvas2d-core": "0.64.65",
+        "@gjsify/abort-controller": "0.64.65"
       }
     },
     "node_modules/@gjsify/dom-events": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/dom-events/-/dom-events-0.64.59.tgz",
-      "integrity": "sha512-W+eMwacBZyej46oL0PuqaLNgorHcACyQLpcV8okvnAJs0vcmFaR56WOS6+LijSbZ/3AMRnMBWMydQsDb+oiRRg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/dom-events/-/dom-events-0.64.65.tgz",
+      "integrity": "sha512-Zh+UVQz9j0d1t7OGFMS1KpswmfAw9NhQgG+PDCFWaP9j+ZPgKPR4fwSYV0JtX0aDLbVzdAfJ1vVAycotZi8k2g==",
       "dependencies": {
-        "@gjsify/dom-exception": "0.64.59"
+        "@gjsify/dom-exception": "0.64.65"
       }
     },
     "node_modules/@gjsify/dom-exception": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/dom-exception/-/dom-exception-0.64.59.tgz",
-      "integrity": "sha512-4b+qVwR9gcu/3TQrjP34F7mFg/vSyC0/0m+mLTNiw5Y8tog0anGXGlIr5S+a65XN4xrxKILPhaXY/vzTl6FD9g=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/dom-exception/-/dom-exception-0.64.65.tgz",
+      "integrity": "sha512-tWeFxnkKwgth1+76y+YGQoN/leVgDQ6QtYJmW2InyXtl5qVy9MjpUtROc7c9G3UEwnT5cq5Fj7VX1xok5i0z6A=="
     },
     "node_modules/@gjsify/domain": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/domain/-/domain-0.64.59.tgz",
-      "integrity": "sha512-x0obUER2JnXW9Rag4GBj1/n0fZJXEJTcjAPevnxVlV6pCVbU30DGI/QCg9djzdsfWpUujGjMV2zkq0q8VQKfeA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/domain/-/domain-0.64.65.tgz",
+      "integrity": "sha512-QzqhwHJsmYhuz5mtc9L6JHz2aDkwMOs1TT+zJ7jPmuA1vLOijkHNT7vA/GOOD1xc2C6SEKK6+bL6KneV5INj7w==",
       "dependencies": {
-        "@gjsify/events": "0.64.59"
+        "@gjsify/events": "0.64.65"
       }
     },
     "node_modules/@gjsify/domparser": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/domparser/-/domparser-0.64.59.tgz",
-      "integrity": "sha512-vPCZviyaEoiO0OhaN84Ckxdlwzi1VjM0CVASUM759AGaUprsu7YW1chK2KzWJAhReI90nyTJyCZH/GVnKHaD1A=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/domparser/-/domparser-0.64.65.tgz",
+      "integrity": "sha512-FM4ds3D0rklbQ1PNBchbtuF96uzk2dXomJC/K+cq7bK5ivxH4VEm9zLKYjSFq47zscmrvDcjLNQZ/om1GGY0yA=="
     },
     "node_modules/@gjsify/events": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/events/-/events-0.64.59.tgz",
-      "integrity": "sha512-pUFjiHNuJfTNGRbMV+v+WrSVbRS10ho4K1WqtZwz+ZU2VNLmf16isegN6zM1DcX1IUjmI7a4CenKEzefvWL8rA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/events/-/events-0.64.65.tgz",
+      "integrity": "sha512-aHHRnGUV423OV2eZ8ssQaLyCh/aE4pjp6yny1dlD0/DOQyLJBJHzj6RSwZ1A+QuOXPz+jVLZ1WZe7si70uYzKw==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59"
+        "@gjsify/utils": "0.64.65"
       }
     },
     "node_modules/@gjsify/eventsource": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/eventsource/-/eventsource-0.64.59.tgz",
-      "integrity": "sha512-HwCRmDaLs5w/8+USN07Uq8bP1Fs23JNxp5OB/YuonDESyHjZhYKNkQhbNSgsv4EDLfxVxSthZfEeDzZ48GWy5Q==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/eventsource/-/eventsource-0.64.65.tgz",
+      "integrity": "sha512-23mz9GF3XuCHcLoa+kgGc6IITnIzXKVZL88zgkj+5PZCKDaYhAfaifwFKUdsHcRCMB7AV2mGThb2Xc/KuxN1EA==",
       "dependencies": {
-        "@gjsify/dom-events": "0.64.59",
-        "@gjsify/web-streams": "0.64.59"
+        "@gjsify/dom-events": "0.64.65",
+        "@gjsify/web-streams": "0.64.65"
       }
     },
     "node_modules/@gjsify/fetch": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/fetch/-/fetch-0.64.59.tgz",
-      "integrity": "sha512-dDB/INI1RiRkHxqNOM8bE5qHhjwv4Xkq4+xHN6/iJs6s1WdmUjB40xFO6OktGO0RAy5lKEa+w0+OsoJaGr4T8A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/fetch/-/fetch-0.64.65.tgz",
+      "integrity": "sha512-5KQ/TIXpZpg5jxVWox2GKVBf54XIf/MrxxCnn0r+gBe6if+TxiG8dthwOyArEGkAw1S5+6QVD8Pc0G1HAAuDLw==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
-        "@gjsify/url": "0.64.59",
-        "@gjsify/http": "0.64.59",
+        "@gjsify/url": "0.64.65",
+        "@gjsify/http": "0.64.65",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/soup-3.0": "5.4.0",
-        "@gjsify/formdata": "0.64.59",
-        "@gjsify/dom-events": "0.64.59"
+        "@gjsify/formdata": "0.64.65",
+        "@gjsify/dom-events": "0.64.65"
       }
     },
     "node_modules/@gjsify/formdata": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/formdata/-/formdata-0.64.59.tgz",
-      "integrity": "sha512-dQpDdLcAWtmpO8ibdCp2W90l8sV1oMadT4G+9bw+KwpwH38bFxsUx0mROjGbyE26KDXryVuarCarRbpajzREYA=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/formdata/-/formdata-0.64.65.tgz",
+      "integrity": "sha512-lxKag1AIDAqPLj/vn+HrRHNpwJ6Ue06slF8rcuR3j/mnEByK5WUl1TCvEQdcL+UxyPX6yWNwso3ul5OBH2wzeA=="
     },
     "node_modules/@gjsify/fs": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/fs/-/fs-0.64.59.tgz",
-      "integrity": "sha512-Z/h391T9a+8xMhe3R4+iV3SqvOOMaDlnqSUo+/uj71DOVIUiOFFFK3twNRGXb68y5J3n+W9ZwubYFXf95M4FvA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/fs/-/fs-0.64.65.tgz",
+      "integrity": "sha512-hYIhhIP38SaWfyXx6KM+KJUfcloEN30sMqwd6KHRZQbpmT9GIy5qpS6JspRGDOKfYkCFhUWTAHJi4rYwtBLLmQ==",
       "dependencies": {
-        "@gjsify/url": "0.64.59",
+        "@gjsify/url": "0.64.65",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/stream": "0.64.59",
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/stream": "0.64.65",
         "@girs/giounix-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/gamepad": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gamepad/-/gamepad-0.64.59.tgz",
-      "integrity": "sha512-7M75ghT74/W4MLci1vlfC/l+/8DelibLu0wkx2hkFKX2vHTvWEH05/sLXmLI460i/waEZw5qlQzgarpprDD8Xw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gamepad/-/gamepad-0.64.65.tgz",
+      "integrity": "sha512-QTBeQGc+0KcL4gIlHhw5qNEMCGPBvroub15NrhxcREoMryN0Cag70ZEr+tcK/dHTki7Q6k/8dWWr5VxURD4Q6A==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59",
-        "@gjsify/dom-events": "0.64.59",
-        "@gjsify/node-globals": "0.64.59"
+        "@gjsify/utils": "0.64.65",
+        "@gjsify/dom-events": "0.64.65",
+        "@gjsify/node-globals": "0.64.65"
       },
       "optionalDependencies": {
-        "@gjsify/gamepad-native": "0.64.59"
+        "@gjsify/gamepad-native": "0.64.65"
       }
     },
     "node_modules/@gjsify/gamepad-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native/-/gamepad-native-0.64.59.tgz",
-      "integrity": "sha512-w2xUAOOHMz4ZOLB++nl++W24NJi7gDHCjfayo/QsoVlrOR9zxn3iu6G/NJZTDbztMgSB3lJmFERGoLwKeD5Ztw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native/-/gamepad-native-0.64.65.tgz",
+      "integrity": "sha512-uG+RggGN9AjlpuolvRqApzeCKOgmlRBbEVOUcR+rHEcD/foUCfxbdMF3fi8YAODWu5aBqyfA8DR75QbP5RvJuQ==",
       "optionalDependencies": {
-        "@gjsify/gamepad-native-linux-x64": "0.64.59",
-        "@gjsify/gamepad-native-win32-x64": "0.64.59",
-        "@gjsify/gamepad-native-darwin-x64": "0.64.59",
-        "@gjsify/gamepad-native-linux-arm64": "0.64.59",
-        "@gjsify/gamepad-native-darwin-arm64": "0.64.59"
+        "@gjsify/gamepad-native-linux-x64": "0.64.65",
+        "@gjsify/gamepad-native-win32-x64": "0.64.65",
+        "@gjsify/gamepad-native-darwin-x64": "0.64.65",
+        "@gjsify/gamepad-native-linux-arm64": "0.64.65",
+        "@gjsify/gamepad-native-darwin-arm64": "0.64.65"
       },
       "optional": true
     },
     "node_modules/@gjsify/gamepad-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-darwin-arm64/-/gamepad-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-WiG2onEjpM+08ogi/sqk0sDeFHcJ5XARGAdeLghZhNm0HP6fldF+3KabtCJIJLzyhiWHtw3fEzevwMh+E3T8VQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-darwin-arm64/-/gamepad-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-El3cHAngAH1GQzjZF/8flFWt+d9RKYTLntwPIte+TESOVH/l8stsz7nXFpU6mjzzoY6DPMHGZKp/W8jcfqrIYA==",
       "os": [
         "darwin"
       ],
@@ -1111,9 +1111,9 @@
       "optional": true
     },
     "node_modules/@gjsify/gamepad-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-darwin-x64/-/gamepad-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-uPfZ3x/BsFPzZfj3JBnJvzgfOH5uo39KxEvd1L4R/bBZpARJX+Wag+UJDt4WevKknMphe9aO8vlhp9eiPrf1wA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-darwin-x64/-/gamepad-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-o3v7a9qJi8xvjvvCUp6HM9o3RC3Px+rvXyipHM45sVjwNkZnGEIJ/s/5xZBDKfOihpbMbtTUIPWTHBplk0Ichw==",
       "os": [
         "darwin"
       ],
@@ -1123,9 +1123,9 @@
       "optional": true
     },
     "node_modules/@gjsify/gamepad-native-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-linux-arm64/-/gamepad-native-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-2U71f7Td7CcQxWtyzPO67LdmCXS02MvrfMS8Oppat6aJC2qgWVcRSaCL6rZYOF0VDxaVDmUTvJY5BEPVQDau2Q==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-linux-arm64/-/gamepad-native-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-Td5Lbl1tNzs1pjqq5v+KT3xSJf9Vd0w4GJlzRj5AH09hpOBhlgu6vEDD051bYE+Ze5FgEXKzQICmyygIZb9nEg==",
       "os": [
         "linux"
       ],
@@ -1135,9 +1135,9 @@
       "optional": true
     },
     "node_modules/@gjsify/gamepad-native-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-linux-x64/-/gamepad-native-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-49uwdcNkmYxXF2sxjxiPEtrGeGjovTbnRcrrPwZGykUWP6ewOfjVGHnj1lRpfLjr8xXVaIjQ9x6fjhyYbic4Eg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-linux-x64/-/gamepad-native-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-M0lE0MsqeN41sEUc4zTIkOuEtxRVpbWUOgR5phREXKNzKaIuREMtGMlEATJDOuyAvpBx2QHXybyvEzdszYrIkg==",
       "os": [
         "linux"
       ],
@@ -1147,9 +1147,9 @@
       "optional": true
     },
     "node_modules/@gjsify/gamepad-native-win32-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-win32-x64/-/gamepad-native-win32-x64-0.64.59.tgz",
-      "integrity": "sha512-gtrkazSTrIkuDztvVRaDI6ZFO0CVe0FFOt3kWV8ImBSfYUQI2pXFL0B9CJZ1/Sdk64b5AvpD7cgKywUecUHuDw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gamepad-native-win32-x64/-/gamepad-native-win32-x64-0.64.65.tgz",
+      "integrity": "sha512-gmQYWi+aWYvYkWd1K+vzc1Z3rT+4cYLkfeYV1kgBYnfyTu862IMHD6nuiCVd0noypT0SKV+vxtEGDvCYa+TNxg==",
       "os": [
         "win32"
       ],
@@ -1159,19 +1159,19 @@
       "optional": true
     },
     "node_modules/@gjsify/gtk-quartz-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gtk-quartz-native/-/gtk-quartz-native-0.64.59.tgz",
-      "integrity": "sha512-Xr8n4BwnkHp/007KcYXx9F7sCjencCFrF0GJEejXwq8iP2/I6LReGUE/AQyBg4K489ckzCwoe8nqfx4lQFNH3w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gtk-quartz-native/-/gtk-quartz-native-0.64.65.tgz",
+      "integrity": "sha512-uh3R4TST4i88VuqOr+cwnqrwHD1ReDJByBQbztpQoGmdLo6v1nPf3jnmMh1Z66tFur+MdYEQorvSVmwIuq3nbw==",
       "optionalDependencies": {
-        "@gjsify/gtk-quartz-native-darwin-x64": "0.64.59",
-        "@gjsify/gtk-quartz-native-darwin-arm64": "0.64.59"
+        "@gjsify/gtk-quartz-native-darwin-x64": "0.64.65",
+        "@gjsify/gtk-quartz-native-darwin-arm64": "0.64.65"
       },
       "optional": true
     },
     "node_modules/@gjsify/gtk-quartz-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gtk-quartz-native-darwin-arm64/-/gtk-quartz-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-MP5iGpavyAdiDDXU61KTIUGPhz5OrVyBQpVacyeSua5ceV97BzEC0GLhIrfyv8jQL5FJbVhz2u/d+RHCjvxzEg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gtk-quartz-native-darwin-arm64/-/gtk-quartz-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-GyptlDQSu1ESIR0jFbxjD9vDc2lHEIPJNFYBpX9XJ5Dv314YEJ2LSmWEx1W8ga1T+wGxB56IwTxZqV65KtpJ/w==",
       "os": [
         "darwin"
       ],
@@ -1181,9 +1181,9 @@
       "optional": true
     },
     "node_modules/@gjsify/gtk-quartz-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gtk-quartz-native-darwin-x64/-/gtk-quartz-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-Ai8lI/oiN8nTgM9HTBMweB+r0gPm2bNJaq8sufF4YehzuzoGbYMUlxLGEf9KWVowwbYn7jZPyKtHmUoBTI3M1w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gtk-quartz-native-darwin-x64/-/gtk-quartz-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-fJkMO7wQVymzw8lyJ/YqKap5jYrqdsbns9laZ5Kj4Us7ImEr7wLYOUz/qtZGg9Dnz+aS1oSw0V41XrESVDHppw==",
       "os": [
         "darwin"
       ],
@@ -1193,57 +1193,57 @@
       "optional": true
     },
     "node_modules/@gjsify/gtksource-core": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/gtksource-core/-/gtksource-core-0.64.59.tgz",
-      "integrity": "sha512-D7XWQP86vZ+haPp16yff2x4Uh1moKoOMjLr/Bz4UMQyOS4fyDKVcWbRKsxhRBIxAvErYAQCu7vHn2ldvupGllQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/gtksource-core/-/gtksource-core-0.64.65.tgz",
+      "integrity": "sha512-W0ki+Jw01kPqtHLjBRJZm2+Xhwv3eBKB9QdoXO/i00NHd9CUgA0u8ygIH+Uxi3Q2OGivoYQgLAWQxqqqzofNTw==",
       "dependencies": {
-        "@gjsify/adwaita-core": "0.64.59"
+        "@gjsify/adwaita-core": "0.64.65"
       }
     },
     "node_modules/@gjsify/http": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http/-/http-0.64.59.tgz",
-      "integrity": "sha512-y1jIn7hoYhWCzvvNWvO++wCjczfoC0sAjxOn42GkG8Jk/TZwIBpjHg3Z8NbN3ga845DDJFqfp5nHIoAQOzj+bg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http/-/http-0.64.65.tgz",
+      "integrity": "sha512-jrJ2zyfthViaJPnQtBvAg4ZafrYzoeV1EpuqNYzqpL4sB7bJE36+YysUxqC/D0rYI2+yA3CoQDMUY/WtsQde3A==",
       "dependencies": {
-        "@gjsify/net": "0.64.59",
-        "@gjsify/tls": "0.64.59",
-        "@gjsify/url": "0.64.59",
+        "@gjsify/net": "0.64.65",
+        "@gjsify/tls": "0.64.65",
+        "@gjsify/url": "0.64.65",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/soup-3.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/stream": "0.64.59",
-        "@gjsify/http-soup-bridge": "0.64.59"
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/stream": "0.64.65",
+        "@gjsify/http-soup-bridge": "0.64.65"
       }
     },
     "node_modules/@gjsify/http-soup-bridge": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge/-/http-soup-bridge-0.64.59.tgz",
-      "integrity": "sha512-RIvXGOCMZhz6z2QRAOILuyMQxmsLKZ1bZgWlxBGBns3J0zkedYNCw+QKVnL4lK04CMSoBaCna7nvfpc3MjCHfg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge/-/http-soup-bridge-0.64.65.tgz",
+      "integrity": "sha512-JecvoCWq1xkYHdOgw+vLjr1DRFhT+N3d6eT6g7fXZjhUkjmgP/On813NW9FAx+Vwc/oeDrm7rh1BAuGajXVzUA==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/soup-3.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0"
       },
       "optionalDependencies": {
-        "@gjsify/http-soup-bridge-linux-x64": "0.64.59",
-        "@gjsify/http-soup-bridge-darwin-x64": "0.64.59",
-        "@gjsify/http-soup-bridge-linux-arm64": "0.64.59",
-        "@gjsify/http-soup-bridge-linux-ppc64": "0.64.59",
-        "@gjsify/http-soup-bridge-linux-s390x": "0.64.59",
-        "@gjsify/http-soup-bridge-darwin-arm64": "0.64.59",
-        "@gjsify/http-soup-bridge-linux-riscv64": "0.64.59"
+        "@gjsify/http-soup-bridge-linux-x64": "0.64.65",
+        "@gjsify/http-soup-bridge-darwin-x64": "0.64.65",
+        "@gjsify/http-soup-bridge-linux-arm64": "0.64.65",
+        "@gjsify/http-soup-bridge-linux-ppc64": "0.64.65",
+        "@gjsify/http-soup-bridge-linux-s390x": "0.64.65",
+        "@gjsify/http-soup-bridge-darwin-arm64": "0.64.65",
+        "@gjsify/http-soup-bridge-linux-riscv64": "0.64.65"
       }
     },
     "node_modules/@gjsify/http-soup-bridge-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-darwin-arm64/-/http-soup-bridge-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-XnnmCRiY4YfFAyj6t1NUuOKLhUJCRa9dYOjqdpMbQurMig5ZbYVW9VLZVycXbYXqaxHy3YtIkPjCZ+L6vuQvWA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-darwin-arm64/-/http-soup-bridge-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-mzesl7bGokqactO17ItVUj1CDnkoRbnwm7TJh2wnVGtnvOJKGeEavUVVcqilM47VV5huiTehRbFmf7vDp5Eobg==",
       "os": [
         "darwin"
       ],
@@ -1253,9 +1253,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http-soup-bridge-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-darwin-x64/-/http-soup-bridge-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-VzRHGpwyqcatgOFoxwPcfqzO9v4Y+mOYRNACcUipgxKC8joIICUXLBrgPxg30QAtXhu5evyacWJr2rA42TatfQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-darwin-x64/-/http-soup-bridge-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-k8La2sB2/SLBTxsb+PiEmVt9fKQMLYFwCRrw29uEj0D+DSLXnbEjuAKHTT2Y+buRffN+5fJQ0VBssDdlY8yL5w==",
       "os": [
         "darwin"
       ],
@@ -1265,9 +1265,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http-soup-bridge-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-arm64/-/http-soup-bridge-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-oCa07P1+Kjjv4mA0DeeO/fvZnxqkJWwkv+H4BZ1upSaHNzivYjaDRNLR7Nxmpwu0miRU9l/Oz/w61C3DyGy0jg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-arm64/-/http-soup-bridge-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-L/B57SbfZTeiukinkxz3z5n2Q3+MIRDr/BCpWwyZX3s/Xn3/ZHsYmobJQgnlpGp+0lo7GF4iLTU1ujahSwVB1A==",
       "os": [
         "linux"
       ],
@@ -1277,9 +1277,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http-soup-bridge-linux-ppc64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-ppc64/-/http-soup-bridge-linux-ppc64-0.64.59.tgz",
-      "integrity": "sha512-GtT52EzlF6cOVs1h7lGoJwt4datchSa3beJbVTIKzWSJF2MEqMqPgDvKR8pz9AdplnXtck2KAtSKC2uFS80T2A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-ppc64/-/http-soup-bridge-linux-ppc64-0.64.65.tgz",
+      "integrity": "sha512-MJoFpRc6NW2UMYjD5MB9cluYaPxHO+u6cwkvbTd+seQU1SgjJH8ZgA8E2TCOyDxiexlJfjlZvfscf9+9TJS6EQ==",
       "os": [
         "linux"
       ],
@@ -1289,9 +1289,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http-soup-bridge-linux-riscv64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-riscv64/-/http-soup-bridge-linux-riscv64-0.64.59.tgz",
-      "integrity": "sha512-QR71U+wXAEe/qdeStU5woU3GpfbQ8wDwBxpRjLvr5FZkMDJAuXpoXhhiVRhTIiT5NbeVzuzVpdIOTtGEzfdeSQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-riscv64/-/http-soup-bridge-linux-riscv64-0.64.65.tgz",
+      "integrity": "sha512-dWK+WgNAJFfodNxR2aQ5XsRjHIRio9VIJU0r1VA6vl5qfs037qsafEbvGv3QIxpo28dAX37yCgFKHW40Lqqo/A==",
       "os": [
         "linux"
       ],
@@ -1304,9 +1304,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http-soup-bridge-linux-s390x": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-s390x/-/http-soup-bridge-linux-s390x-0.64.59.tgz",
-      "integrity": "sha512-2waEAZqOVLPLFA6VuvpvPYH3MujoQPbkpEkxLTHN7BerYpDsPjGvzf6RfEePzHKVmLfLSLAtyRrDyjZHqcNvsA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-s390x/-/http-soup-bridge-linux-s390x-0.64.65.tgz",
+      "integrity": "sha512-YvjhioWrX4kEpJ5xr09oEvzVJTDDy7oycmLB/ngxAdD7r34cTor3amXbIln9W9zNXC9/qmi8cRKVy10AyWJy/A==",
       "os": [
         "linux"
       ],
@@ -1316,9 +1316,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http-soup-bridge-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-x64/-/http-soup-bridge-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-ayhNb7KYpFc4+WVBF7RXwQjMgPv3cAILPE2M4HmdAP/X6nVCdssDHkAVkjdHqc2XCkS8dpejitfPMCvXchJe4Q==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http-soup-bridge-linux-x64/-/http-soup-bridge-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-PUPNKItF32bh/DKfQ3nqILkiewT+hIGaHEblfIAyBCfGWS84yubKVddCtRfg8NnDfF1YueozyoBw1qPK06gI7A==",
       "os": [
         "linux"
       ],
@@ -1328,43 +1328,43 @@
       "optional": true
     },
     "node_modules/@gjsify/http2": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2/-/http2-0.64.59.tgz",
-      "integrity": "sha512-HMldUh0px1F2XMM+KZLmUqUWjbjmwdeFXbGfq5i4AHCnKRm3H9JIwaoFxj0sZCV9mRwCbBE8Qmw9dwAL8Qjocw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2/-/http2-0.64.65.tgz",
+      "integrity": "sha512-+dQ/qjtBo2wEIMYugARQyTbqQOhgldlb1kl7BxfcqmQYS6CXXwkltkMw3OwCF+pOisApCg2fPNt6cMVc8yIg6w==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/soup-3.0": "5.4.0",
-        "@gjsify/events": "0.64.59",
+        "@gjsify/events": "0.64.65",
         "@girs/gobject-2.0": "5.4.0",
-        "@gjsify/http2-native": "0.64.59"
+        "@gjsify/http2-native": "0.64.65"
       }
     },
     "node_modules/@gjsify/http2-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native/-/http2-native-0.64.59.tgz",
-      "integrity": "sha512-cTElnx+/jvV9lu8tDuonh1Sor/82qxs1kTFZldzHOn9cjkmskbzEBG+D/ZHjwFLIA394rIlRF2xxnUvkMDbknQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native/-/http2-native-0.64.65.tgz",
+      "integrity": "sha512-EqBVhZiop2TRJ9RYTmu5cNkGmGtn+vBFg5Wbh1NbsaJb312yZYC/3ur2JSPa6IrRSP5E787hTV8b0rfs+anoIg==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0"
       },
       "optionalDependencies": {
-        "@gjsify/http2-native-linux-x64": "0.64.59",
-        "@gjsify/http2-native-darwin-x64": "0.64.59",
-        "@gjsify/http2-native-linux-arm64": "0.64.59",
-        "@gjsify/http2-native-linux-ppc64": "0.64.59",
-        "@gjsify/http2-native-linux-s390x": "0.64.59",
-        "@gjsify/http2-native-darwin-arm64": "0.64.59",
-        "@gjsify/http2-native-linux-riscv64": "0.64.59"
+        "@gjsify/http2-native-linux-x64": "0.64.65",
+        "@gjsify/http2-native-darwin-x64": "0.64.65",
+        "@gjsify/http2-native-linux-arm64": "0.64.65",
+        "@gjsify/http2-native-linux-ppc64": "0.64.65",
+        "@gjsify/http2-native-linux-s390x": "0.64.65",
+        "@gjsify/http2-native-darwin-arm64": "0.64.65",
+        "@gjsify/http2-native-linux-riscv64": "0.64.65"
       }
     },
     "node_modules/@gjsify/http2-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-darwin-arm64/-/http2-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-i1k3ihy8zvD4b4cTej5EmVvPQ/Pc6eK2wJ1Kx7W28C0ug/FDr6+TAlRTTlHUJyn9CbcorXuUFcsJPwodYerS0w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-darwin-arm64/-/http2-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-+BPUkiPEnhLJumWW/UT9iTDmVQYnwYluOeM21bce3UF4Q0sQiqa5t+lQI2DRileyRIL47sFr0IuLz4YL7a3s6g==",
       "os": [
         "darwin"
       ],
@@ -1374,9 +1374,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http2-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-darwin-x64/-/http2-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-Euvm+MN0f1gYQbOSXXSd49A0zTsudN28/2m1vTvsI6QfuFMOcL4xLM6g2BkfDYdgkDEJlsWg/XWbJi0qOR41YA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-darwin-x64/-/http2-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-vMnnYAgoZG7bJKORgmdYbhVQj2aseqt4GUne/QiPxH0acqRJpcrtlpe/XY7wkQwvfhbe/CIm0oAn5MbXmsrylQ==",
       "os": [
         "darwin"
       ],
@@ -1386,9 +1386,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http2-native-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-arm64/-/http2-native-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-zCobE9FatfXs24bGDM+5fTtgJKSC7nsTfNVZ8ddZ1xtqPknHDcCpr+VXn9ZYgNfhyrUA6kJe9gWHo7+kqDkdtw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-arm64/-/http2-native-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-67v0R+FnhBxjxqw5Hxw+N6W86MeY5/F9CJj9yf3b2DBNYJpxjCWbEGBZFuHtOnSZS2xfB8lXyFKx6+2Cxu2A8w==",
       "os": [
         "linux"
       ],
@@ -1398,9 +1398,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http2-native-linux-ppc64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-ppc64/-/http2-native-linux-ppc64-0.64.59.tgz",
-      "integrity": "sha512-NcfpqM3mzHVb8RF//3YdqfgdD2Dy5sEmDBNBTL1jQnG4bbxBPCA30VXoXJEOz6OSo7aW/QtiMZH0wMbgiG/vDQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-ppc64/-/http2-native-linux-ppc64-0.64.65.tgz",
+      "integrity": "sha512-qmKB81RKEPt7J2OX5QamnhwjByTQjz9UjmJrCHo7QLN6enq58IRYg2ZK6SWZMz7wKgZqjMugImi0nhlFwKY8bQ==",
       "os": [
         "linux"
       ],
@@ -1410,9 +1410,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http2-native-linux-riscv64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-riscv64/-/http2-native-linux-riscv64-0.64.59.tgz",
-      "integrity": "sha512-FU5EcWyI3Lu+xGZQ8/qB98OuAmJzk4oajRryyM7/zuWusZAp3k0/rHVp0of3VlMlYbEZTbhIACO+1dDwfF1Baw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-riscv64/-/http2-native-linux-riscv64-0.64.65.tgz",
+      "integrity": "sha512-1Jju9JskTUmcoT2MGevy3qCmduMX35FwZ/+ck9bx5shx0BI0KPX3VPuyZ5EQDqtBXxJ923mDw/MWwqC8xQ0U/g==",
       "os": [
         "linux"
       ],
@@ -1425,9 +1425,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http2-native-linux-s390x": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-s390x/-/http2-native-linux-s390x-0.64.59.tgz",
-      "integrity": "sha512-jbVFvpd+Bk9kjHwo1BdElqWjvwxLG4ZiSSr9WRWWYYGOdQp6Vgmc8m6gLO/wQ3sOA/jJ9I+Da+Bhe78twZDJvw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-s390x/-/http2-native-linux-s390x-0.64.65.tgz",
+      "integrity": "sha512-0qhmJ5PgPw1m6/GfrigQ4WwebTKkYJK8gmdONEqw3wyK8D+Qqiu1DPJ2XReXrd9hgUedERiIkAru2DlZ8bfx/Q==",
       "os": [
         "linux"
       ],
@@ -1437,9 +1437,9 @@
       "optional": true
     },
     "node_modules/@gjsify/http2-native-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-x64/-/http2-native-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-LEE+v16KuZzPI3N1k3A77ozyn532266veySSO8HaAGW3zs3O4li0yMWJ7EoK9frQ75uAp+8YCyAQULJ635i99Q==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/http2-native-linux-x64/-/http2-native-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-pHXuhtuwxZLqlCEU8ACpZnNWWJdViMQCOhajqmtZIb39/hdisA/9nl18vmEWpbEiJxX5ECE9fFVMJ5wTdhhMwg==",
       "os": [
         "linux"
       ],
@@ -1449,142 +1449,142 @@
       "optional": true
     },
     "node_modules/@gjsify/https": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/https/-/https-0.64.59.tgz",
-      "integrity": "sha512-j/tztIhBFOmFHep6//q0sI1SuykGhkJIjGChTkg3kt4qSfa70PEiTpXFb2UH1hsAvJ9crwsIqQ6CVEwXPi2SQw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/https/-/https-0.64.65.tgz",
+      "integrity": "sha512-NiG/I42SvjL9YULKSjxPdX4NWgDBdemtCJgQeLkhbT7ddTVKNkylcE0M9MKodlkE00xFt97rIrcuFiePk9bb6g==",
       "dependencies": {
-        "@gjsify/tls": "0.64.59",
-        "@gjsify/http": "0.64.59"
+        "@gjsify/tls": "0.64.65",
+        "@gjsify/http": "0.64.65"
       }
     },
     "node_modules/@gjsify/inspector": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/inspector/-/inspector-0.64.59.tgz",
-      "integrity": "sha512-tVsOYoPpl/lXu6AfMI+bt5DEiAzHY7aEtgnBKUKkF3idoYGHlX7FqDy3uB+C6wonBQauN1JLNhvJuGH1b289BA=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/inspector/-/inspector-0.64.65.tgz",
+      "integrity": "sha512-43FTmhE55v2oRvlF2+A5gkp3YoKFTTMgz8UNG1Ggyu39gxxX6bQJYxE9Q3wHSIwP35LtYPIEpEhu4J37PSpZgA=="
     },
     "node_modules/@gjsify/ipc-channel": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/ipc-channel/-/ipc-channel-0.64.59.tgz",
-      "integrity": "sha512-WLE6GLIrr7V/xDrqryj3BCp7tvKzpjtbGh6NZlU5D4MK+l+5joiAWiPGFG/ub9aYFPzm9CP5uXiYf9SIxr+Yag==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/ipc-channel/-/ipc-channel-0.64.65.tgz",
+      "integrity": "sha512-kH5yuVuCj7kDfkK8fZ/nUbshh3hd6lDflpWJxO+NEIQmNDUQqE9rUZnn/tpXHnF0Zj7uPgzViqJlQzV7pJUu7Q==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/sab-native": "0.64.59",
-        "@gjsify/message-channel": "0.64.59"
+        "@gjsify/sab-native": "0.64.65",
+        "@gjsify/message-channel": "0.64.65"
       }
     },
     "node_modules/@gjsify/mcp": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/mcp/-/mcp-0.64.59.tgz",
-      "integrity": "sha512-8qyUJf9IBWxqbIdhrfbtKqQJQKPby3VUiZSG9aknIaeSsdNLt/yjtp0sDqvjy8jAcy7O3G6pH1nuQn4ajJJO/Q==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/mcp/-/mcp-0.64.65.tgz",
+      "integrity": "sha512-9R81lkS2/UHnvRtA1K6Ey0jbSAEvXeYhdHipi98IBIBKyGhcB1CbWHt3G8ng/Hyp2X8tuWhy0D0Rlf7eGAd/Ag==",
       "peerDependencies": {
         "@modelcontextprotocol/sdk": "^1.32.1"
       }
     },
     "node_modules/@gjsify/message-channel": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/message-channel/-/message-channel-0.64.59.tgz",
-      "integrity": "sha512-aS0PUiXGCa+axTwA6N9BPOg6vkyuaSj7cdhhp0Gs4iOQPYRC90OcHpDt/D7XIJ50pFBjZEtR+z9rLtl085/JMQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/message-channel/-/message-channel-0.64.65.tgz",
+      "integrity": "sha512-7v6vKNXSIwSBUD/ALEMc6jEfh6R6sKMe/Zn6cx669D6jxWD8XeuIK6ZJMC3rSxY5DezQH0sXKJ2EgoOW6ybTxg==",
       "dependencies": {
-        "@gjsify/dom-events": "0.64.59"
+        "@gjsify/dom-events": "0.64.65"
       }
     },
     "node_modules/@gjsify/module": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/module/-/module-0.64.59.tgz",
-      "integrity": "sha512-RFbWu3y8stx2b77meE0T+SG1r+0dUf1+ugjt5UAocG46Per0ybfCyzu083ahsN9blCleqH5tf9dEbHF3tbACTA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/module/-/module-0.64.65.tgz",
+      "integrity": "sha512-Gh0g6+J065oplQWYFx6UgVBybcZVuYmXD2Q3lVzm1LbbJrQNAZzKZCWFUj6UpWlWBkEque7QTt4UNnb0rfx4jg==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/net": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/net/-/net-0.64.59.tgz",
-      "integrity": "sha512-pWs1qC960amyQrjPe8/2Iy1zcMWIfFgjH3q85bjbOKCGVnegId1+SsZmFVh6Re55gmOgQuRnMCQHD/aPBbdZUQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/net/-/net-0.64.65.tgz",
+      "integrity": "sha512-IjYAJDMwx1JWV5Dwreyf+KfSAnGx9uPz4bRsG5k3HgGtguOYJICgIBf2GN2nL0Jp4x55FboGp6DhAC3n/JKqrA==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/stream": "0.64.59"
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/stream": "0.64.65"
       }
     },
     "node_modules/@gjsify/node-gi": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/node-gi/-/node-gi-0.64.59.tgz",
-      "integrity": "sha512-vPS/FPUZGuMpV5XUYM8U6Y6VBvUIMFHZdHXngcwFP+3emkhzbMbGf1I0aS1dxuqR2FVBUfGL2+iPaRiMrzCtXQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/node-gi/-/node-gi-0.64.65.tgz",
+      "integrity": "sha512-Mq4WnNz+qZx6ogIGLCroCk37hodgq/0sb5QpjKRyngOogyl4yIw6Yc3EMzs3OF6XQSnRB8nvgoq9jFd6phwgfw==",
       "dependencies": {
         "node-addon-api": "^8.0.0"
       }
     },
     "node_modules/@gjsify/node-globals": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/node-globals/-/node-globals-0.64.59.tgz",
-      "integrity": "sha512-6ADcCglV4mLNSeine1EoK/yGwdNcnO6Ey9e72F0WSefuQsBn9vMWW1ySP88/4rLVLlPg3GJwZ7EMxNidiIUCJg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/node-globals/-/node-globals-0.64.65.tgz",
+      "integrity": "sha512-iMZoa4nFO/VBkeeBZhhMUumySIEBuEsqYE887UG3ks//WiQ4/PhQ7wfCDPTVyyAgfVdehqPlXt/WPGbC0+6/Mg==",
       "dependencies": {
-        "@gjsify/url": "0.64.59",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/url": "0.64.65",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/process": "0.64.59"
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/process": "0.64.65"
       }
     },
     "node_modules/@gjsify/node-polyfills": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/node-polyfills/-/node-polyfills-0.64.59.tgz",
-      "integrity": "sha512-RkjYOhgIF/oCwa6Jbnvm2jSiMPdCnULGzCe14yfL2xJq8m+zme8CBhZ1GrVsjcpQbouNoN2dAWnFY/qIFfQbCw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/node-polyfills/-/node-polyfills-0.64.65.tgz",
+      "integrity": "sha512-rHMbmJSVWYUjBmvwYbf8+Q48jRH+Yvl6EvfbDFVkWz03Su56ePvfTVv//EvCZ1VFCgi9uGWTTPLqZjt2XRUn2Q==",
       "dependencies": {
-        "@gjsify/fs": "0.64.59",
-        "@gjsify/os": "0.64.59",
-        "@gjsify/v8": "0.64.59",
-        "@gjsify/vm": "0.64.59",
-        "@gjsify/dns": "0.64.59",
-        "@gjsify/net": "0.64.59",
-        "@gjsify/sys": "0.64.59",
-        "@gjsify/tls": "0.64.59",
-        "@gjsify/tty": "0.64.59",
-        "@gjsify/url": "0.64.59",
-        "@gjsify/http": "0.64.59",
-        "@gjsify/path": "0.64.59",
-        "@gjsify/util": "0.64.59",
-        "@gjsify/zlib": "0.64.59",
-        "@gjsify/dgram": "0.64.59",
-        "@gjsify/http2": "0.64.59",
-        "@gjsify/https": "0.64.59",
-        "@gjsify/assert": "0.64.59",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/crypto": "0.64.59",
-        "@gjsify/domain": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/module": "0.64.59",
-        "@gjsify/sqlite": "0.64.59",
-        "@gjsify/stream": "0.64.59",
-        "@gjsify/timers": "0.64.59",
-        "@gjsify/cluster": "0.64.59",
-        "@gjsify/console": "0.64.59",
-        "@gjsify/process": "0.64.59",
-        "@gjsify/readline": "0.64.59",
-        "@gjsify/constants": "0.64.59",
-        "@gjsify/inspector": "0.64.59",
-        "@gjsify/perf_hooks": "0.64.59",
-        "@gjsify/async_hooks": "0.64.59",
-        "@gjsify/querystring": "0.64.59",
-        "@gjsify/node-globals": "0.64.59",
-        "@gjsify/child_process": "0.64.59",
-        "@gjsify/string_decoder": "0.64.59",
-        "@gjsify/worker_threads": "0.64.59",
-        "@gjsify/diagnostics_channel": "0.64.59"
+        "@gjsify/fs": "0.64.65",
+        "@gjsify/os": "0.64.65",
+        "@gjsify/v8": "0.64.65",
+        "@gjsify/vm": "0.64.65",
+        "@gjsify/dns": "0.64.65",
+        "@gjsify/net": "0.64.65",
+        "@gjsify/sys": "0.64.65",
+        "@gjsify/tls": "0.64.65",
+        "@gjsify/tty": "0.64.65",
+        "@gjsify/url": "0.64.65",
+        "@gjsify/http": "0.64.65",
+        "@gjsify/path": "0.64.65",
+        "@gjsify/util": "0.64.65",
+        "@gjsify/zlib": "0.64.65",
+        "@gjsify/dgram": "0.64.65",
+        "@gjsify/http2": "0.64.65",
+        "@gjsify/https": "0.64.65",
+        "@gjsify/assert": "0.64.65",
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/crypto": "0.64.65",
+        "@gjsify/domain": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/module": "0.64.65",
+        "@gjsify/sqlite": "0.64.65",
+        "@gjsify/stream": "0.64.65",
+        "@gjsify/timers": "0.64.65",
+        "@gjsify/cluster": "0.64.65",
+        "@gjsify/console": "0.64.65",
+        "@gjsify/process": "0.64.65",
+        "@gjsify/readline": "0.64.65",
+        "@gjsify/constants": "0.64.65",
+        "@gjsify/inspector": "0.64.65",
+        "@gjsify/perf_hooks": "0.64.65",
+        "@gjsify/async_hooks": "0.64.65",
+        "@gjsify/querystring": "0.64.65",
+        "@gjsify/node-globals": "0.64.65",
+        "@gjsify/child_process": "0.64.65",
+        "@gjsify/string_decoder": "0.64.65",
+        "@gjsify/worker_threads": "0.64.65",
+        "@gjsify/diagnostics_channel": "0.64.65"
       }
     },
     "node_modules/@gjsify/node-runtime-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/node-runtime-darwin-arm64/-/node-runtime-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-/5NPp1ERMEZzfnsy3jNz6cfwyddLsyuy/y+FgzlD5VBf2JzdSQf+KctGpsEMIIquOid4uR3kMSm54UFBkMIb5A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/node-runtime-darwin-arm64/-/node-runtime-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-kfZZm8QzNJt0cocqB3C8F7+P79xzKDfnP/4/uBHnD3IChNNDnXmPaQtDWblPF6ZvF/ZtcqAFrru/FMFOoUy5PA==",
       "os": [
         "darwin"
       ],
@@ -1594,9 +1594,9 @@
       "optional": true
     },
     "node_modules/@gjsify/node-runtime-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/node-runtime-darwin-x64/-/node-runtime-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-x9v/LnI/keTh/PBfAmmxDrSexChYmSF6FKn7iysHIcbZjQHD6gapT2QmXl8DirzETfm4BnTVdrSO3MZD4Tie7A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/node-runtime-darwin-x64/-/node-runtime-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-QeKd0aoMFsl77RVK/reBLsm/AsPCSxtDiuc9+v2cPi00C4Z62QXiG8FW9mCB0uJicfvOvCQLs4zC239V/XJT1Q==",
       "os": [
         "darwin"
       ],
@@ -1606,9 +1606,9 @@
       "optional": true
     },
     "node_modules/@gjsify/node-runtime-win32-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/node-runtime-win32-x64/-/node-runtime-win32-x64-0.64.59.tgz",
-      "integrity": "sha512-0TOuaNcwA6r1qf6aUrVzNeWFcD65P34POw+qokMF0rio2dW3qZu30bkvfyJnvBNnmjdxMGeN5wKXWz8myHM/uA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/node-runtime-win32-x64/-/node-runtime-win32-x64-0.64.65.tgz",
+      "integrity": "sha512-YA2O2e2ovVLJApU2L6k3HiyYbeyEa3In77BJ2rjk66Ezum0CVvS41AhcKUmSIayb2zMph6E7go+24VaKCLXwew==",
       "os": [
         "win32"
       ],
@@ -1618,86 +1618,86 @@
       "optional": true
     },
     "node_modules/@gjsify/npm-registry": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/npm-registry/-/npm-registry-0.64.59.tgz",
-      "integrity": "sha512-tSF81wn8vLBwtkXqNCYTN6OuhD0Jx6q68ZGnR1VYIl3HeNZfyQbqt2ipsZhzRyS1EJGCiAKsu7+Jd0pHLhrlWg=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/npm-registry/-/npm-registry-0.64.65.tgz",
+      "integrity": "sha512-2ts/uBjM8PwWel7snoc7YyWjk4W3b8VOeNEXz43KU2hjmCR8lvnV9x1SbAxzjN6vgkSPeClzRdr1apm8/qPN3Q=="
     },
     "node_modules/@gjsify/os": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/os/-/os-0.64.59.tgz",
-      "integrity": "sha512-QSaD0fEKTziKDB4RgvgiNKOPIU/7WiA20FdZItS+ceL2bDa8aWSpep1BywxAH1ueIHHsi4lnicjiVWbOyalrvg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/os/-/os-0.64.65.tgz",
+      "integrity": "sha512-jnDCucHP5uaJjmZ1E+0RVmU1RUqSWtdAyJ+cuP0QunCa7ua+UZMsAAB5KkFvO4mnIeugJmMxplJy0Xn+/zrLrg==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/path": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/path/-/path-0.64.59.tgz",
-      "integrity": "sha512-jESNWVSCdC8m1laNN8/S27y3tS9puCC2N4uXtwaqeRFYOsK2hAkcvN4IPU1f9h8ecsptRg5FXCJ2k35FHq/vHA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/path/-/path-0.64.65.tgz",
+      "integrity": "sha512-hN08Y0tYyeTt2QXv8S24bKe0yPRtEP2W4120PmUi52J7HyV45+iZPsn5mXoWAMSZIQP5GnEbveE1x5goj4mx8w==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59"
+        "@gjsify/utils": "0.64.65"
       }
     },
     "node_modules/@gjsify/perf_hooks": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/perf_hooks/-/perf_hooks-0.64.59.tgz",
-      "integrity": "sha512-bG8TTfiT/UbxWaekl44RQa2QGZphzK+VHV9UCbF7cc9WETosZpdSyJVBAt+ZdiKlUFJFtYan+Ytf/i/h6x37Ew==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/perf_hooks/-/perf_hooks-0.64.65.tgz",
+      "integrity": "sha512-hw65YunTfSPJfEtH56Gcbj+Ej2ZUm/3/CqQf7cA60nMpVOgpW4+4qAJtKZys4TEYKgIvGZ6DQ06aTJ5dfrB1gQ==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59"
+        "@gjsify/utils": "0.64.65"
       }
     },
     "node_modules/@gjsify/process": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/process/-/process-0.64.59.tgz",
-      "integrity": "sha512-sDvtjz8z+nes9gFg44BliQP1Vfaa6ovINi40WeBiC/EXpFrWrwE5nsfadn4r6Febw4HklyxFA49UzsCZAuiy5A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/process/-/process-0.64.65.tgz",
+      "integrity": "sha512-SA9bfOACRIy8mTJgHvdcTE4ZtbP6iXV8n23afLAC4c1vJS4ChF5mWIiucdtEehuvo/NxWspyV3aA1Bx5EV04yw==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/ipc-channel": "0.64.59",
-        "@gjsify/string_decoder": "0.64.59",
-        "@gjsify/terminal-native": "0.64.59"
+        "@gjsify/utils": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/ipc-channel": "0.64.65",
+        "@gjsify/string_decoder": "0.64.65",
+        "@gjsify/terminal-native": "0.64.65"
       }
     },
     "node_modules/@gjsify/querystring": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/querystring/-/querystring-0.64.59.tgz",
-      "integrity": "sha512-mk9c81tQG6FZWf77Ba4RNec85ZSrxl5RjtbTg9uVW5HWZovKBtAKnIApO4AwfgaC8f5E80DXoLtMsUYcF1OJ7A=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/querystring/-/querystring-0.64.65.tgz",
+      "integrity": "sha512-8NZG9BcoU/TmaysNOA/UVuZiOiVV26JRefgY33rkK+E9l/+VSqAQnosdJj7ClLy/E15i/Q0PXayNzRu62X5V5g=="
     },
     "node_modules/@gjsify/readline": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/readline/-/readline-0.64.59.tgz",
-      "integrity": "sha512-0W0GOCwxHKYXFoZJ6HvoPBxQmAuBbpvDdjhLwyMT84odlJoFn9LZkYjxq/yGI4iRgilvF1GnsDzVgreIuO2B/A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/readline/-/readline-0.64.65.tgz",
+      "integrity": "sha512-DiTEWofeikYa4+r+nMg1ZluP18vR1T26smyXJCb3kW6YuhriEFvQoT2eGDWIG0eKXNmbu93tJSl7EKeJiWbLVw==",
       "dependencies": {
-        "@gjsify/events": "0.64.59"
+        "@gjsify/events": "0.64.65"
       }
     },
     "node_modules/@gjsify/resolve-npm": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/resolve-npm/-/resolve-npm-0.64.59.tgz",
-      "integrity": "sha512-7S0TCYFwY+kG57s39W5+XYc4pqHj6KX9U5o3iS1QbFOapVbi+nGJk+68KhqM5S2+erw1gqV2BTN1QPBfSq2EtQ=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/resolve-npm/-/resolve-npm-0.64.65.tgz",
+      "integrity": "sha512-nibk5otRYmv3fQ04TlclqHOVR7u7I0mg7XYDvOgrIyiAk0swNfvn4jTTJxAPKiMIcxHXSA6mwSORVP1nEl/vnQ=="
     },
     "node_modules/@gjsify/rolldown-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native/-/rolldown-native-0.64.59.tgz",
-      "integrity": "sha512-OQTAJLZBeUNPB47iIXjQu/TWNe/f3+uqLmaX0Wm6DpLoDCwv9sSEr5gO1YQ465C+baNh47/ziiO+5AkOiR6N2A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native/-/rolldown-native-0.64.65.tgz",
+      "integrity": "sha512-oxlF4CzPDn8V0JDhbEIRbjEbaIXoCjhhrAQPS2Y6MpYUK4/iZ1tN5i1LqloLcE9lt6OgZBqBmTzSzaxmjxJXPQ==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/glib-2.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0"
       },
       "optionalDependencies": {
-        "@gjsify/rolldown-native-linux-x64": "0.64.59",
-        "@gjsify/rolldown-native-darwin-x64": "0.64.59",
-        "@gjsify/rolldown-native-linux-arm64": "0.64.59",
-        "@gjsify/rolldown-native-darwin-arm64": "0.64.59"
+        "@gjsify/rolldown-native-linux-x64": "0.64.65",
+        "@gjsify/rolldown-native-darwin-x64": "0.64.65",
+        "@gjsify/rolldown-native-linux-arm64": "0.64.65",
+        "@gjsify/rolldown-native-darwin-arm64": "0.64.65"
       }
     },
     "node_modules/@gjsify/rolldown-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-darwin-arm64/-/rolldown-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-8QJ2FrB1dpdaEBDBI1vZHo8RBKyo859dbpvZz1g7S0aNDSD4RDJva8sOtcIMQeKGKwbjdxhrZH94FKWzb9R5Jg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-darwin-arm64/-/rolldown-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-WKmIk7ztpJJW3GdYzihYByWcBEtr7zomDM9AUdhsva1BZz80nRjjq4Z6YOOb2KFJHl1fq4bQngE4NlIvZLCzVg==",
       "os": [
         "darwin"
       ],
@@ -1707,9 +1707,9 @@
       "optional": true
     },
     "node_modules/@gjsify/rolldown-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-darwin-x64/-/rolldown-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-ffdPUZ5IApSAV4DL6K000XfjZQQaRD0MZdRj9IBiezuotAcdPZIo3Ods6GOT+nxWhZjjDtm457bSPL1YPXZTrg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-darwin-x64/-/rolldown-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-5QqGe8MVRtPYSbHq88OMj1Bz5XwAfsymAu67iHzzt1NvNbd6pJbSHmYnTWsoTYYhAGvVhza4teH8+Yg+2F2Qow==",
       "os": [
         "darwin"
       ],
@@ -1719,9 +1719,9 @@
       "optional": true
     },
     "node_modules/@gjsify/rolldown-native-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-linux-arm64/-/rolldown-native-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-AOkyDmCA7C9UwloH/1rCJVEUPXfcsHaBEBynL+u+Xhuxkt42+UxN//4FFQwsbVlXybc/hQcSpbb24QudovBXbA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-linux-arm64/-/rolldown-native-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-r6BBojI2I8QTUJnERg116p0YxaVGNIKgPruwXMoU2s1r76UVhwAp/T88bgCi6AcS58D+BrRXao2GJtTRA8Em+A==",
       "os": [
         "linux"
       ],
@@ -1731,9 +1731,9 @@
       "optional": true
     },
     "node_modules/@gjsify/rolldown-native-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-linux-x64/-/rolldown-native-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-yUIkjoIJ6s8v/t6GQuKwGOk/4nvVzkeSZHt6iYhGe842BdsWhfhAJWfOJ5fefSry5xShw7vU6+80CNLAiJ1xfQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-native-linux-x64/-/rolldown-native-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-vWnrZwnjz8kzfzxlwG3ja+z8w9mPrVJxG1i1OlOWoiA2v0kM5JXjaWgN9dST6cIiAvh6h/wUWYnZfGMhrbpyng==",
       "os": [
         "linux"
       ],
@@ -1746,9 +1746,9 @@
       "optional": true
     },
     "node_modules/@gjsify/rolldown-plugin-deepkit": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-plugin-deepkit/-/rolldown-plugin-deepkit-0.64.59.tgz",
-      "integrity": "sha512-fIVT/acA3us4wiGrUaeSvCcljgesvNA0eamEoE4Ek/X+Dq7+sUoCQPb0ck/VaVNw01qDKxtk6WZWDMAA9oUfZQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-plugin-deepkit/-/rolldown-plugin-deepkit-0.64.65.tgz",
+      "integrity": "sha512-5ctVnZYUcAuurpVy+8SckZ8Ff+sDRq6sR+bw0kCu9ZwJPFVk8tDBQ35JM1oyRR2N7rWXFzE2aMKnVSwnohsbeA==",
       "dependencies": {
         "typescript": "^6.0.3",
         "@deepkit/type-compiler": "^1.0.19"
@@ -1763,28 +1763,29 @@
       }
     },
     "node_modules/@gjsify/rolldown-plugin-gjsify": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-plugin-gjsify/-/rolldown-plugin-gjsify-0.64.59.tgz",
-      "integrity": "sha512-VvC7VCAW2B7Jf7t9j+3NxC2nZik4KamJQlTUvldWinc/ctkbNcTLzMhz12JqehCPeWMadv74ZMO1Jk5g/1skJA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-plugin-gjsify/-/rolldown-plugin-gjsify-0.64.65.tgz",
+      "integrity": "sha512-VktiSVPnrsM9uvbEOgbfGZdTbplc9c60+QzrbaclAF79dxVJuS7moyFX1WIE6UAnix0clXvZgdIEeOBYdPJ3Dw==",
       "dependencies": {
         "sass": "^1.101.0",
         "acorn": "^8.17.0",
         "fast-glob": "^3.3.3",
         "acorn-walk": "^8.3.5",
         "lightningcss": "^1.32.0",
-        "@gjsify/utils": "0.64.59",
-        "@gjsify/console": "0.64.59",
+        "@gjsify/utils": "0.64.65",
+        "@gjsify/timers": "0.64.65",
+        "@gjsify/console": "0.64.65",
         "acorn-typescript": "^1.4.13",
-        "@gjsify/resolve-npm": "0.64.59",
+        "@gjsify/resolve-npm": "0.64.65",
         "@rollup/pluginutils": "^5.4.0",
-        "@gjsify/rolldown-plugin-pnp": "0.64.59",
-        "@gjsify/vite-plugin-gettext": "0.64.59",
-        "@gjsify/vite-plugin-blueprint": "0.64.59",
-        "@gjsify/rolldown-plugin-deepkit": "0.64.59"
+        "@gjsify/rolldown-plugin-pnp": "0.64.65",
+        "@gjsify/vite-plugin-gettext": "0.64.65",
+        "@gjsify/vite-plugin-blueprint": "0.64.65",
+        "@gjsify/rolldown-plugin-deepkit": "0.64.65"
       },
       "peerDependencies": {
         "rolldown": "^1.1.4",
-        "@gjsify/lightningcss-native": "0.64.59"
+        "@gjsify/lightningcss-native": "0.64.65"
       },
       "peerDependenciesMeta": {
         "rolldown": {
@@ -1796,9 +1797,9 @@
       }
     },
     "node_modules/@gjsify/rolldown-plugin-pnp": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-plugin-pnp/-/rolldown-plugin-pnp-0.64.59.tgz",
-      "integrity": "sha512-dkFrfzA5wIGxbf7yvj1qlw9Yv/uUpR6Nl3bwy2ZNbq+/cQlnsHVPOr3q+NTewcsCM4s3SpTBmB5xfhYgiBw/wQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/rolldown-plugin-pnp/-/rolldown-plugin-pnp-0.64.65.tgz",
+      "integrity": "sha512-fJOMM8e7AGNR8WphwlUKJRdC+Xq1Gpd4v3TfCETvJJUj66/NuxcJVq5OTpOI9Kc+8yp/TE6DvJ0ZSNSRe3LTUw==",
       "peerDependencies": {
         "rolldown": "^1.1.4"
       },
@@ -1809,37 +1810,37 @@
       }
     },
     "node_modules/@gjsify/runtime": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/runtime/-/runtime-0.64.59.tgz",
-      "integrity": "sha512-sfE6aTsZAIada554tFauCUT34hcX/JMFfmr9EXb6+PPzB+JKLDMekUavH961s0LSCiyZTHxWkUNYN2R0sApyoA=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/runtime/-/runtime-0.64.65.tgz",
+      "integrity": "sha512-uvSKW9hDindw5S8xEV9rOa9WBYUQuwzLcU2keXLqazzgXul6S3MjmV6Rqrs90NJiZrOR9ozAEw3jPE9zSLv76A=="
     },
     "node_modules/@gjsify/sab-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native/-/sab-native-0.64.59.tgz",
-      "integrity": "sha512-/0oc+5a2O5arhLFMfdE0UQmXVHS+Ki+0DC+Bz1mjoHDU6VxcM115cgDc50FCqBbewY3+bbKeIPVAWmlhvlye1A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native/-/sab-native-0.64.65.tgz",
+      "integrity": "sha512-bfvwi8cmNIbkehV9FjNmf8VKgxUz161DMvi50u4L+E0oPHVY56ugK0VwYkeVsRpUVTuDEJ4ciWIeV/2rk92t2g==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0"
       },
       "optionalDependencies": {
-        "@gjsify/sab-native-linux-x64": "0.64.59",
-        "@gjsify/sab-native-darwin-x64": "0.64.59",
-        "@gjsify/sab-native-linux-arm64": "0.64.59",
-        "@gjsify/sab-native-linux-ppc64": "0.64.59",
-        "@gjsify/sab-native-linux-s390x": "0.64.59",
-        "@gjsify/sab-native-darwin-arm64": "0.64.59",
-        "@gjsify/sab-native-linux-riscv64": "0.64.59",
-        "@gjsify/sab-native-linux-x64-musl": "0.64.59",
-        "@gjsify/sab-native-linux-arm64-musl": "0.64.59"
+        "@gjsify/sab-native-linux-x64": "0.64.65",
+        "@gjsify/sab-native-darwin-x64": "0.64.65",
+        "@gjsify/sab-native-linux-arm64": "0.64.65",
+        "@gjsify/sab-native-linux-ppc64": "0.64.65",
+        "@gjsify/sab-native-linux-s390x": "0.64.65",
+        "@gjsify/sab-native-darwin-arm64": "0.64.65",
+        "@gjsify/sab-native-linux-riscv64": "0.64.65",
+        "@gjsify/sab-native-linux-x64-musl": "0.64.65",
+        "@gjsify/sab-native-linux-arm64-musl": "0.64.65"
       }
     },
     "node_modules/@gjsify/sab-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-darwin-arm64/-/sab-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-2taA1UxmmmHwXPLu8N+aqQs06+QMYeJ1B7iB7QGfha4j5J37REvra1/NJTCooJr5o+ptUMSF4MNdlwMSKYCCnQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-darwin-arm64/-/sab-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-zpQ2IGzk+5MRyw0J+ZWdWXNqkPj4rwIY/cRqqGstLS6OiXtJwtGfhHRMt0LfnbAukEYaaM8dN7yU5hWhZ3KBQA==",
       "os": [
         "darwin"
       ],
@@ -1849,9 +1850,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-darwin-x64/-/sab-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-Gugw2gHscmXkIG5kYyxYY9BJzxCkxsAoFennMgcePJAIcwob8IrwXjsxaF3rupIwCpI4idtHV80cO4tHHtts7A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-darwin-x64/-/sab-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-gpyEa2DpF1TCNxIWTpxr2sAPvZos8t8euX+UrZGz7Omo1ayTpDcR+E7E9afKaWKHheq8cxwjwN+NLxdyCOmUtw==",
       "os": [
         "darwin"
       ],
@@ -1861,9 +1862,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-arm64/-/sab-native-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-rzoKu/PY3WGeqbiHR+SICDMehETYaZX+b1JstT8LVHBHznDnmrWZbP9nCLUo6nUpd9LoNxSFxPd/HaoUxVWffA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-arm64/-/sab-native-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-Jy/ZnYKuY2E7OItYLU5mkEuppLQAX+vs76+bj8nv/MxKjjBIVdIk1tMuuDZe/vOla27E/7eQ4pKDc4kJymMDBw==",
       "os": [
         "linux"
       ],
@@ -1873,9 +1874,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-linux-arm64-musl": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-arm64-musl/-/sab-native-linux-arm64-musl-0.64.59.tgz",
-      "integrity": "sha512-XpwMSLJgbj73GuyAFWrcYPQTXE9RGCAkmG8a1Cemk8F4N6gJI1CfxjC2CYKZUhaLefmu2fWDpf57jEam7qtP0w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-arm64-musl/-/sab-native-linux-arm64-musl-0.64.65.tgz",
+      "integrity": "sha512-av7piW9N08qjhBrDr3uVO/ohK3WY/0yAx012+TQQamlA2L7y4W7YQK+mz4kIHLbgNx5topNX6LQnifKepiGcHA==",
       "os": [
         "linux"
       ],
@@ -1888,9 +1889,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-linux-ppc64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-ppc64/-/sab-native-linux-ppc64-0.64.59.tgz",
-      "integrity": "sha512-AKDGYqxmLbZCg+iBFhsKXyMMpAenFd0vNvvM7HqxUpfTLXazyZ2gMqHLeGoknwisLmqOFjfcgw40+fVPZ55lKA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-ppc64/-/sab-native-linux-ppc64-0.64.65.tgz",
+      "integrity": "sha512-nU11TzA+qgsv0RsDXeclY4Ik678pbYbS9ANPpOb2SckTAJw/QLRd1WFN++YafLtadUqciFO7avixWU0Tp4TlhA==",
       "os": [
         "linux"
       ],
@@ -1900,9 +1901,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-linux-riscv64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-riscv64/-/sab-native-linux-riscv64-0.64.59.tgz",
-      "integrity": "sha512-31PL+pumST2QS4n6/2ZmZ3LaJchKiW+XAIB/7BgbQf4iO3W2PDjKvClsyNamCOsMyB2oz+uds//yYn6Kj5nRqA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-riscv64/-/sab-native-linux-riscv64-0.64.65.tgz",
+      "integrity": "sha512-o/80leaEpBbwDWHsDA14z0lzMLIl37u7u/tUVC0p0NV1yOJpaR6e26v4lFuDasJY5ecWfp588sCyNZ8znX1Q/Q==",
       "os": [
         "linux"
       ],
@@ -1915,9 +1916,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-linux-s390x": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-s390x/-/sab-native-linux-s390x-0.64.59.tgz",
-      "integrity": "sha512-mQr18wlmk/taYkIut5iwoyfSw80Dvrcjkrk5CT7j+ytL8iYcAuH+VuU2XZ3bEJoaCHy65aoO70+C8EGOgzaJBA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-s390x/-/sab-native-linux-s390x-0.64.65.tgz",
+      "integrity": "sha512-YzEsKpj0FMCVkzF1Its9XKuTcyxWCZTnoyDfqqk2NWcN1XzIFeT1GVrXrk2vjD4ri/esy0O+PnPx1Kevp6xKNQ==",
       "os": [
         "linux"
       ],
@@ -1927,9 +1928,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-x64/-/sab-native-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-Z5FOmly7Y5Jb9zgL+Ct6Z1WgOUgSWEsgf0anNAgA71+3+kdpDJ6ML1XE0IEdEj4wDjDseNJHYEHP0OAW+rrusA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-x64/-/sab-native-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-F2fiaxVW4FWmvP+FT5az0Teibxmx/in/OzjD6Qr2AjXSCykbtrbxR8Chk5h2+gT8RPpZ4mrW1+QSLhC9PGgM/w==",
       "os": [
         "linux"
       ],
@@ -1939,9 +1940,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sab-native-linux-x64-musl": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-x64-musl/-/sab-native-linux-x64-musl-0.64.59.tgz",
-      "integrity": "sha512-RTVsm4EYf5XEitDwbh/4QyKMn3U0ShDtKY1Cd0QtUawkj2X3DxjNc4+x+1y0mPWr8UkX5ABI32tkn9Ea1Q6RhA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sab-native-linux-x64-musl/-/sab-native-linux-x64-musl-0.64.65.tgz",
+      "integrity": "sha512-Zi9AJpja13fvhsvme3uTao1fMytVl9yaTmm6VTTEr0WSbx7tXLcuZ+eEbiywWlQgYkTVmewacOcQf6IRzqA3wQ==",
       "os": [
         "linux"
       ],
@@ -1954,38 +1955,38 @@
       "optional": true
     },
     "node_modules/@gjsify/semver": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/semver/-/semver-0.64.59.tgz",
-      "integrity": "sha512-zeYKORvixmcuwyE83/ZaTQ3WhvXyYfmfCgUbGupS3uJGJGVkOKGsupxOsCy+9Op3/ZRU6q9vgOTGNt16KuRaug=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/semver/-/semver-0.64.65.tgz",
+      "integrity": "sha512-aOzRq8ZVecp6SRox95RTy2xGdku9juZtXjntOpmSRcUgXSeSKYytLC+R0BCLTqU2RUxSuoO7pPJRLcA/4bt8Jg=="
     },
     "node_modules/@gjsify/site": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/site/-/site-0.64.59.tgz",
-      "integrity": "sha512-AamgElLuEI4r+lNucHLdG+NDvmOAVc+02GoyjOpmwd9GooZmzF2qvGEEwyga63xZG2c/HbkQ8/ToJpUjvZND3A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/site/-/site-0.64.65.tgz",
+      "integrity": "sha512-h2F6izYCpixSD/+gioMXKODiQwHhkgRkNf2fSb2zjyRHnZowEtqdYMPblcUn7BQurNiRTco+LmGsw442fSYL2g==",
       "dependencies": {
-        "@gjsify/fs": "0.64.59",
-        "@gjsify/os": "0.64.59",
-        "@gjsify/url": "0.64.59",
-        "@gjsify/path": "0.64.59",
-        "@gjsify/crypto": "0.64.59",
-        "@gjsify/module": "0.64.59",
-        "@gjsify/console": "0.64.59",
-        "@gjsify/process": "0.64.59",
+        "@gjsify/fs": "0.64.65",
+        "@gjsify/os": "0.64.65",
+        "@gjsify/url": "0.64.65",
+        "@gjsify/path": "0.64.65",
+        "@gjsify/crypto": "0.64.65",
+        "@gjsify/module": "0.64.65",
+        "@gjsify/console": "0.64.65",
+        "@gjsify/process": "0.64.65",
         "fast-xml-parser": "^5.11.2",
         "qrcode-generator": "^2.0.4",
         "@girs/gdkpixbuf-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/sqlite": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite/-/sqlite-0.64.59.tgz",
-      "integrity": "sha512-joDpl0NS3LlejFaGUXF6QZA+a6lxUGbcewfu5Yy9yyUuqQRDhg7U82mKYkswtnjBqCAiI5yoaB5LUFPrM8R/DQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite/-/sqlite-0.64.65.tgz",
+      "integrity": "sha512-ymPeALqtxOm77zercTRDBVH1JH+Dewsk2BB5VY9ajd2NcJRUIY8RRAja+mQVVdkd+9ZkqzjPB92OdUSoSfWU/A==",
       "dependencies": {
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/sqlite-native": "0.64.59"
+        "@gjsify/sqlite-native": "0.64.65"
       },
       "peerDependencies": {
-        "@gjsify/native-sqlite-bridge": "0.64.59"
+        "@gjsify/native-sqlite-bridge": "0.64.65"
       },
       "peerDependenciesMeta": {
         "@gjsify/native-sqlite-bridge": {
@@ -1994,29 +1995,29 @@
       }
     },
     "node_modules/@gjsify/sqlite-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native/-/sqlite-native-0.64.59.tgz",
-      "integrity": "sha512-pJDPtaBXHD7jJ+R2JArL3cXpE6sbVa2FoxWtxPViVxSj3W1i+0hKT/AW83HKhhsRnNuvx4APmmKpfyolZM6y2Q==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native/-/sqlite-native-0.64.65.tgz",
+      "integrity": "sha512-IKJyeRqdG7lT5DUfnVb4coMKOBFiwgNfX7/jqCieqgmxE15y2NNli9qFn+gweWG07+eVGWXZGtsR096n+ZSVGg==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0"
       },
       "optionalDependencies": {
-        "@gjsify/sqlite-native-linux-x64": "0.64.59",
-        "@gjsify/sqlite-native-darwin-x64": "0.64.59",
-        "@gjsify/sqlite-native-linux-arm64": "0.64.59",
-        "@gjsify/sqlite-native-linux-ppc64": "0.64.59",
-        "@gjsify/sqlite-native-linux-s390x": "0.64.59",
-        "@gjsify/sqlite-native-darwin-arm64": "0.64.59",
-        "@gjsify/sqlite-native-linux-riscv64": "0.64.59"
+        "@gjsify/sqlite-native-linux-x64": "0.64.65",
+        "@gjsify/sqlite-native-darwin-x64": "0.64.65",
+        "@gjsify/sqlite-native-linux-arm64": "0.64.65",
+        "@gjsify/sqlite-native-linux-ppc64": "0.64.65",
+        "@gjsify/sqlite-native-linux-s390x": "0.64.65",
+        "@gjsify/sqlite-native-darwin-arm64": "0.64.65",
+        "@gjsify/sqlite-native-linux-riscv64": "0.64.65"
       }
     },
     "node_modules/@gjsify/sqlite-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-darwin-arm64/-/sqlite-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-cTQBYCTxd/kPh1/RDCtcOPiS517ady/LjRxsYPbzM1B9qwIhsJzuJvmyNFQ8TFJ8ojorw5zBUoZrGE1bdr5ILg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-darwin-arm64/-/sqlite-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-AOIs/SouRjt+PYLoWn0USGieQOcAhqu91t/s4QYGZ+lVKQ+B/nQEWgGaD8dzY1OwIQvcDn5waVmn/Q8IXCM5RA==",
       "os": [
         "darwin"
       ],
@@ -2026,9 +2027,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sqlite-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-darwin-x64/-/sqlite-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-TJubz2FEqizX0SaHqsBcGAYpKEv4j89sMU+o8HilH4c2zo4WjOyUNvUJvMv/+EHH8N+Wo8qaVQBsY8oqJqQXzg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-darwin-x64/-/sqlite-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-XjIunHcJB8Sxyh3fQVLYk0h/ApDK9bYi/dUNSrOsUimInSzRZ4daDfcYxikvtmjFMB/h2kqFvJZEdRUpPYQ1Lw==",
       "os": [
         "darwin"
       ],
@@ -2038,9 +2039,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sqlite-native-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-arm64/-/sqlite-native-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-cfeLD1o84hw8pbm9ljAn4XkfMXcoMDOGI002tdR8t2zH5PiaDfNa2YwM87Tz899oJWCHT7kLh+wGFP7OmWFLpQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-arm64/-/sqlite-native-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-QAxFG/9Prki325bNreqbmrPf/Lw9GhErlBSfX1qnzKk2wLvYiiq45R49WsQ9ofjftmrDcOk0zgahOCNBnZwizw==",
       "os": [
         "linux"
       ],
@@ -2050,9 +2051,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sqlite-native-linux-ppc64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-ppc64/-/sqlite-native-linux-ppc64-0.64.59.tgz",
-      "integrity": "sha512-vJmh9L+786kBVwxe1HNUk7yBWCUfGq4xGcPxaizAHZUdzD+G+z+PpSleDxqN82wVFiIRH3o9Q6E/9h3zAYqBpg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-ppc64/-/sqlite-native-linux-ppc64-0.64.65.tgz",
+      "integrity": "sha512-CKZRbJ4bV9rzi3dmJYcwoaztYa1mFEQiXC8hsUqydwGVqQ/LGn8lQaGVvTGxs8JO7Dsgr75yyz3cQUgQY35qsQ==",
       "os": [
         "linux"
       ],
@@ -2062,9 +2063,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sqlite-native-linux-riscv64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-riscv64/-/sqlite-native-linux-riscv64-0.64.59.tgz",
-      "integrity": "sha512-EXuSqhhU0md6eH5m6qvtDNoBBaP/T8vYw7sYvfgRBbjDttVHK4CEmPZ/TuiiTlxebDGJRMzGVhOYpP28BPFeMA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-riscv64/-/sqlite-native-linux-riscv64-0.64.65.tgz",
+      "integrity": "sha512-j1b7d3Ymp7/dCaS4JpA6lQtVb+uclgnhIJQGEc1SduiA1pbmtKG1l+cgZt0pAHXYK6eXPIa9ssekH+1ex1kGgA==",
       "os": [
         "linux"
       ],
@@ -2077,9 +2078,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sqlite-native-linux-s390x": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-s390x/-/sqlite-native-linux-s390x-0.64.59.tgz",
-      "integrity": "sha512-K+mNDZUgqTIjkqlrjpNzf0LIAa+6jL92ui/Wn3D631AheCp0fQ6PCA6vMPFw9pQGNAO4P6dSRvQdSdZ3qvIrWA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-s390x/-/sqlite-native-linux-s390x-0.64.65.tgz",
+      "integrity": "sha512-ULZxwyOn+AleT15oINkezihkg/vsbLYg3RAvrn7sWLno5P8rGSIjTVWRHEsnajGCj6ZKD660/M+x6JcQ9mOTBQ==",
       "os": [
         "linux"
       ],
@@ -2089,9 +2090,9 @@
       "optional": true
     },
     "node_modules/@gjsify/sqlite-native-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-x64/-/sqlite-native-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-4q+F6fnhY1K5YMbxH9dHlMDkLWQ1F7uNGP+l2d1+blXh9r6tYjGNEX7dwX0AOvkf5vSejCBxwmL7l0RluzVlTQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sqlite-native-linux-x64/-/sqlite-native-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-0H39oNzWafd2TUkO3AqWyxAwrUt2QHXTSRCPFbRyoWao/NcchUH8QMbQO8Y4Xx/ZfVpNRmY9fzjwMOUN44MrOQ==",
       "os": [
         "linux"
       ],
@@ -2101,59 +2102,59 @@
       "optional": true
     },
     "node_modules/@gjsify/stream": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/stream/-/stream-0.64.59.tgz",
-      "integrity": "sha512-xsu9MB96h/TtmfTkgfOFTI9AqMoIndwUESVw3Iu/hzG7/iYeP3RBMGC9lpNx+1UoSwZ+7x0hoC1NBnqiIrXHug==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/stream/-/stream-0.64.65.tgz",
+      "integrity": "sha512-5auL/Y3bfjUJflT2W0HntOVv2ii4jbu3ioUNiHMmseEklQvhZwwOJ2I/0rir+Du9Tkc0PxBLKRNCNiQHtbiaiw==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/web-streams": "0.64.59"
+        "@gjsify/utils": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/web-streams": "0.64.65"
       }
     },
     "node_modules/@gjsify/string_decoder": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/string_decoder/-/string_decoder-0.64.59.tgz",
-      "integrity": "sha512-xDuD42IQpbdVddcs2rC2HL8lHN03e97y5IOgcbB5kUGm7+cJEZZITzOyEGf5LTOy/ha5kOELH475Y18y/s0Klw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/string_decoder/-/string_decoder-0.64.65.tgz",
+      "integrity": "sha512-hU2Ilc9IoQ8xPU1TwFZeaRYL954pTTYwi3nHb/3RNjyp21Va318cSCDO+ZV8GmLeLhsJtRmTkt407ZrqqXfmSw==",
       "dependencies": {
-        "@gjsify/buffer": "0.64.59"
+        "@gjsify/buffer": "0.64.65"
       }
     },
     "node_modules/@gjsify/sys": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/sys/-/sys-0.64.59.tgz",
-      "integrity": "sha512-DvRxmpYxriV8rbWDhECv0BdOerAn1ohPzvy3jmE9HKqsZCTDBPThB0z55k8h3E/dj0m4u038vNkHpwvEofylpg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/sys/-/sys-0.64.65.tgz",
+      "integrity": "sha512-yJnojdbSnaoypToAZRihiONWEsvbo6WGggnWd0qozvxidVuJ146zsV7MpWq2kxCa1Wa6j1FEhqBpSFRTbcKWTg==",
       "dependencies": {
-        "@gjsify/util": "0.64.59"
+        "@gjsify/util": "0.64.65"
       }
     },
     "node_modules/@gjsify/tar": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tar/-/tar-0.64.59.tgz",
-      "integrity": "sha512-MqDt7kJr/4N5Y44K8GZu8ibVKxc5fELaJaqZ3UTDorUQ0/y4Oy7SKQNXv8Qq2/x/ccZXpyBkUtUkEtJm1jsCvA=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tar/-/tar-0.64.65.tgz",
+      "integrity": "sha512-DQMrbD/xkczw1Bkeu9/oCHu8v6zyjs7HwateDRYaWr/ffAh8i+XpbkCQkbqxwyn15mnw2UVvPJS0L0Uou1/37Q=="
     },
     "node_modules/@gjsify/terminal-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native/-/terminal-native-0.64.59.tgz",
-      "integrity": "sha512-C424fxtxoQAVS2kLzM208GicE9ujJ5hTrQLkY0eHkMmbLSilUn5Nv4n0U0s6R+wQ1mvrVqNzSLWegNMDa8xgZg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native/-/terminal-native-0.64.65.tgz",
+      "integrity": "sha512-JYc55hK0uXZzxi5vkUkihF0CWn1xKWbQ6SyVIxBRkMEfjM8jruPeTGVVIIwhTnGppKdxCwUFhsKRqOPd7rObDQ==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0"
       },
       "optionalDependencies": {
-        "@gjsify/terminal-native-linux-x64": "0.64.59",
-        "@gjsify/terminal-native-darwin-x64": "0.64.59",
-        "@gjsify/terminal-native-linux-arm64": "0.64.59",
-        "@gjsify/terminal-native-linux-ppc64": "0.64.59",
-        "@gjsify/terminal-native-linux-s390x": "0.64.59",
-        "@gjsify/terminal-native-darwin-arm64": "0.64.59",
-        "@gjsify/terminal-native-linux-riscv64": "0.64.59"
+        "@gjsify/terminal-native-linux-x64": "0.64.65",
+        "@gjsify/terminal-native-darwin-x64": "0.64.65",
+        "@gjsify/terminal-native-linux-arm64": "0.64.65",
+        "@gjsify/terminal-native-linux-ppc64": "0.64.65",
+        "@gjsify/terminal-native-linux-s390x": "0.64.65",
+        "@gjsify/terminal-native-darwin-arm64": "0.64.65",
+        "@gjsify/terminal-native-linux-riscv64": "0.64.65"
       }
     },
     "node_modules/@gjsify/terminal-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-darwin-arm64/-/terminal-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-gGzSuAWKCDDlK6zLDXyRwWcivDDWfXIV0uxeYBcLj695vdAK5LaLw9dlGF6IMHl40CU7prHk3Jpaiy6NO8+Png==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-darwin-arm64/-/terminal-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-bmXU/9gzpF9zAjpASfql0brZ61QRNdpfJ2xi15tHnXI/DzTKB97CXFsLTLT+w2vCbp5uTESqs7BuuZiyel6Upw==",
       "os": [
         "darwin"
       ],
@@ -2163,9 +2164,9 @@
       "optional": true
     },
     "node_modules/@gjsify/terminal-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-darwin-x64/-/terminal-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-8mY1s55VOkAgmgbnNxZbPhkDQGCZfbCWgvOiWUxQchQoj/ahbBjrYxnAAUktlCBm6zwLObweOxNIwH1LPg/z4w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-darwin-x64/-/terminal-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-rIi/GTtvhSdJD6i/Wq8a78/ix2/pi1ZZrFB/TRiNb7ni/dDpfCBqaJXUKEzp3nlu6wuNHyzf/GKCznpuKSvXTg==",
       "os": [
         "darwin"
       ],
@@ -2175,9 +2176,9 @@
       "optional": true
     },
     "node_modules/@gjsify/terminal-native-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-arm64/-/terminal-native-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-3DT7tt3DfS7705rZgXgdpkp63OiJHTh2BQL9azdq2iB0JMgNtSeyXwdCHh4Ya2Aq5mRXt5BCbDnjVetn9s5bZA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-arm64/-/terminal-native-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-vLzsfZjSBOabWP3S+HS4NcMYZ9pVu3e3qjfIGULdRpImxVwfNs+l757HNOk5eqW21o1d3a/jz5GVL4Czwp2vTg==",
       "os": [
         "linux"
       ],
@@ -2187,9 +2188,9 @@
       "optional": true
     },
     "node_modules/@gjsify/terminal-native-linux-ppc64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-ppc64/-/terminal-native-linux-ppc64-0.64.59.tgz",
-      "integrity": "sha512-D5M6eM5uCLXqM3HiFNWJks7bHj7A2uiD2kLW27U8yGfWv2LR71opdzMAFuqZUiyHVB4+1Zx4PSGeYO0X0Xzrhw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-ppc64/-/terminal-native-linux-ppc64-0.64.65.tgz",
+      "integrity": "sha512-va0mZXd6M1nR7HF3J2MBIqaOn3332Trg6gUZGeLKJYzgtofuutPTGHkE+euJajNSDo+kjbu5BowBO8rPDPZlug==",
       "os": [
         "linux"
       ],
@@ -2199,9 +2200,9 @@
       "optional": true
     },
     "node_modules/@gjsify/terminal-native-linux-riscv64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-riscv64/-/terminal-native-linux-riscv64-0.64.59.tgz",
-      "integrity": "sha512-hqYZBHssF2q/cW9OM06fQyVdgHTcB1ZyZqpzD/g+MLCZYWm4DRZedBOHOPVJidTfys0tcyzSljEfiizsDVvNMg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-riscv64/-/terminal-native-linux-riscv64-0.64.65.tgz",
+      "integrity": "sha512-5evDXsppNX7L/DwkrRyI6HRB8SXzKTM3WOPjNWvjji9EEaM6T8aRIGqYnKrF/uRGvMuSSZ7PFMNFPIGcOL2ywg==",
       "os": [
         "linux"
       ],
@@ -2214,9 +2215,9 @@
       "optional": true
     },
     "node_modules/@gjsify/terminal-native-linux-s390x": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-s390x/-/terminal-native-linux-s390x-0.64.59.tgz",
-      "integrity": "sha512-617Z0MIdL5jiVL1rnNvVQGf6+lvXxfhx5PHYxVxhUigcZU/R+gX8zimL2LjSY5E9T22XCNK4N25xcYAA80QgZQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-s390x/-/terminal-native-linux-s390x-0.64.65.tgz",
+      "integrity": "sha512-66n5Ih9js0pSgGiDnHHgbajLCrrRQLz0Ce0Ku3bVxAarakwSGVjhbtCARRaE306e2YzB6iBzt8313iwnG7ly5g==",
       "os": [
         "linux"
       ],
@@ -2226,9 +2227,9 @@
       "optional": true
     },
     "node_modules/@gjsify/terminal-native-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-x64/-/terminal-native-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-rxvw1hPrqQ1+XK4J6kFJjgHpC6wtUMLF7wLJi0dI2p1iAzdF1MQ4ngnAQPgpf3RVoroAo6szGqgBDaQ9X36Bgw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/terminal-native-linux-x64/-/terminal-native-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-4VwD39/A/a4A8RMRA6INgU4QIjyD2KNbyC7ZdCy6H4JQOR5kjEadpjVycpNb6qoC1fs10kYJzqxScem4t3/20g==",
       "os": [
         "linux"
       ],
@@ -2238,45 +2239,45 @@
       "optional": true
     },
     "node_modules/@gjsify/timers": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/timers/-/timers-0.64.59.tgz",
-      "integrity": "sha512-/6fbpte0Yrihp8aWJy/+LmJdBktuy4GJ63RNXMnD9D2dnp56h7WwiYOPJFjSDnCyj74/DXdtV6vtn+pNGCboIg=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/timers/-/timers-0.64.65.tgz",
+      "integrity": "sha512-EiuEgA8wXn0p6fUNDvPu9iQIX+soAsJ1u5MUPqKpC7LbCudWlKcG63znLIav9wFh4GQePSwz8kJZbU3GYNAa3A=="
     },
     "node_modules/@gjsify/tls": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls/-/tls-0.64.59.tgz",
-      "integrity": "sha512-ONFxYNiusT+oX5BvACd5nZlCazagoktZs+69wGfL+OV5RMk+pM1aEeYyLItCfrGPFT1E8Xs2YJ9INaGv0hVAXg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls/-/tls-0.64.65.tgz",
+      "integrity": "sha512-yJnqbaO3Xcw8162G+TIB2ngMP/H7ssQxSQdwTPhRSl6pnXIXqofjCFyk/cu30whz10RKhF2VUzmQ4P17Mfr0NQ==",
       "dependencies": {
-        "@gjsify/net": "0.64.59",
+        "@gjsify/net": "0.64.65",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/tls-native": "0.64.59"
+        "@gjsify/tls-native": "0.64.65"
       }
     },
     "node_modules/@gjsify/tls-native": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native/-/tls-native-0.64.59.tgz",
-      "integrity": "sha512-/1qRWP6gHykIdIWHNLINiBuQJ5tVlWyYHMDgd2ScBnXZbmIkAY9YCNJCf9ZpHCcsYH0U1vcNeLKF6V11Khlpug==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native/-/tls-native-0.64.65.tgz",
+      "integrity": "sha512-ZA2kif4vQ/kkMmVKchcxIYM7xF26i7JVKWN6dobM1foixSGzN04CshSVK+Cuq6q0B3g1ToFZcg7X1sQ4FJ8aFQ==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/gobject-2.0": "5.4.0"
       },
       "optionalDependencies": {
-        "@gjsify/tls-native-linux-x64": "0.64.59",
-        "@gjsify/tls-native-darwin-x64": "0.64.59",
-        "@gjsify/tls-native-linux-arm64": "0.64.59",
-        "@gjsify/tls-native-linux-ppc64": "0.64.59",
-        "@gjsify/tls-native-linux-s390x": "0.64.59",
-        "@gjsify/tls-native-darwin-arm64": "0.64.59",
-        "@gjsify/tls-native-linux-riscv64": "0.64.59"
+        "@gjsify/tls-native-linux-x64": "0.64.65",
+        "@gjsify/tls-native-darwin-x64": "0.64.65",
+        "@gjsify/tls-native-linux-arm64": "0.64.65",
+        "@gjsify/tls-native-linux-ppc64": "0.64.65",
+        "@gjsify/tls-native-linux-s390x": "0.64.65",
+        "@gjsify/tls-native-darwin-arm64": "0.64.65",
+        "@gjsify/tls-native-linux-riscv64": "0.64.65"
       }
     },
     "node_modules/@gjsify/tls-native-darwin-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-darwin-arm64/-/tls-native-darwin-arm64-0.64.59.tgz",
-      "integrity": "sha512-83ixgvdIrxu5ByEWzRBw+cAsxto6KPChVJaB6SOZdlfrurAUQlz5BxBU6CgPBhDRU9zSOvc3jh0hhDRV5R36Ug==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-darwin-arm64/-/tls-native-darwin-arm64-0.64.65.tgz",
+      "integrity": "sha512-e7Hh6xCRYt62ukDxGmjXb6DSUTFKefD7Bzh1WnUwUFOkNTtd6BEbMsKw92sfHXKFdOdJxNjWdT4KuaJ5tMY5lA==",
       "os": [
         "darwin"
       ],
@@ -2286,9 +2287,9 @@
       "optional": true
     },
     "node_modules/@gjsify/tls-native-darwin-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-darwin-x64/-/tls-native-darwin-x64-0.64.59.tgz",
-      "integrity": "sha512-I8u1rWezIcmLc6WlT57oT6i9xmOgnPgw3OyIFlVxRYt8N7/o/yet3/5+VBK9lH4HJ3li4C13itNEZpm0T5kc/A==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-darwin-x64/-/tls-native-darwin-x64-0.64.65.tgz",
+      "integrity": "sha512-yYhhZLrlVm/X2Xsjjo2cnQ9fwpPtSO9LNMNLbkSPKekYpCTtYozuvh9IDQap+1hzjeVG7u5k9URP0+wF57ypxQ==",
       "os": [
         "darwin"
       ],
@@ -2298,9 +2299,9 @@
       "optional": true
     },
     "node_modules/@gjsify/tls-native-linux-arm64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-arm64/-/tls-native-linux-arm64-0.64.59.tgz",
-      "integrity": "sha512-56/9QDSNp7SuceeKNM37bpgE/2ASqMJGAYnjtwAgDmVFFX60H3RZzHRgRAWqPp6XTMPMiKyqeC1faMoFHi+VHg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-arm64/-/tls-native-linux-arm64-0.64.65.tgz",
+      "integrity": "sha512-8x/k1eKk9V0L05i1eSx79joK/S8l7W+83kVrfwb2o3UbvB6UPKEQxit9W/Tez/ddiCXrOsuOUsuwl5hUIl84RQ==",
       "os": [
         "linux"
       ],
@@ -2310,9 +2311,9 @@
       "optional": true
     },
     "node_modules/@gjsify/tls-native-linux-ppc64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-ppc64/-/tls-native-linux-ppc64-0.64.59.tgz",
-      "integrity": "sha512-uV/IPa+kOa80zzuEiMhSjlW03hvNDECcXILSb2gDi9DnrdIb4bahbH1oOIjYVQSGQYERLUHitkFG7Qklao8Pzw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-ppc64/-/tls-native-linux-ppc64-0.64.65.tgz",
+      "integrity": "sha512-gZP4thzpdPtxnoLYMb/pMceHWTY01i6BFnKA8di8SzfjlujOdFB6AFTzutMvhEUsfjU3p0ExqvS5IlCWV8fA6g==",
       "os": [
         "linux"
       ],
@@ -2322,9 +2323,9 @@
       "optional": true
     },
     "node_modules/@gjsify/tls-native-linux-riscv64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-riscv64/-/tls-native-linux-riscv64-0.64.59.tgz",
-      "integrity": "sha512-pBNk1g5Bj6e4V8C9psY/HLQrEV4QaGJvG4ueRA3fwo5kzOxHsa/v60QMxrlc6KPrceQXl6A1HUY68by/jz1ZfQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-riscv64/-/tls-native-linux-riscv64-0.64.65.tgz",
+      "integrity": "sha512-0nmBfmUD+NDRfODR5PQ6cpFypoEPn0jGg8dEMiQEGfFOK7Gd902/VXxIfT4H6BJJNS0Bu7iWl9ele0leqweYzA==",
       "os": [
         "linux"
       ],
@@ -2337,9 +2338,9 @@
       "optional": true
     },
     "node_modules/@gjsify/tls-native-linux-s390x": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-s390x/-/tls-native-linux-s390x-0.64.59.tgz",
-      "integrity": "sha512-av7QELQO0WV3EYwQI51zGDqzbczwSkvbcSQ3RBdtDXmIRj9/eeps3LqH0JjBtR0FyAlxHLTa9txeK9nu+RvDGA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-s390x/-/tls-native-linux-s390x-0.64.65.tgz",
+      "integrity": "sha512-rSLSr00al4PG1+EHdjpas5QxDtZqcePNxjCdV80FBDfDAaa0ZGCz/uPF5Kb6H9ZcuqM8vyZbJF3edcDF/z1VTQ==",
       "os": [
         "linux"
       ],
@@ -2349,9 +2350,9 @@
       "optional": true
     },
     "node_modules/@gjsify/tls-native-linux-x64": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-x64/-/tls-native-linux-x64-0.64.59.tgz",
-      "integrity": "sha512-2NSIBtbAJs1RqVxGNLaGXQl7I8PyOLOghs6egWiZRJsJuMQh1uQYvJBVPbHva9Hf+VW24Surji3OBNPD6YotcQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tls-native-linux-x64/-/tls-native-linux-x64-0.64.65.tgz",
+      "integrity": "sha512-YygfBXxFxtj6STYMuhaiz0BbhWnFxIIva5NRLCosGSH0bKNmsQ3h7XPKvMW0T2AHGfmZ7+SA1YxsfTslgu9QlA==",
       "os": [
         "linux"
       ],
@@ -2361,74 +2362,74 @@
       "optional": true
     },
     "node_modules/@gjsify/tsc": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tsc/-/tsc-0.64.59.tgz",
-      "integrity": "sha512-tKlRU/ZspaVzIwotQdI3o6FR7guJCXdcTnjzIyriKv774m5NIG2sLZdtK0AeOUbyBD0uvCk+lhSYTJgQYJ4y1w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tsc/-/tsc-0.64.65.tgz",
+      "integrity": "sha512-wsQZte7vYjOQ3IY2XWQWn9/GPnNOGC8VaNqx2ZpkOeq/nrU+qwqP+tASkIBZkjmTkUChuiAP/TlW7ZhPdaSh7w==",
       "dependencies": {
-        "@gjsify/fs": "0.64.59",
-        "@gjsify/os": "0.64.59",
-        "@gjsify/path": "0.64.59",
-        "@gjsify/crypto": "0.64.59",
-        "@gjsify/console": "0.64.59",
-        "@gjsify/inspector": "0.64.59",
-        "@gjsify/perf_hooks": "0.64.59",
-        "@gjsify/web-globals": "0.64.59",
-        "@gjsify/node-globals": "0.64.59"
+        "@gjsify/fs": "0.64.65",
+        "@gjsify/os": "0.64.65",
+        "@gjsify/path": "0.64.65",
+        "@gjsify/crypto": "0.64.65",
+        "@gjsify/console": "0.64.65",
+        "@gjsify/inspector": "0.64.65",
+        "@gjsify/perf_hooks": "0.64.65",
+        "@gjsify/web-globals": "0.64.65",
+        "@gjsify/node-globals": "0.64.65"
       },
       "bin": {
         "gjsify-tsc": "./dist/tsc.gjs.mjs"
       }
     },
     "node_modules/@gjsify/tty": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/tty/-/tty-0.64.59.tgz",
-      "integrity": "sha512-HFJ4qbMZ2KnEb4uoLRiluqmuYplx1b29MaKGB0hgqLgbePMunKkanLWTuWhLSLVWhoc2PFVgLiOYjRCbbo8D0w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/tty/-/tty-0.64.65.tgz",
+      "integrity": "sha512-CWWsyTFc0e3m03tYIfx2WUv0ZOMlYmFUAO8qhpaowx/XE2x/fy1LKnykTzAEOjhCDRVKpfOY05eGXFc7kWGzVQ==",
       "dependencies": {
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/stream": "0.64.59",
-        "@gjsify/terminal-native": "0.64.59"
+        "@gjsify/stream": "0.64.65",
+        "@gjsify/terminal-native": "0.64.65"
       }
     },
     "node_modules/@gjsify/unit": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/unit/-/unit-0.64.59.tgz",
-      "integrity": "sha512-GHEK/EEl/nboqlrFTmzZAbQJln0DE4YlQ6l1+eur9uEpUzLcGrkFQgYUCECkcJJ3Wz9SwJa1pW2+tN08p7RUzQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/unit/-/unit-0.64.65.tgz",
+      "integrity": "sha512-iSX5QbipOsuFB7e6R9TrpRa1BLiQyAuydmf0l5iXkwkbze/zLJQWzARpxuXsszGeCdkUbhKW3zkTeEQy4DGrYA==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59",
-        "@gjsify/assert": "0.64.59",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/process": "0.64.59",
-        "@gjsify/runtime": "0.64.59",
-        "@gjsify/web-globals": "0.64.59",
-        "@gjsify/web-streams": "0.64.59",
-        "@gjsify/dom-elements": "0.64.59",
-        "@gjsify/node-globals": "0.64.59",
-        "@gjsify/dom-exception": "0.64.59",
-        "@gjsify/abort-controller": "0.64.59"
+        "@gjsify/utils": "0.64.65",
+        "@gjsify/assert": "0.64.65",
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/process": "0.64.65",
+        "@gjsify/runtime": "0.64.65",
+        "@gjsify/web-globals": "0.64.65",
+        "@gjsify/web-streams": "0.64.65",
+        "@gjsify/dom-elements": "0.64.65",
+        "@gjsify/node-globals": "0.64.65",
+        "@gjsify/dom-exception": "0.64.65",
+        "@gjsify/abort-controller": "0.64.65"
       }
     },
     "node_modules/@gjsify/url": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/url/-/url-0.64.59.tgz",
-      "integrity": "sha512-JREvrqEJCCHQ/Zph8wnCpnnGaTzmIuYuxXSEIcAcvO09R8n/UE0xuHngrXmlHm2gFJ4sow1r5q3NBglc6nXlSg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/url/-/url-0.64.65.tgz",
+      "integrity": "sha512-aqd0MAclOgWD7gLNhbxa3Z19zDCVRHhMsudOrtP6wppDS0tmPVwbTuM6Gs+D2/ZQ6oSMgTf4OFqpRJ0C+OsNTg==",
       "dependencies": {
-        "@gjsify/path": "0.64.59",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/path": "0.64.65",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/util": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/util/-/util-0.64.59.tgz",
-      "integrity": "sha512-YKR5xeyubH4OmI9NCoIATLacErYtLrH092f3+wC4yAEBwMiieOa1LFXNhxXEMmGeC66yQsL80gD8OJWFt4fxTw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/util/-/util-0.64.65.tgz",
+      "integrity": "sha512-wKDeNi0pcAtqyZWKH/by3PIlsk/Lwg2L7Ie7CCG3nij5IXaw966uSctsqWaIyCwO/EaNR8ELlQkbrVFtwPEU9g==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59"
+        "@gjsify/utils": "0.64.65"
       }
     },
     "node_modules/@gjsify/utils": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/utils/-/utils-0.64.59.tgz",
-      "integrity": "sha512-FreuwVFp1tjcSqqLJRsLtnGDhIF91i3h2GHGdYQOcUf23UESViNKzLg9kXnd5PY6eX/a2DEd2WUgawyxUxmJpQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/utils/-/utils-0.64.65.tgz",
+      "integrity": "sha512-CsIL+3MMd1pJnFbB7gIkyuQi4qZW69KastSqVMQoBvxyq8lnaR8+R8ODvEr1PyMIsTDHl66VkZ1cdPhjQcn8AQ==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gio-2.0": "5.4.0",
@@ -2439,20 +2440,20 @@
       }
     },
     "node_modules/@gjsify/v8": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/v8/-/v8-0.64.59.tgz",
-      "integrity": "sha512-k1/60z4i7gNtK68c1imgUiHPpKh0M7DzudL5No34Al7nQQrUPfysq5Ngl2XAPdrp1sJVufaPhY6o7ygyly11zA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/v8/-/v8-0.64.65.tgz",
+      "integrity": "sha512-21LLYaNrGmiTepTraXU0Y2Y11b9DWGNEHrjg/nbVKAH/2vi+VTv8w7b+GvVb+zx3cG3/cvyJsZP5nGsBi8QRSg==",
       "dependencies": {
         "@girs/glib-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/vite-plugin-blueprint": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/vite-plugin-blueprint/-/vite-plugin-blueprint-0.64.59.tgz",
-      "integrity": "sha512-91NzNNvCuQ89XdMgSyXWxrlkYM+rVGtV54eV9ojcvFxTb0gfhAESSeCS9XpZ4KclPdJ3/lkf00ROYzFGIzj8kg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/vite-plugin-blueprint/-/vite-plugin-blueprint-0.64.65.tgz",
+      "integrity": "sha512-VhLnE5TO3SFK5jNipN+gC4n5BXcTqWLcdXegmRzuNchJM93uu75pFjGuvTGdO/xgXRJNaUdn88wxOgBJkbCkBQ==",
       "dependencies": {
         "minify-xml": "^4.5.2",
-        "@gjsify/blueprint": "0.64.59"
+        "@gjsify/blueprint": "0.64.65"
       },
       "peerDependencies": {
         "vite": "^8.1.3",
@@ -2468,9 +2469,9 @@
       }
     },
     "node_modules/@gjsify/vite-plugin-gettext": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/vite-plugin-gettext/-/vite-plugin-gettext-0.64.59.tgz",
-      "integrity": "sha512-WMssQXiqPmap8qTfQN/iNA6l6P8FgFJlkT20J2pU/VuE/4QK0Z7dO/CTEX5v0RDwLATP2oy0xCoXgaDBHJg93g==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/vite-plugin-gettext/-/vite-plugin-gettext-0.64.65.tgz",
+      "integrity": "sha512-yCaZm8rm60aCr041whp3uZcuQoVYfgsyR6sIciFafe6//AOA1b1daKUohOomv0VWXgYcnRVUOnCNwbM9iFtUFQ==",
       "dependencies": {
         "execa": "^9.6.1",
         "fast-glob": "^3.3.3",
@@ -2490,156 +2491,156 @@
       }
     },
     "node_modules/@gjsify/vm": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/vm/-/vm-0.64.59.tgz",
-      "integrity": "sha512-pYnPiprcSJLXd0bdYKsjNa3bHi8FKqhrYKugzcV67P6FhJjC17b0fnymO18sbSCO6CjQQr2HoEYfNlcUkoVytQ=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/vm/-/vm-0.64.65.tgz",
+      "integrity": "sha512-S+G/b5DuSG9uSjuM8x6SbH1MqqqtarfD98VFj4J1KpNvq0MBg2rjT50+8ZeZJdxdoREDtkm+UXqSxdBWP94ETw=="
     },
     "node_modules/@gjsify/web-globals": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/web-globals/-/web-globals-0.64.59.tgz",
-      "integrity": "sha512-PcJmDsHI5QabZRrIsTqHPoTJYd/RBKvq0PIL2PQpKR4xBosNG4cbONGmTekQyjRbteU4N0Gi7kRV8XiGAXzoaA==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/web-globals/-/web-globals-0.64.65.tgz",
+      "integrity": "sha512-eguQbZAjj1iOt+JFWsKohAHX4TMenIFDDJhs7rj8CVCe1bJ61SvpJBDo8cXyumgQ7SgBhSIJ6qQR2CCyQbX/NQ==",
       "dependencies": {
-        "@gjsify/url": "0.64.59",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/gamepad": "0.64.59",
-        "@gjsify/formdata": "0.64.59",
-        "@gjsify/webcrypto": "0.64.59",
-        "@gjsify/dom-events": "0.64.59",
-        "@gjsify/perf_hooks": "0.64.59",
-        "@gjsify/eventsource": "0.64.59",
-        "@gjsify/web-streams": "0.64.59",
-        "@gjsify/dom-exception": "0.64.59",
-        "@gjsify/abort-controller": "0.64.59",
-        "@gjsify/compression-streams": "0.64.59"
+        "@gjsify/url": "0.64.65",
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/gamepad": "0.64.65",
+        "@gjsify/formdata": "0.64.65",
+        "@gjsify/webcrypto": "0.64.65",
+        "@gjsify/dom-events": "0.64.65",
+        "@gjsify/perf_hooks": "0.64.65",
+        "@gjsify/eventsource": "0.64.65",
+        "@gjsify/web-streams": "0.64.65",
+        "@gjsify/dom-exception": "0.64.65",
+        "@gjsify/abort-controller": "0.64.65",
+        "@gjsify/compression-streams": "0.64.65"
       }
     },
     "node_modules/@gjsify/web-polyfills": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/web-polyfills/-/web-polyfills-0.64.59.tgz",
-      "integrity": "sha512-atX3WXlaU9G773UljAFb0z2eCopfITOLDIzHOALaoTrkrvEtzLOMb4PKy59NqhyGPjlwJTh2MHW7d0w9VmlC8w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/web-polyfills/-/web-polyfills-0.64.65.tgz",
+      "integrity": "sha512-cuhjVifOwg5fN1WbM8S8cpRZ8XoFytIVfiJTruGNZbOg9W6Qqn0vhMDzO0nBrI6N0weAp9lcmr6a3D4xbabjFA==",
       "dependencies": {
-        "@gjsify/fetch": "0.64.59",
-        "@gjsify/gamepad": "0.64.59",
-        "@gjsify/formdata": "0.64.59",
-        "@gjsify/webaudio": "0.64.59",
-        "@gjsify/domparser": "0.64.59",
-        "@gjsify/webcrypto": "0.64.59",
-        "@gjsify/websocket": "0.64.59",
-        "@gjsify/dom-events": "0.64.59",
-        "@gjsify/webstorage": "0.64.59",
-        "@gjsify/eventsource": "0.64.59",
-        "@gjsify/web-globals": "0.64.59",
-        "@gjsify/web-streams": "0.64.59",
-        "@gjsify/webassembly": "0.64.59",
-        "@gjsify/dom-exception": "0.64.59",
-        "@gjsify/xmlhttprequest": "0.64.59",
-        "@gjsify/message-channel": "0.64.59",
-        "@gjsify/abort-controller": "0.64.59",
-        "@gjsify/compression-streams": "0.64.59"
+        "@gjsify/fetch": "0.64.65",
+        "@gjsify/gamepad": "0.64.65",
+        "@gjsify/formdata": "0.64.65",
+        "@gjsify/webaudio": "0.64.65",
+        "@gjsify/domparser": "0.64.65",
+        "@gjsify/webcrypto": "0.64.65",
+        "@gjsify/websocket": "0.64.65",
+        "@gjsify/dom-events": "0.64.65",
+        "@gjsify/webstorage": "0.64.65",
+        "@gjsify/eventsource": "0.64.65",
+        "@gjsify/web-globals": "0.64.65",
+        "@gjsify/web-streams": "0.64.65",
+        "@gjsify/webassembly": "0.64.65",
+        "@gjsify/dom-exception": "0.64.65",
+        "@gjsify/xmlhttprequest": "0.64.65",
+        "@gjsify/message-channel": "0.64.65",
+        "@gjsify/abort-controller": "0.64.65",
+        "@gjsify/compression-streams": "0.64.65"
       }
     },
     "node_modules/@gjsify/web-streams": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/web-streams/-/web-streams-0.64.59.tgz",
-      "integrity": "sha512-RxevETtGBFqQVkPpwoBV69A3jzv4G7GlCYapYHP15F4DisUwK1Xp8qtYkbJ6G8qDiCIMj3xILxxLibQOftU+Tg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/web-streams/-/web-streams-0.64.65.tgz",
+      "integrity": "sha512-GlfRzmFzTQuZui2+ZR18vd6LTY4bAomyqs7FxfXmW6QS7WynfA3hTSGk55d/0C81MTkQjoAW2b+fXf5Rmv4ilA==",
       "dependencies": {
-        "@gjsify/utils": "0.64.59"
+        "@gjsify/utils": "0.64.65"
       }
     },
     "node_modules/@gjsify/webassembly": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/webassembly/-/webassembly-0.64.59.tgz",
-      "integrity": "sha512-SZbZbi+UguvhDJYdItC0F3DXohEnKnTzCJQx394RMkF/s/Q0BTpPYaiXWM/slWtnXNK5Awclt8yMPUzTmM3cJg=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/webassembly/-/webassembly-0.64.65.tgz",
+      "integrity": "sha512-E4wDYeURrftJHxd2y4/bOdCzzt9M2e3kcynCinxCrVGhcWI4ECfjNrmp6KjniE5yEXiLbJGZCojnHJqQYJx+pg=="
     },
     "node_modules/@gjsify/webaudio": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/webaudio/-/webaudio-0.64.59.tgz",
-      "integrity": "sha512-mut2JtFx6BPGoiWLSnK5wZ0Ksc5AmRAFev8axGTfsKLiUkePk8rWTQV51mCPT1cjdsUB1+seNrqfxJWDDIjfng==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/webaudio/-/webaudio-0.64.65.tgz",
+      "integrity": "sha512-WmpYeoSOIkPkH8zEfoojFse1SF76XSaGhj5VsbyyNSMeYnLu+W+B5NPy/SVPjgCjeWggzKVfyZi8ggKkJV7n0g==",
       "dependencies": {
-        "@gjsify/dom-events": "0.64.59"
+        "@gjsify/dom-events": "0.64.65"
       }
     },
     "node_modules/@gjsify/webcrypto": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/webcrypto/-/webcrypto-0.64.59.tgz",
-      "integrity": "sha512-wNgrLBQDz2dYld7PX7UUIu88PEE8COR4aRHYsvqD9DOhg7MlaI6rwe/AysvDyHlROcbMMc+uMSEdPa6lg96WGQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/webcrypto/-/webcrypto-0.64.65.tgz",
+      "integrity": "sha512-iZkHbD+UJ2jIk15jtzCLHmCjig/TA/7RpvE5DXvqSRcmbQtbHMPf86O92vOoP6RotpmEDksUqm6cw9qhDxSWjQ==",
       "dependencies": {
-        "@gjsify/dom-exception": "0.64.59"
+        "@gjsify/dom-exception": "0.64.65"
       }
     },
     "node_modules/@gjsify/websocket": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/websocket/-/websocket-0.64.59.tgz",
-      "integrity": "sha512-JSdtokRs/2fI2XB9d188Vzj4DUH1O+uLRtZDxNYsdeytwG5/XrAgC87wj3H6PGLGN0c+BK5a54wFWoTjNBnzlw==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/websocket/-/websocket-0.64.65.tgz",
+      "integrity": "sha512-gCS7J3wu4GeFeZiD53VqB9U78G6y7sb7zUvS5fOoUFMnn6ICR9RxiBd21BCU2mcxWUeIQbV5CjpRXB736yGZpA==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gio-2.0": "5.4.0",
         "@girs/glib-2.0": "5.4.0",
         "@girs/soup-3.0": "5.4.0",
-        "@gjsify/dom-events": "0.64.59"
+        "@gjsify/dom-events": "0.64.65"
       }
     },
     "node_modules/@gjsify/webstorage": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/webstorage/-/webstorage-0.64.59.tgz",
-      "integrity": "sha512-WqkFd+8L602Xbc2bbvLaOaok0rKx47FzHNzzQkiMAUTvLW+lW3MoCz/gKxPnioukAQJqswnM2py0DarXAMEJug=="
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/webstorage/-/webstorage-0.64.65.tgz",
+      "integrity": "sha512-953m3lTWJurd9qMs6Zih58DmsPnnz3pFKpdGbg6TUXQHoFwNz6xDXDifxv5Tf5uzRZqFITDtoVboqS1TDeXV/g=="
     },
     "node_modules/@gjsify/worker_threads": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/worker_threads/-/worker_threads-0.64.59.tgz",
-      "integrity": "sha512-qjJBLhycb7kJio/P5VIq6lJiOXXpDsvBbSbtRzIm3D5yo9A+u/R/MK9d5Lfl/+qjWCdPm6K0IB+W5Hj0M4HYtQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/worker_threads/-/worker_threads-0.64.65.tgz",
+      "integrity": "sha512-b5jUZTWfLQQ2L9acrN3fLTCkab97/2XVFVtfNWkGO4HQpLhOwV6/L+1o6PlQIcKPjbfsIBkCamTTXmxP3pggXw==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/sab-native": "0.64.59",
-        "@gjsify/ipc-channel": "0.64.59",
-        "@gjsify/message-channel": "0.64.59"
+        "@gjsify/events": "0.64.65",
+        "@gjsify/sab-native": "0.64.65",
+        "@gjsify/ipc-channel": "0.64.65",
+        "@gjsify/message-channel": "0.64.65"
       }
     },
     "node_modules/@gjsify/workspace": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/workspace/-/workspace-0.64.59.tgz",
-      "integrity": "sha512-ao0B09jBN4Hy9hd4siKb7eDnLbAItjGbePxCvpYgT474Bty1bM+JDcR1j6fEnFdcJTrWhN875exkIW8SajkRqg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/workspace/-/workspace-0.64.65.tgz",
+      "integrity": "sha512-TjKrrKOBBk9p+t7GiV0Pv1zxizYankqoBTz1bOyRPwWPxWhJnWij++hcDcV6ZalsNEA9vONRqjoxLHbr6oYZ2A==",
       "dependencies": {
-        "@gjsify/semver": "0.64.59"
+        "@gjsify/semver": "0.64.65"
       }
     },
     "node_modules/@gjsify/ws": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/ws/-/ws-0.64.59.tgz",
-      "integrity": "sha512-hi4WV03w7X4zqOWa/MnXQqCAXvs2wSKURGWcPO5h//tAxkUcNs0o1VW9d4l3LiFznag5trfp7E+uLW8hXm+fAg==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/ws/-/ws-0.64.65.tgz",
+      "integrity": "sha512-qMq+eITij21xnXSNelFYGwmX5FXiOO67aErxIRlZ4ixdu7TEur7kUCzxJlbTeHWsfH+4DKMvgRh9Pqgr7w6FFw==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/utils": "0.64.59",
+        "@gjsify/utils": "0.64.65",
         "@girs/glib-2.0": "5.4.0",
         "@girs/soup-3.0": "5.4.0",
-        "@gjsify/buffer": "0.64.59",
-        "@gjsify/crypto": "0.64.59",
-        "@gjsify/events": "0.64.59",
-        "@gjsify/websocket": "0.64.59"
+        "@gjsify/buffer": "0.64.65",
+        "@gjsify/crypto": "0.64.65",
+        "@gjsify/events": "0.64.65",
+        "@gjsify/websocket": "0.64.65"
       }
     },
     "node_modules/@gjsify/xmlhttprequest": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/xmlhttprequest/-/xmlhttprequest-0.64.59.tgz",
-      "integrity": "sha512-uyhHRraXRJQUSfB8TalYk17GUxDsOUqwKLvCqW9V2ICxlRyoXo/pxwpchF50uZeIYd0+eoMp1IgPKHzYGHXMMQ==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/xmlhttprequest/-/xmlhttprequest-0.64.65.tgz",
+      "integrity": "sha512-uip7fehtwHGdZRigjkABKKdGCZMICWN1bo/FTXibT1Un8SPKKVsCGQeSl2tkDdGo8aygIZg1odRITrLz4NinqQ==",
       "dependencies": {
         "@girs/gjs": "5.4.0",
         "@girs/gio-2.0": "5.4.0",
-        "@gjsify/fetch": "0.64.59",
+        "@gjsify/fetch": "0.64.65",
         "@girs/glib-2.0": "5.4.0"
       }
     },
     "node_modules/@gjsify/zlib": {
-      "version": "0.64.59",
-      "resolved": "https://registry.npmjs.org/@gjsify/zlib/-/zlib-0.64.59.tgz",
-      "integrity": "sha512-d/iCJTIqQHlOV6CNl8gT3TZ5kY1cQIOKZzVPudFPltOZkhbOddsj1VQpiY+xgRHPpifHrdWWE/ixkKmu3BsC1w==",
+      "version": "0.64.65",
+      "resolved": "https://registry.npmjs.org/@gjsify/zlib/-/zlib-0.64.65.tgz",
+      "integrity": "sha512-O13lI4VKUPmK56Rg4dM2ISQJbp+dWnfa+iK2V7JI42NuEQvrf7fG9Dr2blGf4Gd0jjQ+gTGnOSdhnsXi/pmbWg==",
       "dependencies": {
         "@girs/gio-2.0": "5.4.0",
         "@girs/glib-2.0": "5.4.0",
-        "@gjsify/stream": "0.64.59"
+        "@gjsify/stream": "0.64.65"
       }
     },
     "node_modules/@hono/node-server": {
