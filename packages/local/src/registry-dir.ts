@@ -12,6 +12,8 @@
 import { tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
 
+import { DIR_NAME_NOW } from './build-profile.ts';
+
 import type { Env } from './config-dir.ts';
 
 /** A user name that is safe in a directory name; anything else becomes `_`. */
@@ -31,12 +33,11 @@ export function registryDir(
   env: Env = process.env,
   tmp: string = tmpdir(),
   user: string = currentUser(),
+  name: string = DIR_NAME_NOW,
 ): string {
   if (env.BEIFAHRER_REGISTRY_DIR) return env.BEIFAHRER_REGISTRY_DIR;
   // `||` like configDir(): an empty XDG_RUNTIME_DIR is a variable set to nothing, and taking it would
   // root the directory at the relative path `beifahrer`.
-  const base = env.XDG_RUNTIME_DIR
-    ? join(env.XDG_RUNTIME_DIR, 'beifahrer')
-    : join(tmp, `beifahrer-${safe(user)}`);
+  const base = env.XDG_RUNTIME_DIR ? join(env.XDG_RUNTIME_DIR, name) : join(tmp, `${name}-${safe(user)}`);
   return join(base, 'sessions');
 }

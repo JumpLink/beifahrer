@@ -31,6 +31,8 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
+import { DIR_NAME_NOW } from './build-profile.ts';
+
 /** The env fields this reads. `process.env` satisfies it; a test passes a literal. */
 export type Env = Record<string, string | undefined>;
 
@@ -38,6 +40,7 @@ export function configDir(
   env: Env = process.env,
   platform: string = process.platform,
   home: string = homedir(),
+  name: string = DIR_NAME_NOW,
 ): string {
   // `||`, not `??`: an EMPTY XDG_CONFIG_HOME is a variable that is set to nothing, and taking it
   // would root the config directory at the relative path `beifahrer`. The `||` this replaces did the
@@ -49,5 +52,5 @@ export function configDir(
       : platform === 'darwin'
         ? join(home, 'Library', 'Application Support')
         : join(home, '.config'));
-  return join(base, 'beifahrer');
+  return join(base, name);
 }

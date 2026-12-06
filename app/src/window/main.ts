@@ -3,7 +3,14 @@ import Gio from 'gi://Gio?version=2.0';
 import system from 'system';
 import { AdwaitaApp, runApplication } from '@gjsify/adwaita-app';
 import { parsePortRange, portsOf, statusOf, unregisteredPorts } from '@beifahrer/core';
-import { loadOrCreateToken, pairingInfo, probePorts, readEntries, registryDir } from '@beifahrer/local';
+import {
+  BASE_APP_ID,
+  loadOrCreateToken,
+  pairingInfo,
+  probePorts,
+  readEntries,
+  registryDir,
+} from '@beifahrer/local';
 
 import { createTranslate, pickLocale } from './i18n.ts';
 import { viewOf } from './status-model.ts';
@@ -67,7 +74,7 @@ const hiddenStart = startsHidden(hiddenRequested, backend, autostart);
 const safariHelper = helperPathOf(process.platform, process.execPath);
 
 const application = new AdwaitaApp({
-  applicationId: 'eu.jumplink.beifahrer',
+  applicationId: BASE_APP_ID,
   createWindow: (app) => {
     installAboutAction(app, t, locale);
     const ui = createWindow(

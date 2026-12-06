@@ -45,6 +45,7 @@ These are not style. Removing one silently changes what this project *is*. Full 
 gjsify install
 gjsify workspace beifahrer-app build
 gjsify workspace beifahrer-app test
+gjsify workspace beifahrer-app build:dev   # development profile: id eu.jumplink.beifahrer.Devel, own config/registry dirs (beifahrer-devel); start:dev, ship:dev
 gjsify workspace beifahrer-extension build
 gjsify foreach -A check && gjsify foreach -A lint
 node_modules/.bin/oxfmt --check .
