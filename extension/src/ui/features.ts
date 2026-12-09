@@ -67,6 +67,8 @@ export async function renderFeatures(
   if (!rows) {
     rows = new Map();
     for (const feature of FEATURES) {
+      // The listed AMO build cannot run scripts, so it does not offer the switch (ADR 0032).
+      if (__AMO_LISTED__ && feature === 'script') continue;
       const row = document.createElement('adw-switch-row') as Adw.SwitchRow;
       row.setAttribute('title', featureLabel(feature));
       row.dataset.feature = feature;

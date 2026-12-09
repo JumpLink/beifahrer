@@ -21,7 +21,7 @@ These are not style. Removing one silently changes what this project *is*. Full 
 | **Asking on demand fails closed.** `gate` opens the confirm window only when allowed; timeout, close or Deny is `forbidden`. | `access-prompt.ts` |
 | **Redact below `read`.** A tab on `none` shows its host only, never title, path or query. | redaction |
 | **Never fill a password field; never switch the person's tab.** One-time codes and QR logins are the only exceptions, each behind an off-by-default switch. | `page.enterCode`, `page.readQr` |
-| **Nothing leaves the device.** No telemetry, no remote endpoint. Firefox manifest declares `data_collection_permissions: none`. | manifest |
+| **Nothing leaves the device.** No telemetry, no remote endpoint. Firefox manifest declares what flows to the bridge (`data_collection_permissions`, ADR 0032). | manifest |
 | **One connection per agent session.** Each bridge binds its own port; the extension admits loopback, extension origin, token, then the person's dismissal. | `listenInRange`, `connections.ts` |
 | **Recipes are data and hold no gate.** The bridge runs a recipe as ordinary calls; the extension checks every step. Steps address elements by role + name; `parseRecipe` refuses unknown keys. | `recipes/runner.ts`, `recipes.ts` |
 | **Fixtures are synthetic.** Never commit a captured page or screenshot of a real site. | tests |

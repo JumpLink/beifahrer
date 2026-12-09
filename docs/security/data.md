@@ -2,8 +2,9 @@
 
 ## Nothing leaves the device
 
-No telemetry, no remote endpoint. The Firefox manifest declares
-`data_collection_permissions: none`, and that must stay true.
+No telemetry, no remote endpoint. Mozilla counts data handed to the bridge app as transmission, so the
+Firefox manifest declares `websiteContent`, `websiteActivity`, `browsingActivity` (required) and
+`authenticationInfo` (optional) in `data_collection_permissions`, never `none` (ADR 0032).
 
 ## One connection per agent session
 

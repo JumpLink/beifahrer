@@ -1913,6 +1913,8 @@ const handlers: { [M in Method]: Handler<M> } = {
 export async function runMethod(method: Method, params: unknown, ctx: CallContext = {}): Promise<unknown> {
   return track(method, params, run, ctx.session);
   async function run(): Promise<unknown> {
+    // Before pause and the switch: a switch the person cannot turn on here must not be suggested.
+    if (__AMO_LISTED__ && method === 'page.evaluate') return fail('unsupported', NO_CODE_AMO);
     const { policy, paused, features } = await loadSettings();
     // Pause, then the feature switch: before any handler, so none can forget them (features.ts).
     const pre = preflight({ paused, features }, method);
@@ -1969,6 +1971,14 @@ interface Need {
   why: () => string;
 }
 
+/**
+ * The listed AMO build has no way to run a script at all (ADR 0032): Mozilla's add-on policy does not
+ * allow code the add-on did not ship, so the page agent of that build does not contain it.
+ */
+const NO_CODE_AMO =
+  'the Firefox Add-ons (AMO) build of Beifahrer does not run scripts in a page: Mozilla does not allow ' +
+  'an add-on to run code it did not ship. The signed build from the Beifahrer releases page can.';
+
 const NEEDS: Partial<Record<Method, Need>> = {
   'tabs.group': {
     ok: () => groupApi() !== null,
@@ -1987,8 +1997,8 @@ const NEEDS: Partial<Record<Method, Need>> = {
     why: () => 'this browser has no sessions API',
   },
   'page.evaluate': {
-    ok: () => browser.runtime.getManifest().manifest_version < 3,
-    why: () => NO_CODE_HERE,
+    ok: () => !__AMO_LISTED__ && browser.runtime.getManifest().manifest_version < 3,
+    why: () => (__AMO_LISTED__ ? NO_CODE_AMO : NO_CODE_HERE),
   },
 };
 

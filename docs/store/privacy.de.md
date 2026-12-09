@@ -112,11 +112,14 @@ Storage deiner Erweiterung und deinen Browser.
 
 ### Was die Erweiterung deklariert
 
-Für den Firefox-Build deklariert das Manifest `data_collection_permissions: { required: ['none'] }`
-(`extension/manifest.ts:151`), Mozillas Kategorie für "nichts verlässt das Gerät". Diese Aussage
-ist konsistent mit dem obigen Code und mit Abschnitt 4 insgesamt: der einzige Kanal, den die
-Erweiterung hat, ist der Loopback-Socket, und die Bridge, die er erreicht, ist die, die du
-gestartet hast.
+Nichts geht an einen Server von uns oder von sonst jemandem. Mozilla zählt aber Daten, die ein
+Add-on an eine App auf deinem Rechner übergibt, als Übertragung, und die Seiteninhalte, Adressen und
+Aktionen, die dein Agent anfordert, gehen an die Beifahrer-App und von dort an den Agenten, den du
+verbunden hast. Darum deklariert das Firefox-Manifest `data_collection_permissions` mit
+`websiteContent`, `websiteActivity` und `browsingActivity` als erforderlich (dafür ist das Add-on da)
+und `authenticationInfo` als optional (Einmalcodes, die du weitergibst, nur mit eingeschaltetem
+Schalter). Firefox zeigt das bei der Installation an. Der einzige Kanal bleibt der Loopback-Socket,
+und die App dahinter ist die, die du gestartet hast.
 
 ## 5. Wo deine Daten liegen
 
@@ -236,8 +239,11 @@ Fähigkeiten hinter `sessions` und `tabGroups` sind standardmäßig aus
   (`extension/entrypoints/page-agent.ts:830-836` für ein Ausfüllen,
   `extension/entrypoints/page-agent.ts:943-949` für einen getippten Tastendruck).
 - Sie führt keinen Code in der eigenen JavaScript-Welt einer Seite aus. Ein Manifest-V3-
-  Content-Script kann überhaupt keine Zeichenkette zu Code kompilieren, also funktioniert
-  `page_evaluate` im Firefox-Build und antwortet `unsupported` bei Chromium und Safari
+  Content-Script kann überhaupt keine Zeichenkette zu Code kompilieren, also antwortet
+  `page_evaluate` bei Chromium und Safari mit `unsupported`. Das tut es auch im Firefox-Build auf
+  AMO: Er enthält keinen Code, der eine Zeichenkette ausführt (Mozilla erlaubt Add-ons keinen Code,
+  den sie nicht selbst mitliefern). Nur der signierte Firefox-Build von der GitHub-Releases-Seite
+  führt ihn aus, hinter einem eigenen Schalter, der standardmäßig aus ist
   (`extension/src/handlers.ts`, der `unsupported`-Zweig von `page.evaluate`; die Prüfung erfolgt
   zur Laufzeit, nie aus einem Manifest-Feld abgeleitet).
 - Sie schickt dich zu keinem Server, um etwas zu installieren: die Erweiterung aktualisiert sich

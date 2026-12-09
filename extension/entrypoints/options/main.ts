@@ -250,7 +250,7 @@ async function renderSites(): Promise<void> {
       },
     });
     scripts.setAttribute('subtitle', origin);
-    control.setVisible(rule.level === 'write' && features.script === true);
+    control.setVisible(rule.level === 'write' && features.script === true && !__AMO_LISTED__);
     control.render(rule.confirmScripts === false);
   }
 }
@@ -371,8 +371,8 @@ function renderMethods(): void {
   const expander = $<Adw.ExpanderRow>('methods');
   for (const feature of FEATURES) {
     const methods = (Object.keys(FEATURE_OF) as Method[]).filter((m) => FEATURE_OF[m] === feature);
-    // A switch no method is behind (captureSaves) has nothing to list.
-    if (!methods.length) continue;
+    // A switch no method is behind (captureSaves) has nothing to list; the listed AMO build has no scripts.
+    if (!methods.length || (__AMO_LISTED__ && feature === 'script')) continue;
     const row = document.createElement('adw-action-row');
     row.className = 'monospace-subtitle';
     row.setAttribute('title', featureLabel(feature));

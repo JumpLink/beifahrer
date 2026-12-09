@@ -34,6 +34,10 @@ const OUT = process.env.BEIFAHRER_OUT_DIR
   : join(ROOT, seed ? '.output-e2e' : '.output');
 const inPlace = Boolean(process.env.BEIFAHRER_OUT_DIR);
 const STAGE = join(OUT, '.stage');
+// The scripts of the AMO listed build that differ from the others (ADR 0032): everything that knows
+// `__AMO_LISTED__`. Built only for a release zip.
+const STAGE_AMO = join(OUT, '.stage-amo');
+const AMO_SCRIPTS = ['background', 'page-agent', 'options', 'popup'];
 
 /** Scripts: output name → entry. */
 const SCRIPTS: Record<string, string> = {
@@ -58,7 +62,7 @@ const PAGES: Record<string, string> = {
   offscreen: 'entrypoints/offscreen/index.html',
 };
 
-function bundle(name: string, entry: string): void {
+function bundle(name: string, entry: string, outDir = STAGE, amoListed = false): void {
   const args = [
     'build',
     join(ROOT, entry),
@@ -68,8 +72,10 @@ function bundle(name: string, entry: string): void {
     'iife',
     '--define',
     `__E2E_SEED__=${JSON.stringify(seed)}`,
+    '--define',
+    `__AMO_LISTED__=${amoListed}`,
     '--outfile',
-    join(STAGE, `${name}.js`),
+    join(outDir, `${name}.js`),
   ];
   // The bare name build.ts has always spawned (PATH), not a repo-local path: `gjsify` here is
   // whatever CLI is running this script. On Windows that file is `gjsify.cmd`, which Node cannot
@@ -128,6 +134,29 @@ function e2eHosts(): string[] {
   return parsed.e2eAllUrls && !hosts.includes(ALL_URLS) ? [...hosts, ALL_URLS] : hosts;
 }
 
+/**
+ * Mozilla's add-on policy: an add-on must not load remote code for execution. The listed build
+ * answers `page.evaluate` with `unsupported` and must not even contain the way to compile a string,
+ * so a later change that brings `new Function` or `eval(` back fails the build, not the review.
+ */
+function assertNoRemoteCode(entries: Record<string, Uint8Array>): void {
+  // Minified output drops `new` (`Function(...)`) and reaches AsyncFunction through a prototype, so
+  // both spellings count, not only the one in the source.
+  const forbidden = [
+    /\bnew\s+Function\b/,
+    /(^|[^.\w$])Function\s*\(/,
+    /getPrototypeOf\(\s*async\b/,
+    /(^|[^.\w$])eval\s*\(/,
+  ];
+  const hits: string[] = [];
+  for (const [file, bytes] of Object.entries(entries)) {
+    if (!file.endsWith('.js')) continue;
+    const text = new TextDecoder().decode(bytes);
+    for (const re of forbidden) if (re.test(text)) hits.push(`${file}: ${re}`);
+  }
+  if (hits.length) throw new Error(`the AMO build contains code that runs a string:\n  ${hits.join('\n  ')}`);
+}
+
 /** Every file under `dir`, as zip entries relative to it. */
 function collect(
   dir: string,
@@ -158,6 +187,12 @@ if (localeErrors.length) throw new Error(`_locales is inconsistent:\n  ${localeE
 rmSync(STAGE, { recursive: true, force: true });
 mkdirSync(STAGE, { recursive: true });
 for (const [name, entry] of Object.entries(SCRIPTS)) bundle(name, entry);
+const amoBuild = zip && !seed;
+if (amoBuild) {
+  rmSync(STAGE_AMO, { recursive: true, force: true });
+  mkdirSync(STAGE_AMO, { recursive: true });
+  for (const name of AMO_SCRIPTS) bundle(name, SCRIPTS[name], STAGE_AMO, true);
+}
 // `@gjsify/adwaita-core` claims the Gio resource registry at load and throws on a second copy, so
 // only ui.js may carry it among the pages (background.js is its own realm). A page script that did would die before its first line (0.1.15 to 0.1.18).
 for (const name of ['popup', 'options', 'confirm']) {
@@ -169,6 +204,10 @@ for (const name of ['popup', 'options', 'confirm']) {
 // Injected before every request, the agent must evaluate once per realm (issue #138, guard-once.ts).
 const AGENT_BUNDLE = join(STAGE, 'page-agent.js');
 writeFileSync(AGENT_BUNDLE, oncePerRealm(readFileSync(AGENT_BUNDLE, 'utf8')));
+if (amoBuild) {
+  const amoAgent = join(STAGE_AMO, 'page-agent.js');
+  writeFileSync(amoAgent, oncePerRealm(readFileSync(amoAgent, 'utf8')));
+}
 const ICON_STAGE = join(OUT, '.icons');
 renderIcons(ROOT, ICON_STAGE);
 
@@ -194,11 +233,15 @@ for (const target of TARGETS) {
     writeFileSync(file, zipSync(collect(dir)));
     console.log(`zipped ${file}`);
     if (target === 'firefox-mv2') {
-      // The same build for AMO's listed channel: only the manifest differs (manifest.ts, amoListed).
+      // AMO's listed channel: its manifest (manifest.ts, amoListed) and its own scripts, which
+      // carry no code path that runs agent-supplied code (ADR 0032).
       const listed = manifestFor(target, { version: pkg.version, amoListed: true });
       const amo = join(OUT, `beifahrer-${pkg.version}-firefox-amo.zip`);
       const entries = collect(dir);
       entries['manifest.json'] = new TextEncoder().encode(`${JSON.stringify(listed, null, 2)}\n`);
+      for (const name of AMO_SCRIPTS)
+        entries[`${name}.js`] = new Uint8Array(readFileSync(join(STAGE_AMO, `${name}.js`)));
+      assertNoRemoteCode(entries);
       writeFileSync(amo, zipSync(entries));
       console.log(`zipped ${amo}`);
     }
@@ -206,6 +249,7 @@ for (const target of TARGETS) {
   console.log(`built ${dir}`);
 }
 rmSync(STAGE, { recursive: true, force: true });
+rmSync(STAGE_AMO, { recursive: true, force: true });
 rmSync(ICON_STAGE, { recursive: true, force: true });
 // An explicit exit: the GLib main loop gjsify arms would otherwise keep the process parked.
 process.exit(0);
