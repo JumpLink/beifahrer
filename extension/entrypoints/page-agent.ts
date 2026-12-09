@@ -50,7 +50,7 @@ import {
 } from '../src/chooser-hook.ts';
 import { MutationProbe, type ProbeDocument } from '../src/act-probe.ts';
 import { fallbackEligible, formState, planClick, pointerClick } from '../src/click-check.ts';
-import { derivedRole } from '../src/derived-role.ts';
+import { derivedRole, wrappedButton } from '../src/derived-role.ts';
 import { checkUpload } from '../src/upload-check.ts';
 import { deepActive, typeInto, type FillEnv } from '../src/field-fill.ts';
 import { afterRepaint, HOST_TAG, hideNow, keepShown, show } from '../src/page-indicator.ts';
@@ -136,17 +136,6 @@ function rootOf(el: Element): Document | ShadowRoot {
   return root && typeof root.querySelectorAll === 'function' ? root : document;
 }
 
-/**
- * A shadow root that is one button and nothing else interactive: the host IS the button. A card
- * with a form and a button in it is a container, and calling it a button would list it next to the
- * real one.
- */
-function wrapsOneButton(root: ShadowRoot | null): boolean {
-  if (!root) return false;
-  if (root.querySelectorAll('button, [role="button"]').length !== 1) return false;
-  return !root.querySelector('input, select, textarea, a[href], [contenteditable], [tabindex]');
-}
-
 /** What a component's open shadow root says; the host's own `textContent` does not include it. */
 function shadowText(el: Element): string {
   const root = el.shadowRoot;
@@ -154,6 +143,14 @@ function shadowText(el: Element): string {
   const parts: string[] = [];
   for (const child of Array.from(root.children))
     if (!SKIP.has(child.tagName)) parts.push(child.textContent?.trim() ?? '');
+  return parts.filter(Boolean).join(' ');
+}
+
+/** Text of what the slots inside `el` show, flattened through nested slots. */
+function slottedText(el: Element): string {
+  const parts: string[] = [];
+  for (const slot of Array.from(el.querySelectorAll('slot')))
+    for (const node of slot.assignedNodes({ flatten: true })) parts.push(node.textContent?.trim() ?? '');
   return parts.filter(Boolean).join(' ');
 }
 
@@ -180,6 +177,18 @@ function labelFor(el: Element): string {
   if (text?.trim()) return text;
   const title = el.getAttribute('title');
   if (title?.trim()) return title;
+  // Inside a shadow tree the words arrive through a <slot> that `innerText` and `textContent` do not
+  // follow; and when the slot sits beside the control, the host's own name is the control's name.
+  const slotted = slottedText(el);
+  if (slotted) return slotted;
+  const host =
+    (el.getRootNode() as ShadowRoot | Document).nodeType === 11
+      ? (el.getRootNode() as ShadowRoot).host
+      : null;
+  if (host && (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button')) {
+    const hostName = labelFor(host);
+    if (hostName.trim()) return hostName;
+  }
   // An icon button: the words live in a visually-hidden span (`innerText` can come back empty for
   // clipped text), an <img alt>, an SVG <title> or a child's aria-label. Fluent UI toolbars are
   // built like this, and the result was `button ""`.
@@ -253,7 +262,7 @@ function kindOf(el: Element): Kind | null {
       tag: tag.toLowerCase(),
       role,
       tabindex: tabindex === null || tabindex.trim() === '' ? null : Number(tabindex),
-      shadowButton: wrapsOneButton(el.shadowRoot),
+      shadowButton: wrappedButton(el.shadowRoot) !== null,
       pointer: getComputedStyle(el).cursor === 'pointer',
       name: labelFor(el),
     });
@@ -331,6 +340,57 @@ function interruptibleSleep(ms: number, token: number): Promise<void> {
   });
 }
 
+/** Scroll offsets of the window and of every ancestor (through slots and shadow hosts); the returned function puts them back. */
+function saveScroll(el: Element): () => void {
+  const saved: Array<{ node: Element; left: number; top: number }> = [];
+  let node: Element | null = el;
+  for (let depth = 0; node && depth < 256; depth++) {
+    saved.push({ node, left: node.scrollLeft, top: node.scrollTop });
+    const host: Element | undefined = (node.getRootNode() as ShadowRoot).host;
+    node = node.assignedSlot ?? node.parentElement ?? host ?? null;
+  }
+  const { scrollX, scrollY } = window;
+  return () => {
+    for (const s of saved)
+      if (s.node.scrollTop !== s.top || s.node.scrollLeft !== s.left)
+        s.node.scrollTo({ left: s.left, top: s.top, behavior: 'instant' });
+    window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+  };
+}
+
+const composedParent = (node: Element): Element | null =>
+  node.assignedSlot ?? node.parentElement ?? (node.getRootNode() as ShadowRoot).host ?? null;
+
+/**
+ * A way to scroll a sticky ancestor of `el` back to its static place, or undefined when there is none.
+ * `scrollIntoView` leaves a stuck sticky bar where it is, so a target in it can stay under a header
+ * that does not scroll; the sticky element's parent, scrolled to the top, shows the bar unstuck.
+ */
+function unstickerFor(el: Element): ((step: number) => boolean) | undefined {
+  let sticky: Element | null = el;
+  for (let depth = 0; sticky && depth < 256; depth++) {
+    if (getComputedStyle(sticky).position === 'sticky') break;
+    sticky = composedParent(sticky);
+  }
+  const parent = sticky && composedParent(sticky);
+  if (!sticky || !parent) return undefined;
+  let scroller: Element | null = parent;
+  while (scroller) {
+    const overflow = getComputedStyle(scroller).overflowY;
+    if (/auto|scroll|overlay/.test(overflow) && scroller.scrollHeight > scroller.clientHeight) break;
+    scroller = composedParent(scroller);
+  }
+  return (step) => {
+    parent.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+    if (step > 0) {
+      const by = { top: -64 * step, behavior: 'instant' as const };
+      if (scroller) scroller.scrollBy(by);
+      else window.scrollBy(by);
+    }
+    return true;
+  };
+}
+
 function refOf(el: Element): string {
   const s = state();
   let id = s.ids.get(el);
@@ -345,6 +405,12 @@ function refOf(el: Element): string {
 function byRef(ref: string): Element | null {
   const el = state().refs.get(ref)?.deref() ?? null;
   return el && el.isConnected ? el : null;
+}
+
+function isDisabled(el: Element): boolean {
+  return (
+    el.matches(':disabled') || el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true'
+  );
 }
 
 function describe(el: Element, kind: Kind): string {
@@ -395,6 +461,8 @@ function describe(el: Element, kind: Kind): string {
         .join(', ');
       return `file "${name}"${traits ? ` (${traits})` : ''}`;
     }
+    case 'button':
+      return `button "${name}"${isDisabled(el) ? ' [disabled]' : ''}`;
     default:
       return `${kind.role} "${name}"`;
   }
@@ -484,6 +552,9 @@ function* elementsByDocument(): Generator<{ entry: Doc; el: Element; kind: Kind 
   }
 }
 
+/** Native buttons already represented by their derived-button host in this walk. */
+const wrapped = new WeakSet<Element>();
+
 function* inTree(root: ParentNode, doc: Document, depth: number): Generator<{ el: Element; kind: Kind }> {
   const walker = doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
     acceptNode: (node) =>
@@ -492,7 +563,16 @@ function* inTree(root: ParentNode, doc: Document, depth: number): Generator<{ el
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node as Element;
     const kind = kindOf(el);
-    if (kind && visible(el)) yield { el, kind };
+    const listed = kind !== null && !wrapped.delete(el) && visible(el);
+    if (kind && listed) {
+      yield { el, kind };
+      // One entry per control: a derived-button host stands for the native button it wraps, and the
+      // host is the ref that works when clicked.
+      if ('derived' in kind && kind.derived && kind.role === 'button') {
+        const inner = wrappedButton(el.shadowRoot);
+        if (inner) wrapped.add(inner as Element);
+      }
+    }
     if (depth < MAX_SHADOW_DEPTH && el.shadowRoot) yield* inTree(el.shadowRoot, doc, depth + 1);
   }
 }
@@ -1332,7 +1412,15 @@ function click(ref: string, fallback = false): PageResponse {
     target.click();
     return { ok: true, data: { ref } };
   }
-  const plan = planClick(target, { width: window.innerWidth, height: window.innerHeight });
+  const plan = planClick(
+    target,
+    { width: window.innerWidth, height: window.innerHeight },
+    {
+      saveScroll: () => saveScroll(target),
+      unstick: unstickerFor(target),
+      hiddenDocument: document.visibilityState === 'hidden',
+    },
+  );
   if (!plan.ok) return { ok: false, code: 'failed', message: `${ref}: ${plan.message}` };
   target.focus?.();
   pointerClick(target, plan, (type, at) => {
@@ -1344,7 +1432,10 @@ function click(ref: string, fallback = false): PageResponse {
       : new MouseEvent(type, { ...init, ...down });
   });
   // Whether a retry with `click()` is allowed is decided here, where the element is known.
-  return { ok: true, data: { ref, fallbackOk: fallbackEligible(target, plan.hit) } };
+  return {
+    ok: true,
+    data: { ref, fallbackOk: fallbackEligible(target, plan.hit), ...(plan.note ? { note: plan.note } : {}) },
+  };
 }
 
 /**

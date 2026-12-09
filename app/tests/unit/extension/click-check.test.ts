@@ -1,6 +1,11 @@
 import { describe, expect, it } from '@gjsify/unit';
 
-import { planClick, pointerClick, type ClickElement } from '../../../../extension/src/click-check.ts';
+import {
+  planClick,
+  pointerClick,
+  type ClickElement,
+  type Hit,
+} from '../../../../extension/src/click-check.ts';
 import { clickWithFallback } from '../../../../extension/src/click-flow.ts';
 
 // A page's elements as plain objects: the checks read a handful of members, so a fake with those
@@ -64,7 +69,187 @@ function fake(o: FakeOpts = {}) {
   return el;
 }
 
+// A shell page: `he-shell` has an open shadow root, the page's own content is slotted into it.
+// `elementFromPoint` on the document stops at the shell; the shell's root knows the deeper answer.
+function shellPage(deeper: (target: Hit, shell: Hit) => Hit | null, targetShadow?: (target: Hit) => Hit) {
+  const body: Hit = { tagName: 'BODY', contains: () => true };
+  let inner: Hit | null = null;
+  const shell: Hit = {
+    tagName: 'HE-SHELL',
+    parentElement: body,
+    contains: (n) => n === shell,
+    shadowRoot: { elementFromPoint: () => inner },
+  };
+  const target = fake();
+  const t = target as unknown as Hit;
+  t.parentElement = shell;
+  t.assignedSlot = { tagName: 'SLOT', contains: () => false, parentElement: shell };
+  target.getRootNode = () => ({ elementFromPoint: () => shell });
+  if (targetShadow) {
+    const own = targetShadow(t);
+    t.shadowRoot = { elementFromPoint: () => own };
+  }
+  inner = deeper(t, shell);
+  return target;
+}
+
+// A fixed header covers the target whenever the page was last scrolled with one of `bad` blocks.
+function headerPage(initiallyCovered: boolean, bad: Array<'nearest' | 'center'>, stuckUntil = 0) {
+  const el = fake();
+  const header: Hit = { tagName: 'HEADER', textContent: 'App bar', contains: () => false };
+  const scrolls: string[] = [];
+  let restored = 0;
+  let covered = initiallyCovered;
+  el.scrollIntoView = (o) => {
+    scrolls.push(o.block);
+    covered = bad.includes(o.block);
+  };
+  el.getRootNode = () => ({ elementFromPoint: () => (covered ? header : el) });
+  const steps: number[] = [];
+  const env = {
+    saveScroll: () => () => void restored++,
+    ...(stuckUntil > 0
+      ? {
+          unstick: (step: number) => {
+            steps.push(step);
+            covered = step < stuckUntil;
+            return true;
+          },
+        }
+      : {}),
+  };
+  return { el, scrolls, env, steps, restored: () => restored };
+}
+
 export default async () => {
+  await describe('planClick in a background tab', async () => {
+    // Fully visible except for opacity: checkVisibility({checkOpacity:false}) says yes.
+    const faded = () => {
+      const el = fake();
+      el.checkVisibility = (o) => !o.checkOpacity;
+      return el;
+    };
+
+    await it('accepts an element that is only transparent, and says why', async () => {
+      const plan = planClick(faded(), VIEW, { saveScroll: () => () => {}, hiddenDocument: true });
+      expect(plan.ok).toBe(true);
+      if (plan.ok) expect(plan.note).toBe('transparent while the tab is in the background');
+    });
+
+    await it('still refuses it in a visible document', async () => {
+      const plan = planClick(faded(), VIEW, { saveScroll: () => () => {}, hiddenDocument: false });
+      expect(plan.ok).toBe(false);
+      if (!plan.ok) expect(plan.message.includes('not visible')).toBe(true);
+    });
+
+    await it('still refuses an element hidden by more than opacity, background tab or not', async () => {
+      const el = fake({ visible: false });
+      expect(planClick(el, VIEW, { saveScroll: () => () => {}, hiddenDocument: true }).ok).toBe(false);
+    });
+  });
+
+  await describe('planClick scrolling', async () => {
+    await it('does not scroll an element that is in view and reachable', async () => {
+      const page = headerPage(false, []);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.scrolls.length).toBe(0);
+      expect(page.restored()).toBe(0);
+    });
+
+    await it('tries nearest first when the target is covered where it is', async () => {
+      const page = headerPage(true, ['center']);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.scrolls).toStrictEqual(['nearest']);
+    });
+
+    await it('falls back to center when nearest leaves it under a fixed header', async () => {
+      const page = headerPage(true, ['nearest']);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.scrolls).toStrictEqual(['nearest', 'center']);
+    });
+
+    await it('unsticks a bar stuck under a header: nearest and center cannot, the sticky parent can', async () => {
+      const page = headerPage(true, ['nearest', 'center'], 2);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.steps).toStrictEqual([0, 1, 2]);
+      expect(page.restored()).toBe(0);
+    });
+
+    await it('restores the scroll when no sticky position shows it uncovered either', async () => {
+      const page = headerPage(true, ['nearest', 'center'], 99);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(false);
+      expect(page.restored()).toBe(1);
+    });
+
+    await it('restores the scroll and names the cover when no position shows it uncovered', async () => {
+      const page = headerPage(true, ['nearest', 'center']);
+      const plan = planClick(page.el, VIEW, page.env);
+      expect(plan.ok).toBe(false);
+      if (!plan.ok) expect(plan.message.includes('<header> "App bar"')).toBe(true);
+      expect(page.restored()).toBe(1);
+    });
+  });
+
+  await describe('planClick across shadow trees', async () => {
+    await it('is not covered when the document hit is a shell and the target is slotted into it', async () => {
+      const plan = planClick(
+        shellPage((t) => t),
+        VIEW,
+      );
+      expect(plan.ok).toBe(true);
+    });
+
+    await it('is not covered by a node rendered inside the slotted target', async () => {
+      const plan = planClick(
+        shellPage((t) => ({ tagName: 'SPAN', contains: () => false, parentElement: t })),
+        VIEW,
+      );
+      expect(plan.ok).toBe(true);
+    });
+
+    await it('is not covered by the native button in its own shadow root, and clicks the host', async () => {
+      const el = shellPage(
+        (t) => t,
+        (t) => ({
+          tagName: 'BUTTON',
+          contains: () => false,
+          parentElement: null,
+          getRootNode: () => ({ host: t }),
+        }),
+      );
+      const plan = planClick(el, VIEW);
+      expect(plan.ok).toBe(true);
+      if (plan.ok) expect(plan.hit === (el as unknown as Hit)).toBe(true);
+    });
+
+    await it('still names a real overlay, also one drawn inside the shell', async () => {
+      const inShell = planClick(
+        shellPage((_t, shell) => ({
+          tagName: 'DIV',
+          id: 'backdrop',
+          textContent: 'Dialog',
+          contains: () => false,
+          parentElement: null,
+          getRootNode: () => ({ host: shell }),
+        })),
+        VIEW,
+      );
+      expect(inShell.ok).toBe(false);
+      if (!inShell.ok) expect(inShell.message.includes('<div#backdrop> "Dialog"')).toBe(true);
+      const sibling = planClick(
+        shellPage(() => ({
+          tagName: 'DIALOG',
+          textContent: 'Sure?',
+          contains: () => false,
+          parentElement: { tagName: 'BODY', contains: () => true },
+        })),
+        VIEW,
+      );
+      expect(sibling.ok).toBe(false);
+      if (!sibling.ok) expect(sibling.message.includes('<dialog> "Sure?"')).toBe(true);
+    });
+  });
+
   await describe('planClick', async () => {
     await it('plans a click at the centre of a visible, uncovered element', async () => {
       const plan = planClick(fake(), VIEW);
