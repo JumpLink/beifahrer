@@ -1415,7 +1415,11 @@ function click(ref: string, fallback = false): PageResponse {
   const plan = planClick(
     target,
     { width: window.innerWidth, height: window.innerHeight },
-    { saveScroll: () => saveScroll(target), unstick: unstickerFor(target) },
+    {
+      saveScroll: () => saveScroll(target),
+      unstick: unstickerFor(target),
+      hiddenDocument: document.visibilityState === 'hidden',
+    },
   );
   if (!plan.ok) return { ok: false, code: 'failed', message: `${ref}: ${plan.message}` };
   target.focus?.();
@@ -1428,7 +1432,10 @@ function click(ref: string, fallback = false): PageResponse {
       : new MouseEvent(type, { ...init, ...down });
   });
   // Whether a retry with `click()` is allowed is decided here, where the element is known.
-  return { ok: true, data: { ref, fallbackOk: fallbackEligible(target, plan.hit) } };
+  return {
+    ok: true,
+    data: { ref, fallbackOk: fallbackEligible(target, plan.hit), ...(plan.note ? { note: plan.note } : {}) },
+  };
 }
 
 /**

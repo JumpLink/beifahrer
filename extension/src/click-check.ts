@@ -44,7 +44,9 @@ export interface ClickElement extends Hit {
   getRootNode(): unknown;
 }
 
-export type ClickPlan = { ok: true; x: number; y: number; hit: Hit | null } | { ok: false; message: string };
+export type ClickPlan =
+  | { ok: true; x: number; y: number; hit: Hit | null; note?: string }
+  | { ok: false; message: string };
 
 /** `<div id="cookie" class="banner big">Accept all…</div>` as a sentence fragment, bounded. */
 export function nameOf(el: Hit): string {
@@ -99,6 +101,8 @@ function reachesTarget(hit: Hit, target: Hit): boolean {
 
 /** Lets the caller undo the scrolling a plan did: window and every scrollable ancestor, shadow roots included. */
 export interface ClickEnv {
+  /** The document is in a background tab: entry transitions never run there, so opacity 0 is not final. */
+  hiddenDocument?: boolean;
   saveScroll(): () => void;
   /**
    * For a target stuck under something (a `position: sticky` bar beneath a header that stays put):
@@ -144,8 +148,17 @@ export function planClick(
   if (el.matches(':disabled')) return { ok: false, message: 'the element is disabled' };
   if (el.closest('[inert]'))
     return { ok: false, message: 'the element is inside an inert region and cannot be clicked' };
-  if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
-    return { ok: false, message: 'the element is not visible (hidden, transparent or not rendered)' };
+  let note: string | undefined;
+  if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
+    // A dialog that fades in is stuck at opacity 0 in a background tab (no frames, no transition); a
+    // person looking at the tab would see it opaque. Only the opacity part is forgiven.
+    const onlyOpacity =
+      env?.hiddenDocument === true && el.checkVisibility({ checkOpacity: false, checkVisibilityCSS: true });
+    if (!onlyOpacity)
+      return { ok: false, message: 'the element is not visible (hidden, transparent or not rendered)' };
+    note = 'transparent while the tab is in the background';
+  }
+  const noted = <T extends ClickPlan>(plan: T): T => (note && plan.ok ? { ...plan, note } : plan);
   let rect = el.getBoundingClientRect();
   if (rect.width <= 0 || rect.height <= 0)
     return { ok: false, message: 'the element has no size on the page' };
@@ -154,7 +167,7 @@ export function planClick(
   let failure: string | null = null;
   if (inside(view, rect)) {
     const here = probe(el, rect);
-    if (here.ok) return here;
+    if (here.ok) return noted(here);
     failure = here.message;
   }
   // 'nearest' moves the least; 'center' is the fallback. If neither shows it uncovered, put the page
@@ -167,7 +180,7 @@ export function planClick(
     rect = el.getBoundingClientRect();
     if (!hasSize(rect) || !inside(view, rect)) continue;
     const there = probe(el, rect);
-    if (there.ok) return there;
+    if (there.ok) return noted(there);
     failure ??= there.message;
   }
   for (let step = 0; env?.unstick && step <= UNSTICK_STEPS; step++) {
@@ -176,7 +189,7 @@ export function planClick(
     rect = el.getBoundingClientRect();
     if (!hasSize(rect) || !inside(view, rect)) continue;
     const there = probe(el, rect);
-    if (there.ok) return there;
+    if (there.ok) return noted(there);
   }
   if (moved) restore?.();
   return {

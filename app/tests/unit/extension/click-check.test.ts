@@ -122,6 +122,32 @@ function headerPage(initiallyCovered: boolean, bad: Array<'nearest' | 'center'>,
 }
 
 export default async () => {
+  await describe('planClick in a background tab', async () => {
+    // Fully visible except for opacity: checkVisibility({checkOpacity:false}) says yes.
+    const faded = () => {
+      const el = fake();
+      el.checkVisibility = (o) => !o.checkOpacity;
+      return el;
+    };
+
+    await it('accepts an element that is only transparent, and says why', async () => {
+      const plan = planClick(faded(), VIEW, { saveScroll: () => () => {}, hiddenDocument: true });
+      expect(plan.ok).toBe(true);
+      if (plan.ok) expect(plan.note).toBe('transparent while the tab is in the background');
+    });
+
+    await it('still refuses it in a visible document', async () => {
+      const plan = planClick(faded(), VIEW, { saveScroll: () => () => {}, hiddenDocument: false });
+      expect(plan.ok).toBe(false);
+      if (!plan.ok) expect(plan.message.includes('not visible')).toBe(true);
+    });
+
+    await it('still refuses an element hidden by more than opacity, background tab or not', async () => {
+      const el = fake({ visible: false });
+      expect(planClick(el, VIEW, { saveScroll: () => () => {}, hiddenDocument: true }).ok).toBe(false);
+    });
+  });
+
   await describe('planClick scrolling', async () => {
     await it('does not scroll an element that is in view and reachable', async () => {
       const page = headerPage(false, []);
