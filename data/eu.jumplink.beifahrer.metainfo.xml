@@ -117,6 +117,15 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.37" date="2026-12-09">
+      <description>
+        <ul>
+          <li>Clicks reach buttons inside web components and sticky toolbars, and dialogs in background tabs.</li>
+          <li>Filling a field and uploading a file now report whether the page kept the value.</li>
+          <li>The Firefox Add-ons build no longer runs agent-supplied scripts, and Firefox now shows which data Beifahrer passes to your agent.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.36" date="2026-11-21">
       <description>
         <ul>
