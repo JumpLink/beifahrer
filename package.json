@@ -113,7 +113,7 @@
           "platform": "firefox",
           "format": "store",
           "component": "extension",
-          "available": false
+          "url": "https://addons.mozilla.org/firefox/addon/beifahrer/"
         },
         {
           "platform": "chromium",
