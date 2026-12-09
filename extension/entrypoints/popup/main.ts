@@ -117,7 +117,9 @@ async function renderSite(): Promise<void> {
   setQuietly(confirmRow, rule?.confirmWrites !== false);
   // A script needs the feature AND the level, so a switch shown without either would promise a
   // thing the call could not do. `preflight` refuses the call itself (ADR 0012).
-  siteScripts.setVisible(origin !== null && !restricted && level === 'write' && features.script === true);
+  siteScripts.setVisible(
+    origin !== null && !restricted && level === 'write' && features.script === true && !__AMO_LISTED__,
+  );
   siteScripts.render(rule?.confirmScripts === false);
 }
 
@@ -225,7 +227,7 @@ async function main(): Promise<void> {
       ),
     ]);
     renderState(status, settings.paused, activity);
-    renderWide(wide, status, settings.features.script === true);
+    renderWide(wide, status, settings.features.script === true && !__AMO_LISTED__);
     renderSessions($<Adw.PreferencesGroup>('agents'), status);
     const count = renderActivity($<Adw.PreferencesGroup>('activity'), activity.log, {
       limit: ACTIVITY_SHOWN,

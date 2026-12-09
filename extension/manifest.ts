@@ -206,9 +206,14 @@ export function manifestFor(
             gecko: {
               id: GECKO_ID,
               strict_min_version: GECKO_STRICT_MIN_VERSION,
-              // Nothing leaves the device: the only channel is the loopback socket to the bridge the
-              // person runs themselves. Mozilla's category for that is "none".
-              data_collection_permissions: { required: ['none'] },
+              // Mozilla counts data handed to a native app as transmission (ADR 0032). Page content,
+              // URLs and actions go over the loopback socket to the bridge and on to the person's
+              // agent: that is the primary function, so it is required. One-time codes and QR logins
+              // flow only behind their own off-by-default switches, so that category is optional.
+              data_collection_permissions: {
+                required: ['websiteContent', 'websiteActivity', 'browsingActivity'],
+                optional: ['authenticationInfo'],
+              },
               ...(amoListed ? {} : { update_url: UPDATE_URL }),
             },
             // Firefox for Android reads `data_collection_permissions` only from 142 on, so an older

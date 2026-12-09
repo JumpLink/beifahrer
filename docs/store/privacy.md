@@ -104,10 +104,13 @@ extension's storage and your browser.
 
 ### What the extension declares
 
-For the Firefox build the manifest declares `data_collection_permissions: { required: ['none'] }`
-(`extension/manifest.ts:151`), Mozilla's category for "nothing leaves the device". That claim is
-consistent with the code above and with the whole of section 4: the only channel the extension has is
-the loopback socket, and the bridge it reaches is the one you started.
+Nothing goes to a server of ours or anyone else's. But Mozilla counts data an add-on hands to an app
+on your computer as transmission, and the page content, addresses and actions your agent asks for go
+to the Beifahrer app and on to the agent you connected. So the Firefox manifest declares
+`data_collection_permissions` with `websiteContent`, `websiteActivity` and `browsingActivity` as
+required (that is what the add-on is for), and `authenticationInfo` as optional (one-time codes you
+relay, only with their switch on). Firefox shows this when you install. The only channel is still the
+loopback socket, and the app it reaches is the one you started.
 
 ## 5. Where your data lives
 
@@ -220,8 +223,10 @@ The remaining declared permissions need no prompt and touch no site by themselve
   (`extension/entrypoints/page-agent.ts:830-836` for a fill, `extension/entrypoints/page-agent.ts:943-949`
   for a typed key press).
 - It does not run code in a page's own JavaScript world. A Manifest V3 content script cannot compile
-  a string into code at all, so `page_evaluate` works in the Firefox build and answers
-  `unsupported` on Chromium and Safari
+  a string into code at all, so `page_evaluate` answers `unsupported` on Chromium and Safari. It
+  also answers `unsupported` in the Firefox build listed on AMO, which contains no code that runs a
+  string (Mozilla does not allow add-ons to run code they did not ship). Only the signed Firefox build
+  from the GitHub releases page runs it, behind its own off-by-default switch
   (`extension/src/handlers.ts`, the `unsupported` branch of `page.evaluate`; the probe is at runtime,
   never inferred from a manifest field).
 - It does not send you to a server to install anything: the extension does not update itself.

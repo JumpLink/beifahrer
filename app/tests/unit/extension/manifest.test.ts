@@ -77,8 +77,11 @@ export default async () => {
         gecko: {
           id: 'beifahrer@jumplink.eu',
           strict_min_version: '140.0',
-          // Nothing leaves the device: the only channel is the loopback socket the person runs.
-          data_collection_permissions: { required: ['none'] },
+          // Mozilla counts data handed to a native app as transmission (ADR 0032).
+          data_collection_permissions: {
+            required: ['websiteContent', 'websiteActivity', 'browsingActivity'],
+            optional: ['authenticationInfo'],
+          },
           // Where Firefox looks for a newer SIGNED build (issue #3). Firefox keeps the URL from the
           // INSTALLED version forever, so this exact string is a promise that cannot be taken back —
           // updates-json.test.ts says why the form is the only one that can keep it.

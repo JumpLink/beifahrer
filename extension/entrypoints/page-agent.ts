@@ -2280,9 +2280,9 @@ function describeRef(ref: string): PageResponse {
  */
 type ScriptRunner = (...args: unknown[]) => unknown;
 
-const AsyncFunction = Object.getPrototypeOf(async function noop() {}).constructor as new (
-  ...args: string[]
-) => ScriptRunner;
+function asyncFunction(): new (...args: string[]) => ScriptRunner {
+  return Object.getPrototypeOf(async function noop() {}).constructor;
+}
 
 /**
  * What a script must not see, even for the length of one call.
@@ -2367,7 +2367,16 @@ function noCodeHere(): string {
   );
 }
 
+const NO_SCRIPTS_IN_AMO =
+  'The Firefox Add-ons (AMO) build of Beifahrer cannot run a script in a page: Mozilla does not allow ' +
+  'an add-on to run code it did not ship. The signed build from the Beifahrer releases page can.';
+
 async function evaluate(script: string, maxChars: number): Promise<PageResponse> {
+  if (__AMO_LISTED__) return { ok: false, code: 'unsupported', message: NO_SCRIPTS_IN_AMO };
+  return evaluateHere(script, maxChars);
+}
+
+async function evaluateHere(script: string, maxChars: number): Promise<PageResponse> {
   if (!codeExecutionAllowed()) return { ok: false, code: 'unsupported', message: noCodeHere() };
   const names = scriptParams();
   let run: ScriptRunner;
@@ -2375,7 +2384,7 @@ async function evaluate(script: string, maxChars: number): Promise<PageResponse>
     // `new AsyncFunction` is the whole point of this method: the script is agent-supplied code by
     // definition. Bounded by `parseEvaluate` (length), shown whole in the confirm window, and the
     // extension's own APIs are shadowed out of the scope below.
-    run = new AsyncFunction(...names, `"use strict";\n${script}`);
+    run = new (asyncFunction())(...names, `"use strict";\n${script}`);
   } catch (err) {
     return { ok: false, code: 'invalid', message: `the script does not compile: ${scriptError(err)}` };
   }

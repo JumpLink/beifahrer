@@ -67,10 +67,9 @@ is covered under "Chrome's questions".
 The two questions Chrome asks that are **not** about permissions, and that a person must answer on
 the form:
 
-- **Remote code.** The answer is no, and the code that supports it is `AGENTS.md`'s rule that no
-  capability runs agent-supplied JavaScript by default, plus the runtime refusal
-  (`extension/src/handlers.ts`, the `unsupported` branch of `page.evaluate`, which refuses
-  `world: "main"`). The exact wording Chrome wants, and whether it asks about the *agent's* script
+- **Remote code.** The answer is no, and Chromium builds cannot compile a string
+  (Manifest V3) and answer `page.evaluate` with `unsupported`. The Firefox AMO build contains no code
+  that runs a string at all (the build fails if `new Function` or `eval(` appears in its zip, ADR 0032). The exact wording Chrome wants, and whether it asks about the *agent's* script
   specifically, is `<verify>`: read
   [programme policies](https://developer.chrome.com/docs/webstore/program-policies/policies) and the
   Privacy tab in the dashboard.
