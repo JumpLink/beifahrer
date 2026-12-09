@@ -94,7 +94,7 @@ function shellPage(deeper: (target: Hit, shell: Hit) => Hit | null, targetShadow
 }
 
 // A fixed header covers the target whenever the page was last scrolled with one of `bad` blocks.
-function headerPage(initiallyCovered: boolean, bad: Array<'nearest' | 'center'>) {
+function headerPage(initiallyCovered: boolean, bad: Array<'nearest' | 'center'>, stuckUntil = 0) {
   const el = fake();
   const header: Hit = { tagName: 'HEADER', textContent: 'App bar', contains: () => false };
   const scrolls: string[] = [];
@@ -105,8 +105,20 @@ function headerPage(initiallyCovered: boolean, bad: Array<'nearest' | 'center'>)
     covered = bad.includes(o.block);
   };
   el.getRootNode = () => ({ elementFromPoint: () => (covered ? header : el) });
-  const env = { saveScroll: () => () => void restored++ };
-  return { el, scrolls, env, restored: () => restored };
+  const steps: number[] = [];
+  const env = {
+    saveScroll: () => () => void restored++,
+    ...(stuckUntil > 0
+      ? {
+          unstick: (step: number) => {
+            steps.push(step);
+            covered = step < stuckUntil;
+            return true;
+          },
+        }
+      : {}),
+  };
+  return { el, scrolls, env, steps, restored: () => restored };
 }
 
 export default async () => {
@@ -128,6 +140,19 @@ export default async () => {
       const page = headerPage(true, ['nearest']);
       expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
       expect(page.scrolls).toStrictEqual(['nearest', 'center']);
+    });
+
+    await it('unsticks a bar stuck under a header: nearest and center cannot, the sticky parent can', async () => {
+      const page = headerPage(true, ['nearest', 'center'], 2);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(true);
+      expect(page.steps).toStrictEqual([0, 1, 2]);
+      expect(page.restored()).toBe(0);
+    });
+
+    await it('restores the scroll when no sticky position shows it uncovered either', async () => {
+      const page = headerPage(true, ['nearest', 'center'], 99);
+      expect(planClick(page.el, VIEW, page.env).ok).toBe(false);
+      expect(page.restored()).toBe(1);
     });
 
     await it('restores the scroll and names the cover when no position shows it uncovered', async () => {

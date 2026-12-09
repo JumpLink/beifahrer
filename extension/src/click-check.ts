@@ -100,6 +100,13 @@ function reachesTarget(hit: Hit, target: Hit): boolean {
 /** Lets the caller undo the scrolling a plan did: window and every scrollable ancestor, shadow roots included. */
 export interface ClickEnv {
   saveScroll(): () => void;
+  /**
+   * For a target stuck under something (a `position: sticky` bar beneath a header that stays put):
+   * `scrollIntoView` cannot help, the stuck element counts as in view. Scroll its container so the
+   * sticky element's parent starts `step * 64` px below the top, where the bar sits at its static place.
+   * Answers false when there is no sticky ancestor or no further step.
+   */
+  unstick?(step: number): boolean;
 }
 
 type Probe = { ok: true; x: number; y: number; hit: Hit | null } | { ok: false; message: string };
@@ -121,6 +128,9 @@ function probe(el: ClickElement, rect: Rect): Probe {
   // go to the host, and its fallback test looks at the host, not at the native button it wraps.
   return { ok: true, x, y, hit: composed && hit && !el.contains(hit) ? el : hit };
 }
+
+/** How many 64 px steps below the viewport top an unstuck sticky bar is tried at. */
+export const UNSTICK_STEPS = 6;
 
 const hasSize = (r: Rect): boolean => r.width > 0 && r.height > 0;
 
@@ -159,6 +169,14 @@ export function planClick(
     const there = probe(el, rect);
     if (there.ok) return there;
     failure ??= there.message;
+  }
+  for (let step = 0; env?.unstick && step <= UNSTICK_STEPS; step++) {
+    if (!env.unstick(step)) break;
+    moved = true;
+    rect = el.getBoundingClientRect();
+    if (!hasSize(rect) || !inside(view, rect)) continue;
+    const there = probe(el, rect);
+    if (there.ok) return there;
   }
   if (moved) restore?.();
   return {

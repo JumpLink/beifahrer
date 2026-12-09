@@ -358,6 +358,39 @@ function saveScroll(el: Element): () => void {
   };
 }
 
+const composedParent = (node: Element): Element | null =>
+  node.assignedSlot ?? node.parentElement ?? (node.getRootNode() as ShadowRoot).host ?? null;
+
+/**
+ * A way to scroll a sticky ancestor of `el` back to its static place, or undefined when there is none.
+ * `scrollIntoView` leaves a stuck sticky bar where it is, so a target in it can stay under a header
+ * that does not scroll; the sticky element's parent, scrolled to the top, shows the bar unstuck.
+ */
+function unstickerFor(el: Element): ((step: number) => boolean) | undefined {
+  let sticky: Element | null = el;
+  for (let depth = 0; sticky && depth < 256; depth++) {
+    if (getComputedStyle(sticky).position === 'sticky') break;
+    sticky = composedParent(sticky);
+  }
+  const parent = sticky && composedParent(sticky);
+  if (!sticky || !parent) return undefined;
+  let scroller: Element | null = parent;
+  while (scroller) {
+    const overflow = getComputedStyle(scroller).overflowY;
+    if (/auto|scroll|overlay/.test(overflow) && scroller.scrollHeight > scroller.clientHeight) break;
+    scroller = composedParent(scroller);
+  }
+  return (step) => {
+    parent.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+    if (step > 0) {
+      const by = { top: -64 * step, behavior: 'instant' as const };
+      if (scroller) scroller.scrollBy(by);
+      else window.scrollBy(by);
+    }
+    return true;
+  };
+}
+
 function refOf(el: Element): string {
   const s = state();
   let id = s.ids.get(el);
@@ -1382,7 +1415,7 @@ function click(ref: string, fallback = false): PageResponse {
   const plan = planClick(
     target,
     { width: window.innerWidth, height: window.innerHeight },
-    { saveScroll: () => saveScroll(target) },
+    { saveScroll: () => saveScroll(target), unstick: unstickerFor(target) },
   );
   if (!plan.ok) return { ok: false, code: 'failed', message: `${ref}: ${plan.message}` };
   target.focus?.();

@@ -170,7 +170,10 @@ const FIXTURE = `<!doctype html><html><head><title>Beifahrer fixture</title></he
      button far down the page must still be reachable without ending up under the bar. -->
 <div id="app-bar" style="position:fixed;top:0;right:0;width:220px;height:36px;z-index:50;background:#ddd">App bar</div>
 <button id="under-bar" style="position:fixed;top:4px;right:10px;z-index:10">Under bar</button>
-<button id="far-action" style="margin-top:2400px;display:block" onclick="document.getElementById('far-clicks').textContent='far-clicks:1'">Far action</button><span id="far-clicks">far-clicks:0</span>
+<!-- A sticky bar (button right-aligned, so under the fixed bar once stuck) in a long wrapper that also
+     holds the far button: clicking that one scrolls the page until the sticky bar is stuck at the top. -->
+<div id="sticky-wrap"><div id="sticky-bar" style="position:sticky;top:0;z-index:5;text-align:right;height:30px"><button id="sticky-save" onclick="document.getElementById('sticky-clicks').textContent='sticky-clicks:1'">Sticky save</button></div>
+<button id="far-action" style="margin-top:2400px;display:block" onclick="document.getElementById('far-clicks').textContent='far-clicks:1'">Far action</button><div style="height:1500px"></div></div><span id="far-clicks">far-clicks:0</span> <span id="sticky-clicks">sticky-clicks:0</span>
 <beifahrer-shell><beifahrer-slot-button id="slot-save">Save draft</beifahrer-slot-button><beifahrer-slot-button disabled aria-disabled="true">Publish now</beifahrer-slot-button><span id="slot-clicks">slot-clicks:0</span></beifahrer-shell>
 <!-- Issue #30: one frame on the page's own origin (127.0.0.1, like the page) and one on another
      (localhost — the same server, a different origin). The second is the negative case:
@@ -3022,6 +3025,21 @@ async function shadowDom(browser, client, allowed) {
     'a button far down the page is scrolled to and clicked, not reported covered by the fixed bar',
     !farClick.error && /far-clicks:1/.test(await outputOf(client, allowed)),
     farClick.text.slice(0, 300),
+  );
+  const stuck = await tool(client, 'page_find', {
+    tabId: allowed.tabId,
+    role: 'button',
+    name: 'Sticky save',
+  });
+  const stuckRef = stuck.error ? null : JSON.parse(stuck.text).matches[0]?.ref;
+  const stuckClick = stuckRef
+    ? await tool(client, 'page_click', { tabId: allowed.tabId, ref: stuckRef })
+    : { error: true, text: 'no ref' };
+  check(
+    browser,
+    'a button in a sticky bar stuck under a fixed header is unstuck and clicked',
+    !stuckClick.error && /sticky-clicks:1/.test(await outputOf(client, allowed)),
+    stuckClick.text.slice(0, 300),
   );
   const under = await tool(client, 'page_find', { tabId: allowed.tabId, role: 'button', name: 'Under bar' });
   const underRef = under.error ? null : JSON.parse(under.text).matches[0]?.ref;
