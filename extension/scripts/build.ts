@@ -140,7 +140,14 @@ function e2eHosts(): string[] {
  * so a later change that brings `new Function` or `eval(` back fails the build, not the review.
  */
 function assertNoRemoteCode(entries: Record<string, Uint8Array>): void {
-  const forbidden = [/\bnew\s+Function\b/, /(^|[^.\w$])eval\s*\(/];
+  // Minified output drops `new` (`Function(...)`) and reaches AsyncFunction through a prototype, so
+  // both spellings count, not only the one in the source.
+  const forbidden = [
+    /\bnew\s+Function\b/,
+    /(^|[^.\w$])Function\s*\(/,
+    /getPrototypeOf\(\s*async\b/,
+    /(^|[^.\w$])eval\s*\(/,
+  ];
   const hits: string[] = [];
   for (const [file, bytes] of Object.entries(entries)) {
     if (!file.endsWith('.js')) continue;
