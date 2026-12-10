@@ -36,7 +36,7 @@ jobs:
     name: Safari extension native artifacts (macOS)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # docs/macos-run.md §1.3 — the extension is bundled on GJS too (ADR 0002), and this runner
       # carries none of the three by default.
@@ -44,7 +44,7 @@ jobs:
         run: brew install gjs librsvg gobject-introspection
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
@@ -74,13 +74,13 @@ jobs:
         run: sh app/native/macos-main/build.sh
 
       # Tarred, like the macOS stages below: both paths sit under a dot-directory, which
-      # upload-artifact@v4 skipped silently (the appex never reached build-and-test, PR #203), and
+      # upload-artifact skipped silently (the appex never reached build-and-test, PR #203), and
       # an upload drops the executable bit of the appex's own Mach-O as well as the main executable's.
       - name: Pack the Safari extension native artifacts
         # COPYFILE_DISABLE: macOS tar would otherwise add `._*` metadata files inside the bundle.
         run: COPYFILE_DISABLE=1 tar -cf safari-native.tar extension/.output-safari-appex app/native/macos-main/.build/beifahrer
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos-safari-native
           path: safari-native.tar
@@ -106,13 +106,13 @@ jobs:
       - name: Install CI tooling
         run: dnf install -y --setopt=install_weak_deps=False git tar findutils
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Trust the checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
@@ -124,7 +124,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/source.zip" -d "$RUNNER_TEMP/unpacked"
 
       - name: Cache gjsify tarball store
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/gjsify/tarballs
           key: gjsify-tarballs-${{ hashFiles('gjsify-lock.json') }}
@@ -173,7 +173,7 @@ jobs:
           dnf install -y --setopt=install_weak_deps=False
           git tar xz findutils gjs libsoup3 gdk-pixbuf2 librsvg2 msitools glib2-devel
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The checkout belongs to the runner's user, the container runs as root, and git then
       # refuses the tree ("dubious ownership"): `tools/check-doc-links.mjs` runs `git ls-files`.
@@ -183,12 +183,12 @@ jobs:
       # Node 24: gjsify's native install-backend prebuilds target node 24; Fedora's default node
       # 22 loads a mismatched ABI and segfaults `gjsify install`.
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
       - name: Cache gjsify tarball store
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/gjsify/tarballs
           key: gjsify-tarballs-${{ hashFiles('gjsify-lock.json') }}
@@ -332,7 +332,7 @@ jobs:
         working-directory: app
         run: gjsify ship linux --skip-build --stage --target snap --out ship/stage-snap
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: stage-snap
           path: app/ship/stage-snap/stage
@@ -358,7 +358,7 @@ jobs:
       # already name, so `resolveShipNestedBundles`/`resolveShipHelperExecutables` find them with
       # no config change here. One tar, so the modes and the dot-directories survive the trip.
       - name: Download the Safari extension native artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: macos-safari-native
           path: .
@@ -405,18 +405,18 @@ jobs:
             fi
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: extension-zips
           path: extension/.output/*.zip
-          # `.output` is a dot-directory, which upload-artifact@v4 skips by default — the zips were
+          # `.output` is a dot-directory, which upload-artifact skips by default — the zips were
           # silently left out and release.yml then failed to download them.
           include-hidden-files: true
           if-no-files-found: error
 
       # Both formats in ONE upload under one name: `release.yml` downloads artifacts by name, and two
       # uploads of the same artifact name is an error, not a merge.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ship-deb-rpm
           path: |
@@ -430,7 +430,7 @@ jobs:
 
       # Its own artifact, like `ship-windows`: `ship-*` is what release.yml downloads, so the tarball
       # and its record reach the release through the existing pattern. Already gzipped.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ship-linux-tar
           path: |
@@ -442,7 +442,7 @@ jobs:
       # `ship-*`, matching `ship-deb-rpm` and `ship-flatpak`, so release.yml's existing
       # `pattern: ship-*` download already picks this up with no change to that step. Each file
       # travels with its release record (ADR 0124 in gjsify), which the site reads.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ship-windows
           path: |
@@ -454,7 +454,7 @@ jobs:
 
       # Not `ship-*`: release.yml attaches everything it matches, and these are inputs to the
       # `macos` job, not release assets.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos-stage
           path: macos-stage-*.tar
@@ -508,10 +508,10 @@ jobs:
             echo "::notice::not signing, missing:$missing"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
@@ -523,7 +523,7 @@ jobs:
           npm install -g "@gjsify/cli@$VERSION"
 
       - name: Download the macOS stages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: macos-stage
 
@@ -634,7 +634,7 @@ jobs:
           security default-keychain -d user -s login.keychain-db || true
           security delete-keychain "$RUNNER_TEMP/build.keychain-db" || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ship-macos
           path: out-app/*
@@ -676,15 +676,15 @@ jobs:
           dnf install -y --setopt=install_weak_deps=False
           git tar xz findutils gjs libsoup3 flatpak flatpak-builder
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
       - name: Cache gjsify tarball store
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/gjsify/tarballs
           key: gjsify-tarballs-${{ hashFiles('gjsify-lock.json') }}
@@ -708,7 +708,7 @@ jobs:
       # restores where it stands, and a cache saved on a later step restores nothing. A miss is a
       # slower build, never a wrong one — the install re-checks whatever it finds.
       - name: Cache the flatpak runtimes
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /var/lib/flatpak
           key: flatpak-gnome-${{ steps.runtime.outputs.version }}-f44
@@ -760,7 +760,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ship-flatpak
           path: |
@@ -818,13 +818,13 @@ jobs:
           done
           snapcraft --version
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: app/package.json
           sparse-checkout-cone-mode: false
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
@@ -834,7 +834,7 @@ jobs:
           VERSION=$(node -p "require('./app/package.json').devDependencies['@gjsify/cli']")
           npm install -g "@gjsify/cli@$VERSION"
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: stage-snap
           path: stage
@@ -863,7 +863,7 @@ jobs:
           grep -q -- '- network-bind$' snap.yaml
           rm snap.yaml
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ship-snap
           path: |
@@ -891,11 +891,11 @@ jobs:
       - name: Keep the repository's line endings
         run: git config --global core.autocrlf false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Node 24 here for the same reason as the Linux job: gjsify's native prebuilds target it.
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
