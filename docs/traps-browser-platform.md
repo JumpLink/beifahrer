@@ -209,6 +209,37 @@ feature), and the absence of a console tool is a decision to keep, not a backlog
   `execCommand` in Firefox, and checks after every step that the text actually landed
   (`fillRich` in page-agent.ts).
 
+## A React page does not take the DOM at face value
+
+- **React lets a value into its model only when the tracker and the DOM disagree.** React
+  installs an own `value`/`checked` property on every controlled field (read verbatim in the
+  source of 18.3.1 and 19.1.0, `inputValueTracking.js`; 19's `react-dom-bindings` copy is the
+  same), whose set-trap mirrors a write into a private cache while the DOM moves too, and whose
+  getter still reads the live DOM. `updateValueIfChanged` at the change gate compares that cache
+  with the live DOM, so a write through the trap re-syncs both and counts as "no change": the
+  field shows the text, the component state stays empty, the submit goes out blank. That is the
+  0.1.38 bug image (2026-12-10, Firefox 161, GitHub's new-organization form: `page_fill`
+  answered `stuck: true`, the DOM held the name, the state was empty, GitHub answered 422
+  "Organization name can't be blank") — and a fill that regresses into writing through the
+  page's own trap reproduces it exactly.
+- **Beifahrer's write bypasses the page's trap in both engines, by construction.** In Firefox
+  the content script sees the DOM through an Xray, in Chromium through the isolated world's
+  own wrapper; the page realm's own-property trap is not on that path, so the extension's write
+  hits the prototype setter and leaves the tracker's cache stale — which is precisely what
+  makes the write count as a change once the input event reaches React's root gate. The page
+  agent touches the page compartment only for the file chooser and the drag-drop upload
+  (`wrappedJSObject`, `cloneInto`); a fill routed that way would re-enter the trap and produce
+  the 0.1.38 image. So the fill path stays on the extension side of the compartment line, and
+  the e2e fixture (`trackLikeReact` in browsers.e2e.mjs) rebuilds the tracker verbatim and
+  asserts `trap:0 seen≥1 changed≥1` for press, fill and check in both engines — measured
+  636/636 after the 0.1.38 report. The class is guarded, not trusted.
+- **`stuck: true` says the DOM holds the text, never that the page accepted it.** The fill
+  answer reads the field back, and a framework gate sits between the DOM and the model. The
+  0.1.38 report itself could not be reproduced in the harness — the real page is login-gated
+  and the person's browser is not a test bed — so its cause on that page remains open. What
+  the fixture rules out, in both engines and by name, is a fill regression into the trap
+  shape.
+
 ## Headless and remote drivers
 
 - **Headless Chromium takes one start URL.** A second one makes it exit with "Multiple targets are
