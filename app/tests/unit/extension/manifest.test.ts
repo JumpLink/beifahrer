@@ -87,8 +87,6 @@ export default async () => {
           // updates-json.test.ts says why the form is the only one that can keep it.
           update_url: UPDATE_URL,
         },
-        // Android reads data_collection_permissions only from 142; below it AMO's linter warns.
-        gecko_android: { strict_min_version: '142.0' },
       });
 
       // AMO's listed copy: the same manifest without update_url, which AMO refuses on a listed
@@ -99,7 +97,6 @@ export default async () => {
       ).gecko;
       sameJson(listed.browser_specific_settings, {
         gecko,
-        gecko_android: { strict_min_version: '142.0' },
       });
       sameJson(
         { ...listed, browser_specific_settings: null, version: null },

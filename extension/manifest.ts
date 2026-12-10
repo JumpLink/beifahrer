@@ -76,7 +76,6 @@ export const UPDATE_URL = 'https://github.com/JumpLink/beifahrer/releases/latest
  */
 export const GECKO_ID = 'beifahrer@jumplink.eu';
 export const GECKO_STRICT_MIN_VERSION = '140.0';
-export const GECKO_ANDROID_STRICT_MIN_VERSION = '142.0';
 
 /**
  * The manifest's suggested binding for `toggle-pause`. The person can rebind it in the browser
@@ -216,9 +215,9 @@ export function manifestFor(
               },
               ...(amoListed ? {} : { update_url: UPDATE_URL }),
             },
-            // Firefox for Android reads `data_collection_permissions` only from 142 on, so an older
-            // one would install the add-on without its declaration. AMO's linter warns otherwise.
-            gecko_android: { strict_min_version: GECKO_ANDROID_STRICT_MIN_VERSION },
+            // No `gecko_android`: the extension alone does nothing on Android while the app has no
+            // Android port (#284), and AMO reads the key as "available for Firefox for Android".
+            // Add it back, with strict_min_version 142.0 (data_collection_permissions), with that port.
           },
         }
       : {}),
