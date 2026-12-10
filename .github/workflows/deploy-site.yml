@@ -40,19 +40,19 @@ jobs:
           dnf install -y --setopt=install_weak_deps=False
           git tar xz findutils rsync gjs json-glib libsoup3 gdk-pixbuf2 librsvg2 avif-pixbuf-loader webp-pixbuf-loader glib2-devel
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Trust the checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       # Node 24: gjsify's native install-backend prebuilds target node 24.
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
       - name: Cache gjsify tarball store
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/gjsify/tarballs
           key: gjsify-tarballs-${{ hashFiles('gjsify-lock.json') }}

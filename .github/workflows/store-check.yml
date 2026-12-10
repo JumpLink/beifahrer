@@ -25,13 +25,13 @@ jobs:
           dnf install -y --setopt=install_weak_deps=False
           git tar xz findutils gjs libsoup3 gdk-pixbuf2 librsvg2 json-glib glib2-devel
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Trust the checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 

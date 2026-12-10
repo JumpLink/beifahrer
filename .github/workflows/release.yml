@@ -56,7 +56,7 @@ jobs:
   version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The tag is the product version
         env:
           TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}
@@ -89,7 +89,7 @@ jobs:
       # entries in `readdir` order, so two builds of one tag differ. The release is built once and
       # is the artifact of record; rebuilding it would need `{ mtime: 0 }` plus a sorted collect.
       - name: Fetch the zips CI built
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: extension-zips
           path: zips
@@ -101,7 +101,7 @@ jobs:
       # losing its packages whenever the other half of the run did not happen. `merge-multiple`
       # flattens them into one directory; one package per OS, so no names collide.
       - name: Fetch the packages CI built
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: ship-*
           merge-multiple: true
@@ -159,7 +159,7 @@ jobs:
       # ENTRY BEFORE `version.mjs set` and the tag (v0.1.16 was tagged without one and had to be skipped).
       # Into `src/`, not the workspace root: a plain checkout cleans the workspace and deleted the
       # `zips/` downloaded above (v0.1.17), and its `packages/` is the repo's own folder.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # The tag, not the branch a dispatch happened to select: the `releases` entry is read
           # from the ref being released.
@@ -167,7 +167,7 @@ jobs:
           path: src
 
       - name: Set up Node 24 for the release notes
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
@@ -261,14 +261,14 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag || github.ref_name }}
           sparse-checkout: app/package.json
           sparse-checkout-cone-mode: false
 
       - name: Fetch the snap CI built
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ship-snap
           path: snap
@@ -326,7 +326,7 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.have.outputs.skip == 'false'
         with:
           ref: ${{ env.TAG }}
@@ -337,7 +337,7 @@ jobs:
 
       - name: Set up Node 24
         if: steps.have.outputs.skip == 'false'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
@@ -444,7 +444,7 @@ jobs:
           dnf install -y --setopt=install_weak_deps=False
           git tar xz findutils gjs libsoup3 gdk-pixbuf2 librsvg2 json-glib glib2-devel gh
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
 
@@ -452,7 +452,7 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
 
