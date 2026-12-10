@@ -1299,6 +1299,8 @@ async function uploadScenario(browser) {
     const pdf = ref('file "Only PDF" \\(accepts \\.pdf\\)');
     const pick = ref('button "Datei wählen"');
     const send = ref('button "Send upload"');
+    const dzField = ref('file "dz-input" \\(hidden\\)');
+    const cssField = ref('file "css-hidden" \\(hidden, accepts \\.txt\\)');
     const shadowPick = ref('button "Browse your files"');
     check(
       name,
@@ -1313,6 +1315,12 @@ async function uploadScenario(browser) {
       'page_find role=file finds the visible file fields',
       !found.error && (found.text.match(/Single file|Many files|Only PDF/g) ?? []).length >= 3,
       found.text.slice(0, 400),
+    );
+    check(
+      name,
+      'a styled-hidden field (Dropzone body-appended, display:none in a zone) is listed; one in [hidden] is not',
+      !!(dzField && cssField) && !/in-hidden/.test(outline.text),
+      outline.text.slice(0, 900),
     );
     const events = async () => (await tool(a.client, 'page_read', { tabId })).text;
 
@@ -1418,6 +1426,15 @@ async function uploadScenario(browser) {
       !many.error && /"accepted":\s*true/.test(many.text),
       many.text.slice(0, 300),
     );
+    if (dzField) {
+      const dz = await put(dzField, ['a.bin']);
+      check(
+        name,
+        'a Dropzone-style hidden field takes the file and the page hears input + change',
+        !dz.error && /"accepted":\s*true/.test(dz.text) && /change:dz-input:a\.bin/.test(await events()),
+        dz.text.slice(0, 300),
+      );
+    }
     const only = await put(pdf, ['b.pdf']);
     check(
       name,
@@ -4308,6 +4325,9 @@ const UPLOAD_FIXTURE = `<!doctype html><html><head><title>Upload</title></head><
 <div id="shadowed-row"><x-browse></x-browse><input type="file" id="shadowed" name="shadowed" hidden></div>
 <button type="submit">Send upload</button>
 </form>
+<div id="dz-zone" style="border:1px dashed #888;padding:12px">Select files or drag &amp; drop files here</div>
+<div id="css-zone" style="padding:4px"><input type="file" id="css-hidden" style="display:none" accept=".txt"><span>Styled zone</span></div>
+<div id="closed" hidden><input type="file" id="in-hidden"></div>
 <div id="zone" role="button" tabindex="0" style="border:1px dashed #888;padding:12px">Drop image here</div>
 <button type="button" id="lazy">Add Image</button>
 <fieldset><legend>Pick one</legend>
@@ -4335,6 +4355,11 @@ const UPLOAD_FIXTURE = `<!doctype html><html><head><title>Upload</title></head><
     }
   });
   const log = document.getElementById('events');
+  // Dropzone.js style: the real field is appended to <body>, visibility:hidden and zero-sized.
+  const dz = document.createElement('input');
+  dz.type = 'file'; dz.id = 'dz-input'; dz.className = 'dz-hidden-input';
+  dz.style.cssText = 'visibility:hidden;position:absolute;top:0;left:0;height:0;width:0';
+  document.body.appendChild(dz);
   for (const type of ['input', 'change'])
     document.addEventListener(type, (e) => {
       if (e.target.type !== 'file') return;

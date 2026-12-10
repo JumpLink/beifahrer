@@ -43,6 +43,10 @@ machine, and the receiving side is a website.
    and `accept`, and fires `input` and `change`. The answer holds name, size and type per file as the
    page now holds them, and `accepted`. File bytes never go back to the agent.
 7. File fields appear in `page_outline` and `page_find` with the role `file`, so an agent can get a ref.
+   A field hidden by styling only (Dropzone.js: `visibility: hidden` on `<body>`; others: `display: none`
+   in the zone) is listed as `file "<name>" (hidden)`, because the zone itself has no role and the field
+   is the only ref `page_upload` can use. A field in `hidden`, `inert` or `aria-hidden`, or in a container
+   with no box, stays unlisted.
 
 ## Consequences
 

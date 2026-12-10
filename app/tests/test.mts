@@ -57,6 +57,7 @@ import extensionChooserHook from './unit/extension/chooser-hook.test.ts';
 import extensionClickCheck from './unit/extension/click-check.test.ts';
 import extensionClickSafety from './unit/extension/click-safety.test.ts';
 import extensionUploadCheck from './unit/extension/upload-check.test.ts';
+import extensionFileVisible from './unit/extension/file-visible.test.ts';
 import extensionDerivedRole from './unit/extension/derived-role.test.ts';
 import extensionFieldFill from './unit/extension/field-fill.test.ts';
 import extensionActProbe from './unit/extension/act-probe.test.ts';
@@ -153,6 +154,7 @@ run({
   extensionFieldFill,
   extensionDerivedRole,
   extensionUploadCheck,
+  extensionFileVisible,
   extensionClickSafety,
   extensionClickCheck,
   extensionInflight,
