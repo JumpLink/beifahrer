@@ -510,6 +510,9 @@ folder (a relative path counts from it). Without the setting, or for a path outs
 symlink that leaves it, the call is refused before the browser is asked. At most 10 files, 10 MiB each,
 20 MiB together. The content never comes back to the agent; you switch on *Upload files* in the browser
 and see the file names before each upload ([ADR 0027](docs/adr/0027-uploading-local-files.md)).
+A drop zone whose real field is hidden by styling only (Dropzone.js appends it to `<body>` with
+`visibility: hidden`; others use `display: none`) is listed as `file "<name>" (hidden)`; a field inside
+`hidden`, `inert` or `aria-hidden` stays out.
 
 `beifahrer config <agent>` prints the snippet in the format of your agent and the file it goes in.
 The command is the one that works on the host it runs on: `beifahrer` for the deb/rpm (on `PATH`), the absolute path of the

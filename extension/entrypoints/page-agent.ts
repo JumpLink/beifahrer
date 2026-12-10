@@ -51,6 +51,7 @@ import {
 import { MutationProbe, type ProbeDocument } from '../src/act-probe.ts';
 import { fallbackEligible, formState, planClick, pointerClick } from '../src/click-check.ts';
 import { derivedRole, wrappedButton } from '../src/derived-role.ts';
+import { fileFieldListed } from '../src/file-visible.ts';
 import { checkUpload } from '../src/upload-check.ts';
 import { deepActive, typeInto, type FillEnv } from '../src/field-fill.ts';
 import { afterRepaint, HOST_TAG, hideNow, keepShown, show } from '../src/page-indicator.ts';
@@ -101,6 +102,15 @@ function rendered(el: Element): boolean {
  * label in its place. The control is then as visible as its label is, and the label names it.
  */
 function visible(el: Element): boolean {
+  if (el instanceof HTMLInputElement && el.type === 'file') {
+    // The real field of a drop zone is hidden by styling and is the only handle for page_upload.
+    const parent = el.parentElement ?? (el.getRootNode() as ShadowRoot).host ?? null;
+    return fileFieldListed({
+      blockedByAttribute: el.closest('[aria-hidden="true"], [hidden], [inert]') !== null,
+      rendered: rendered(el),
+      parentRendered: parent ? rendered(parent) : null,
+    });
+  }
   if (el.closest('[aria-hidden="true"], [hidden], [inert]')) return false;
   if (rendered(el)) return true;
   if (el instanceof HTMLOptionElement) {
@@ -454,12 +464,13 @@ function describe(el: Element, kind: Kind): string {
     case 'file': {
       const input = el as HTMLInputElement;
       const traits = [
+        rendered(input) ? '' : 'hidden',
         input.multiple ? 'several' : '',
         input.accept ? `accepts ${clip(input.accept, 60)}` : '',
       ]
         .filter(Boolean)
         .join(', ');
-      return `file "${name}"${traits ? ` (${traits})` : ''}`;
+      return `file "${name || input.name || input.id}"${traits ? ` (${traits})` : ''}`;
     }
     case 'button':
       return `button "${name}"${isDisabled(el) ? ' [disabled]' : ''}`;
