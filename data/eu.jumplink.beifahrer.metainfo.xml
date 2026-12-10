@@ -117,6 +117,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.38" date="2026-12-10">
+      <description>
+        <ul>
+          <li>Firefox Add-ons no longer lists Beifahrer for Firefox for Android: the app it needs has no Android version yet.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.37" date="2026-12-09">
       <description>
         <ul>
