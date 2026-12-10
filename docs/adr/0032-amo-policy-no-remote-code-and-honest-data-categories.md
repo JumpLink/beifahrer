@@ -36,8 +36,9 @@ keeps `page.evaluate` unchanged: ADR 0012 still holds there.
 
 Screenshots, the request log, downloads and uploads fall under `websiteContent` or `websiteActivity`,
 already required, so they need no entry of their own. This applies to every Firefox manifest (listed
-and unlisted). `gecko_android` needs nothing more: Firefox for Android reads the same key from 142,
-which `strict_min_version` already sets.
+and unlisted). The manifests carry no `gecko_android` while the app has no Android port (#284): AMO
+reads that key as "available for Firefox for Android", and the extension alone does nothing there.
+When it returns, it needs `strict_min_version` 142.0, the first Android release that reads the key.
 
 ## Consequences
 
