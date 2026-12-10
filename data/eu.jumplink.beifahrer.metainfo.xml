@@ -117,6 +117,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.39" date="2026-12-10">
+      <description>
+        <ul>
+          <li>Uploading a file now also works on pages that hide their file field behind a drop area.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.38" date="2026-12-10">
       <description>
         <ul>
