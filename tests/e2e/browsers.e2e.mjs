@@ -139,6 +139,24 @@ const FIXTURE = `<!doctype html><html><head><title>Beifahrer fixture</title></he
 <label for="radio-b"><input type="radio" name="choice" id="radio-b" value="b"> Choice B</label>
 <div role="checkbox" tabindex="0" id="aria-box" aria-checked="false" aria-label="Aria switch">Aria switch</div>
 <form id="keyform" action="/submitted"><label for="keyform-note">Key form note</label><input id="keyform-note"><button type="submit">Key form apply</button></form>
+<!-- The 0.1.38 bug in miniature: two fields the way React controls them. React installs a value
+     tracker on the field — an own value/checked property whose set-trap mirrors every write into a
+     cache — and lets a value into the form model only when tracker and DOM disagree
+     (facebook/react v18.3.1 inputValueTracking.js; v19.1.0's react-dom-bindings copy is verbatim
+     the same). A write THROUGH the trap is "no change": the field shows the text, the model
+     behind it stays empty, the submit goes out blank. The fields sit in a root container and the
+     gate listens THERE, because React 17+ hears form events at the root — a gate on the node
+     itself would still see a dispatch that forgot to bubble and React would never get. The
+     model lines render the MODEL, never the DOM, so a write that only moved the DOM cannot make
+     a check pass; their counters name the signal a write took — trap = through the tracker,
+     seen = events that reached the container gate, changed = the gate opened — so a failing run
+     names its own cause instead of leaving a riddle. -->
+<div id="tracked-root">
+<label for="tracked">Tracked org name</label><input id="tracked">
+<p id="tracked-model">tracked:(empty) trap:0 seen:0 changed:0</p>
+<label for="tracked-terms"><input type="checkbox" id="tracked-terms"> Tracked terms</label>
+<p id="tracked-check-model">tracked-check:(off) trap:0 seen:0 changed:0</p>
+</div>
 <p id="press-output"></p>
 <!-- A mat-select lookalike: role=combobox whose click appends an overlay to the END of body with a
      role=listbox of role=option. An option commits only when mousedown came before click. -->
@@ -243,6 +261,54 @@ const FIXTURE = `<!doctype html><html><head><title>Beifahrer fixture</title></he
     e.preventDefault();
     document.getElementById('press-output').textContent = 'submitted:' + document.getElementById('keyform-note').value;
   });
+  // React's value tracker, rebuilt verbatim from the source (facebook/react v18.3.1,
+  // packages/react-dom/src/client/inputValueTracking.js; v19.1.0's react-dom-bindings copy is
+  // the same): the field gets an own value/checked property whose set-trap mirrors writes into a
+  // cache, while the GETTER delegates to the prototype getter — node.value always reads the live
+  // DOM, only the cache is private. The change gate (updateValueIfChanged) lets a value into the
+  // model only when cache and live DOM disagree, so a write through the trap is "no change"
+  // however right the DOM looks. The gate listens on the root container, as React 17+ does, and
+  // reads through the trap's own getter, as React's getValueFromNode does. A framework-controlled
+  // page is exactly this shape. The model lines render the MODEL, never the DOM — a DOM-only
+  // write cannot make them move — and the counters say which signal a write took, so a failing
+  // run names its own cause.
+  const trackLikeReact = (id, field, initial, mirrorId, render, gateType) => {
+    const node = document.getElementById(id);
+    const mirror = document.getElementById(mirrorId);
+    const descriptor = Object.getOwnPropertyDescriptor(node.constructor.prototype, field);
+    if (!descriptor || typeof descriptor.get !== 'function' || typeof descriptor.set !== 'function') {
+      mirror.textContent = render(String(initial)) + ' (no prototype accessor: not tracker-controlled)';
+      return;
+    }
+    let cache = String(initial); // what the framework last believes (React's currentValue)
+    let model = String(initial); // the form model — moves only through the gate
+    let trap = 0, seen = 0, changed = 0;
+    const show = () => {
+      mirror.textContent = render(model) + ' trap:' + trap + ' seen:' + seen + ' changed:' + changed;
+    };
+    Object.defineProperty(node, field, {
+      configurable: true,
+      // React's tracker get reads the DOM value; only its cache is private. A get that answered
+      // from the cache would stale every read of node.value after a prototype write — the page's
+      // own reads, the extension's read-back — which real React never does.
+      get() { return descriptor.get.call(this); },
+      set(value) { trap += 1; cache = String(value); descriptor.set.call(node, value); },
+    });
+    document.getElementById('tracked-root').addEventListener(gateType, (e) => {
+      if (e.target !== node) return; // React's root gate serves every field; this event is another's
+      seen += 1;
+      const dom = String(node[field]); // through the trap getter, like React's getValueFromNode
+      if (cache !== dom) {
+        changed += 1;
+        model = dom;
+        cache = dom; // the framework re-renders through the trap, which re-syncs the cache
+      }
+      show();
+    });
+    show();
+  };
+  trackLikeReact('tracked', 'value', '', 'tracked-model', (v) => 'tracked:(' + (v || 'empty') + ')', 'input');
+  trackLikeReact('tracked-terms', 'checked', false, 'tracked-check-model', (v) => 'tracked-check:(' + (v === 'true' ? 'on' : 'off') + ')', 'change');
   // Issue #35: the page decides when the gate opens and when the spinner goes — Beifahrer only
   // asserts. A script that flipped these itself would make every assertion pass while proving
   // nothing, so the transitions are the page's own listener and its own timer.
@@ -4004,6 +4070,56 @@ async function scenario(browser, gate) {
       'page_fill falls back to execCommand in a bare contenteditable',
       !fill3.error && /"stuck":\s*true/.test(fill3.text),
       fill3.text,
+    );
+
+    // The 0.1.38 bug (Firefox, GitHub's new-organization form): page_fill wrote the DOM, the field
+    // showed the name, `stuck: true` agreed — and the form model behind the field never moved, so
+    // the submit went out with an empty name and GitHub answered 422. The tracked fields are that
+    // page in miniature, and every check below demands the MODEL, which the model lines render
+    // from what the gate let through — never the DOM. In a failing run the counters name the
+    // signal the write took: trap>0 means the write went through the tracker (the gate dedups
+    // it away), seen:0 means the events never reached the container gate React listens at (a
+    // node-level gate would pass a dispatch that forgot to bubble; React would never see it),
+    // and changed:0 with trap:0 and seen>0 would mean the write moved neither cache nor DOM.
+    // The cause, not a riddle.
+    const trackedName = ref('Tracked org name');
+    const trackedTerms = ref('Tracked terms');
+    check(
+      browser,
+      'the outline names the tracker-controlled fields',
+      !!(trackedName && trackedTerms),
+      outline.text,
+    );
+
+    const typed = await tool(client, 'page_press', { tabId: allowed.tabId, ref: trackedName, key: 'a' });
+    const afterTyped = await tool(client, 'page_read', { tabId: allowed.tabId });
+    check(
+      browser,
+      'a pressed character reaches the model behind a tracker-controlled field',
+      !typed.error && /tracked:\(a\) trap:0 seen:[1-9] changed:[1-9]/.test(afterTyped.text),
+      `${typed.text.slice(0, 200)} | ${afterTyped.text.match(/tracked:\([^\n]*/)?.[0] ?? afterTyped.text.slice(0, 300)}`,
+    );
+
+    const filled = await tool(client, 'page_fill', {
+      tabId: allowed.tabId,
+      ref: trackedName,
+      text: 'Zephyr Collective',
+    });
+    const afterFilled = await tool(client, 'page_read', { tabId: allowed.tabId });
+    check(
+      browser,
+      'page_fill reaches the model behind a tracker-controlled field',
+      !filled.error && /tracked:\(Zephyr Collective\) trap:0 seen:[1-9] changed:[1-9]/.test(afterFilled.text),
+      `${filled.text.slice(0, 200)} | ${afterFilled.text.match(/tracked:\([^\n]*/)?.[0] ?? afterFilled.text.slice(0, 300)}`,
+    );
+
+    const tickedTracked = await tool(client, 'page_check', { tabId: allowed.tabId, ref: trackedTerms });
+    const afterTicked = await tool(client, 'page_read', { tabId: allowed.tabId });
+    check(
+      browser,
+      'page_check reaches the model behind a tracker-controlled checkbox',
+      !tickedTracked.error && /tracked-check:\(on\) trap:0 seen:[1-9] changed:[1-9]/.test(afterTicked.text),
+      `${tickedTracked.text.slice(0, 200)} | ${afterTicked.text.match(/tracked-check:\([^\n]*/)?.[0] ?? afterTicked.text.slice(0, 300)}`,
     );
 
     const click = await tool(client, 'page_click', { tabId: allowed.tabId, ref: send });
