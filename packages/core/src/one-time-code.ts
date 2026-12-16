@@ -35,17 +35,22 @@ const TEXTUAL = new Set(['', 'text', 'tel', 'number', 'search']);
 const SECRET_WORDS = /(^|[^a-z])(pin|passwort|password|kennwort|passwd)([^a-z]|$)/i;
 const NOT_A_CODE = /(post|zip|bar|promo|country|area|gutschein|coupon|voucher)-?\s?code|\bplz\b/i;
 const CODE_WORDS = /code|einmal|(^|[^a-z])(tan|otp)([^a-z]|$)/i;
+// "One-time password" names the code itself, not a secret of the person's own: npm's 2FA page
+// labels its code field exactly so. Only the whole phrase counts; any other PIN or password word
+// in the label still refuses.
+const ONE_TIME_PASSWORD = /(^|[^a-z])(one[-\s]?time|einmal)[-\s]?(password|passwort|kennwort)([^a-z]|$)/gi;
 
 /** Null when the field may take a one-time code, otherwise why not. */
 export function refuseCodeField(f: CodeFieldFacts): string | null {
   if (f.tag !== 'input') return 'a one-time code goes into a text input only';
   if (f.type === 'password') return 'password fields are never filled — the person types those';
   if (!TEXTUAL.has(f.type)) return `an input of type "${f.type}" is not a code field`;
-  if (SECRET_WORDS.test(f.words) || /current-password|new-password/i.test(f.autocomplete))
+  const words = f.words.replace(ONE_TIME_PASSWORD, '$1code$4');
+  if (SECRET_WORDS.test(words) || /current-password|new-password/i.test(f.autocomplete))
     return 'this field asks for a PIN or password, not a one-time code — the person types those';
-  if (NOT_A_CODE.test(f.words)) return 'this field asks for another kind of code, not a one-time code';
+  if (NOT_A_CODE.test(words)) return 'this field asks for another kind of code, not a one-time code';
   const marked =
-    /one-time-code/i.test(f.autocomplete) || /^numeric$/i.test(f.inputmode) || CODE_WORDS.test(f.words);
+    /one-time-code/i.test(f.autocomplete) || /^numeric$/i.test(f.inputmode) || CODE_WORDS.test(words);
   if (!marked)
     return 'the page does not mark this field as a one-time code (autocomplete="one-time-code", numeric inputmode, or a code/TAN/OTP label)';
   return null;

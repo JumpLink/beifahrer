@@ -63,6 +63,15 @@ export default async () => {
       expect(refuseCodeField(field({ words: 'TAN', autocomplete: 'current-password' }))).not.toBe(null);
       expect(refuseCodeField(field({ words: 'Code', autocomplete: 'one-time-code' }))).toBe(null);
     });
+    await it('takes a field labelled one-time password, but no other password word', async () => {
+      for (const words of ['One-time Password', 'one time password', 'Einmal-Passwort', 'Einmalkennwort'])
+        expect(refuseCodeField(field({ words }))).toBe(null);
+      for (const words of ['One-time Password PIN', 'One-time Password, then your password', 'Time Password'])
+        expect(refuseCodeField(field({ words }))).not.toBe(null);
+      expect(
+        refuseCodeField(field({ words: 'One-time Password', autocomplete: 'current-password' })),
+      ).not.toBe(null);
+    });
     await it('refuses other kinds of code and other kinds of element', async () => {
       expect(refuseCodeField(field({ words: 'Postcode' }))).toMatch(/another kind of code/);
       expect(refuseCodeField(field({ words: 'Gutscheincode' }))).toMatch(/another kind of code/);

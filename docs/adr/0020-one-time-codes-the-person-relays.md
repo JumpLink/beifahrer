@@ -47,7 +47,9 @@ Two things are missing:
 - The switch `oneTimeCodes` is off by default, and the person turns it on knowingly.
 - `page.enterCode` fills ONLY a text input marked as a one-time code (`autocomplete="one-time-code"`,
   numeric `inputmode`, or a code / TAN / OTP / Einmal label).
-- It NEVER fills `input[type=password]`, and never a field labelled PIN or password.
+- It NEVER fills `input[type=password]`, and never a field labelled PIN or password. The phrase
+  "one-time password" (npm's 2FA page) names the code itself and is not such a label; any other
+  PIN or password word next to it still refuses.
 - The value must be 4 to 10 letters or digits.
 - Every write is confirmed in the browser window, which shows a mask, never the code.
 - The code is redacted as `••••` in the activity log, the recipe log, error messages, the MCP
