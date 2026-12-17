@@ -117,6 +117,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.40" date="2026-12-17">
+      <description>
+        <ul>
+          <li>A one-time code can now be entered into a field labelled "One-time Password", as on the npm sign-in page.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.39" date="2026-12-10">
       <description>
         <ul>
