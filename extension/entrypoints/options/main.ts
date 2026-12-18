@@ -71,11 +71,13 @@ const DOWNLOADS = { permissions: ['downloads'] as ['downloads'] };
 /**
  * Answering the browser's sign-in dialog: `webRequest` plus the permission that lets an extension
  * supply credentials, which Chromium MV3 calls `webRequestAuthProvider` and Firefox MV2
- * `webRequestBlocking` (manifest.ts). Cast to the literal tuple for the same reason as `NETWORK`.
+ * `webRequestBlocking` (manifest.ts). One cast, where the name is chosen: the ambient type only
+ * knows the names of one engine.
  */
+const authPermissions = (names: string[]) => ({ permissions: names }) as unknown as typeof NETWORK;
 const authName = () =>
   browser.runtime.getManifest().manifest_version >= 3 ? 'webRequestAuthProvider' : 'webRequestBlocking';
-const httpAuthPermission = () => ({ permissions: ['webRequest', authName()] }) as unknown as typeof NETWORK;
+const httpAuthPermission = () => authPermissions(['webRequest', authName()]);
 const toast = (text: string, options: { buttonLabel?: string; onAction?: () => void } = {}) =>
   showToast(text, { timeout: 4, ...options });
 
@@ -345,9 +347,7 @@ async function setHttpAuth(row: Adw.SwitchRow, on: boolean): Promise<void> {
     }
   } else {
     // webRequest itself stays: the request log may still need it.
-    await browser.permissions
-      .remove({ permissions: [authName()] } as unknown as typeof NETWORK)
-      .catch(() => false);
+    await browser.permissions.remove(authPermissions([authName()])).catch(() => false);
   }
   await setFeature('httpAuth', on);
 }
