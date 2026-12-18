@@ -25,8 +25,8 @@
     "test": "gjsify workspace beifahrer-app test"
   },
   "devDependencies": {
-    "@gjsify/cli": "0.64.68",
-    "@gjsify/site": "0.64.68"
+    "@gjsify/cli": "0.64.72",
+    "@gjsify/site": "0.64.72"
   },
   "gjsify": {
     "webext": {
