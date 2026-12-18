@@ -28,7 +28,8 @@ export interface ConfirmRequest {
     | 'check'
     | 'close'
     | 'access'
-    | 'script';
+    | 'script'
+    | 'httpAuth';
   /** What is changed, or for `access` empty. */
   target: string;
   /** `access`: the level asked for. */
@@ -54,6 +55,11 @@ export interface ConfirmRequest {
    * script too long to read before it ever reaches this window.
    */
   code?: string;
+  /**
+   * `httpAuth`: the sign-in dialog's realm (the server's own words, untrusted), and in `text` the user
+   * name. The password is not a field of this request at all: the window cannot show what it never got.
+   */
+  realm?: string;
 }
 
 export interface ConfirmAnswer {

@@ -717,6 +717,57 @@ export function registerTools(
   );
 
   server.registerTool(
+    'page_auth_status',
+    {
+      title: "Is the tab waiting on the browser's sign-in dialog?",
+      description:
+        "Whether the tab waits on the browser's own sign-in dialog (HTTP Basic or Digest, a native window that is no part of any page, so page_outline never shows it). " +
+        'When it does, every other page tool on that tab fails with the code auth_required until the dialog is answered. ' +
+        'The answer names host, realm and scheme, never a credential. pending: false is the normal answer. ' +
+        'Needs the switch "Answer browser login dialogs" (off by default). ' +
+        POLICY_NOTE,
+      inputSchema: { tabId: tabIdParam, browser: browserParam },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    async ({ tabId, browser }) => {
+      try {
+        return text(await call('page.authChallenge', { tabId }, browser));
+      } catch (err) {
+        return failure(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    'page_auth_respond',
+    {
+      title: "Answer the browser's sign-in dialog",
+      description:
+        "Answer the browser's own sign-in dialog the tab waits on (see page_auth_status): action cancel, or action login with a username and password the PERSON gave you in this conversation. " +
+        'Never guess or invent an account. The password is passed on to the browser and is never echoed, logged or kept; the answer holds host and realm only. ' +
+        'A login is confirmed by the person in a browser window every time (it names host, realm and username, never the password), so this may take up to two minutes; if they decline or do not answer, the browser shows its own dialog to them. ' +
+        'If nobody answers within about 25 seconds of the dialog opening, the browser takes it back too. ' +
+        'Needs the switch "Answer browser login dialogs" (off by default) and level "read + edit" on the site. ' +
+        POLICY_NOTE,
+      inputSchema: {
+        tabId: tabIdParam,
+        action: z.enum(['login', 'cancel']).describe('cancel shows the page the server sent, no login'),
+        username: z.string().optional().describe('login only'),
+        password: z.string().optional().describe('login only; never logged'),
+        browser: browserParam,
+      },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
+    },
+    async ({ tabId, action, username, password, browser }) => {
+      try {
+        return text(await call('page.authRespond', { tabId, action, username, password }, browser));
+      } catch (err) {
+        return failure(err);
+      }
+    },
+  );
+
+  server.registerTool(
     'page_upload',
     {
       title: 'Upload local files into a file field',

@@ -26,6 +26,7 @@ import keys from './unit/core/keys.test.ts';
 import chunks from './unit/core/chunks.test.ts';
 import expectRules from './unit/core/expect.test.ts';
 import historyRules from './unit/core/history.test.ts';
+import httpAuth from './unit/core/http-auth.test.ts';
 import networkRules from './unit/core/network.test.ts';
 import sourcesRules from './unit/core/sources.test.ts';
 import navigate from './unit/core/navigate.test.ts';
@@ -123,6 +124,7 @@ run({
   expectRules,
   historyRules,
   networkRules,
+  httpAuth,
   sourcesRules,
   navigate,
   wait,

@@ -51,7 +51,7 @@ import { BANNERS, stateOf, STATE_WORDS, type UiState } from '../../src/ui/status
 import { optionList } from '../../src/ui/option-list.ts';
 import { showToast } from '../../src/ui/toast.ts';
 import { reportPageScheme } from '../../src/scheme.ts';
-import { savesPermissionSupported } from '../../src/saves.ts';
+import { probeSupport, savesPermissionSupported } from '../../src/saves.ts';
 
 // Reports this page's own, always-current colour scheme to the background (scheme.ts): a fresh
 // page never goes stale the way Safari's long-lived background page can.
@@ -68,6 +68,14 @@ const ALL = { origins: ['<all_urls>'] };
 const NETWORK = { permissions: ['webRequest'] as ['webRequest'] };
 /** The same kind of grant as `NETWORK`: every download of the browser, not one site's (ADR 0019). */
 const DOWNLOADS = { permissions: ['downloads'] as ['downloads'] };
+/**
+ * Answering the browser's sign-in dialog: `webRequest` plus the permission that lets an extension
+ * supply credentials, which Chromium MV3 calls `webRequestAuthProvider` and Firefox MV2
+ * `webRequestBlocking` (manifest.ts). Cast to the literal tuple for the same reason as `NETWORK`.
+ */
+const authName = () =>
+  browser.runtime.getManifest().manifest_version >= 3 ? 'webRequestAuthProvider' : 'webRequestBlocking';
+const httpAuthPermission = () => ({ permissions: ['webRequest', authName()] }) as unknown as typeof NETWORK;
 const toast = (text: string, options: { buttonLabel?: string; onAction?: () => void } = {}) =>
   showToast(text, { timeout: 4, ...options });
 
@@ -316,6 +324,41 @@ async function renderNetWarning(): Promise<void> {
   const { features } = await loadSettings();
   const granted = await browser.permissions.contains(NETWORK);
   $('net-warning').hidden = !features.network || granted;
+}
+
+/**
+ * One decision again: the switch and the browser's grant, asked in the same click. Where the browser
+ * does not know the permission (Safari) the row is hidden and a programmatic toggle stays off.
+ */
+async function setHttpAuth(row: Adw.SwitchRow, on: boolean): Promise<void> {
+  if (on && !(await httpAuthSupported())) {
+    setQuietly(row, false);
+    toast(t('httpauth_unsupported'));
+    return;
+  }
+  // permissions.request must be the FIRST await after the click (Firefox's user gesture).
+  if (on) {
+    if (!(await browser.permissions.request(httpAuthPermission()))) {
+      setQuietly(row, false);
+      toast(t('httpauth_denied'));
+      return;
+    }
+  } else {
+    // webRequest itself stays: the request log may still need it.
+    await browser.permissions
+      .remove({ permissions: [authName()] } as unknown as typeof NETWORK)
+      .catch(() => false);
+  }
+  await setFeature('httpAuth', on);
+}
+
+async function httpAuthSupported(): Promise<boolean> {
+  return probeSupport(() => browser.permissions.contains(httpAuthPermission()));
+}
+
+async function renderHttpAuthSupport(): Promise<void> {
+  const row = document.querySelector<HTMLElement>('[data-feature="httpAuth"]');
+  if (row) row.hidden = !(await httpAuthSupported());
 }
 
 /**
@@ -616,6 +659,7 @@ async function main(): Promise<void> {
     screenshot: (row: Adw.SwitchRow, on: boolean) => void setScreenshots(row, on),
     network: (row: Adw.SwitchRow, on: boolean) => void setNetwork(row, on),
     captureSaves: (row: Adw.SwitchRow, on: boolean) => void setCaptureSaves(row, on),
+    httpAuth: (row: Adw.SwitchRow, on: boolean) => void setHttpAuth(row, on),
   };
   // Each part on its own: one failing call must leave the others rendered. The section's own name
   // and the error go in the FIRST string argument — Safari's error list in Settings → Extensions
@@ -633,6 +677,7 @@ async function main(): Promise<void> {
     guarded('renderShotsWarning', renderShotsWarning),
     guarded('renderNetWarning', renderNetWarning),
     guarded('renderSavesWarning', renderSavesWarning),
+    guarded('renderHttpAuthSupport', renderHttpAuthSupport),
   ]);
   browser.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;

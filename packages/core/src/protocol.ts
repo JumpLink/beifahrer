@@ -336,6 +336,27 @@ export interface MethodMap {
     params: { tabId: number; name?: string[] };
     result: { text: string };
   };
+  /**
+   * The browser's own sign-in dialog (HTTP Basic or Digest) a tab is waiting on (ADR 0033). It is
+   * not part of any page, so no outline or read shows it. `pending: false` is the normal answer.
+   */
+  'page.authChallenge': {
+    params: { tabId: number };
+    result: {
+      pending: boolean;
+      challenge?: { host: string; realm: string; scheme: string; isProxy: boolean; ageMs: number };
+      note?: string;
+    };
+  };
+  /**
+   * Answer that dialog: cancel it, or sign in with a user name and password the person gave the
+   * agent (ADR 0033). The password is in the params and nowhere else: not in the result, not in an
+   * error, not in the activity log. The person confirms every login in a browser window.
+   */
+  'page.authRespond': {
+    params: { tabId: number; action: 'login' | 'cancel'; username?: string; password?: string };
+    result: { action: 'login' | 'cancel'; host: string; realm: string; submitted: boolean };
+  };
   'page.click': {
     params: { tabId: number; ref: string };
     result: { ref: string; fallback?: 'element.click' } & Acted;
@@ -537,7 +558,9 @@ export type ErrorCode =
   /** The person paused beifahrer in the browser. Every method answers this until they resume. */
   | 'paused'
   /** The person switched off the feature this method belongs to. `feature` names it. */
-  | 'feature_disabled';
+  | 'feature_disabled'
+  /** The tab is waiting on the browser's own sign-in dialog (ADR 0033); `page_auth_status` has it. */
+  | 'auth_required';
 
 export interface WireError {
   code: ErrorCode;
