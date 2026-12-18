@@ -13,6 +13,7 @@ export const FEATURE_ICON: Record<Feature, string> = {
   fill: 'insert-text-symbolic',
   oneTimeCodes: 'dialog-password-symbolic',
   qrCodes: 'camera-photo-symbolic',
+  httpAuth: 'dialog-password-symbolic',
   click: 'input-mouse-symbolic',
   upload: 'document-send-symbolic',
   script: 'utilities-terminal-symbolic',

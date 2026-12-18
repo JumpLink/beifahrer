@@ -45,6 +45,14 @@ const HOSTS = ['http://*/*', 'https://*/*', '<all_urls>'];
 const API = ['webRequest', 'downloads'];
 
 /**
+ * The permission that lets an extension ANSWER a browser sign-in dialog (ADR 0033), optional for the
+ * same reason as `webRequest`: it is a grant over every site, not one. Chromium MV3 names it
+ * `webRequestAuthProvider` (no `webRequestBlocking` there); Firefox MV2 names it `webRequestBlocking`.
+ * Safari has neither, and the switch says so. The options page asks for whichever the manifest lists.
+ */
+const AUTH_PERMISSION = { mv3: 'webRequestAuthProvider', mv2: 'webRequestBlocking' } as const;
+
+/**
  * Where Firefox looks for a newer signed build (issue #3).
  *
  * The extension is signed as an UNLISTED add-on, so AMO hosts nothing a person can install from —
@@ -173,10 +181,10 @@ export function manifestFor(
           optional_host_permissions: HOSTS,
           // `webRequest` is an API permission, so it is listed on its own and stays optional even in
           // MV3 (see the note on API above).
-          optional_permissions: API,
+          optional_permissions: target === 'safari-mv3' ? API : [...API, AUTH_PERMISSION.mv3],
           ...(e2eHosts.length ? { host_permissions: e2eHosts } : {}),
         }
-      : { optional_permissions: [...HOSTS, ...API] }),
+      : { optional_permissions: [...HOSTS, ...API, AUTH_PERMISSION.mv2] }),
     // Firefox puts a new extension's button into the Extensions (puzzle) menu unless the manifest
     // asks for the toolbar. The icon IS the "an agent is in your browser" signal, so it must be
     // visible without the person digging for it. Chromium has no equivalent: pinning there is manual.

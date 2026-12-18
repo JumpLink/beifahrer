@@ -36,6 +36,8 @@ export const METHOD_WORDS: Record<Method, string> = {
   'page.fill': 'filled a field',
   'page.enterCode': 'entered a one-time code',
   'page.readQr': 'read a login QR code',
+  'page.authChallenge': 'looked for a browser login dialog',
+  'page.authRespond': 'answered a browser login dialog',
   'page.click': 'clicked',
   'page.upload': 'attached files',
   'page.press': 'pressed a key',

@@ -1301,6 +1301,140 @@ async function confirmScenario(browser) {
   }
 }
 /**
+ * ADR 0033: the browser's own sign-in dialog. A tab that opens a 401 Basic page waits; the agent
+ * sees it, cancels it, and on a second try signs in with the person's yes. The password must appear
+ * in no answer the agent gets, and the server must have received exactly what was sent.
+ */
+async function httpAuthScenario(browser) {
+  const name = `${browser} http auth`;
+  const profile = mkdtempSync(join(tmpdir(), `beifahrer-e2e-httpauth-${browser}-`));
+  const tokenFile = join(profile, 'token');
+  writeFileSync(tokenFile, `${TOKEN}\n`, { mode: 0o600 });
+  const a = await startMcp(tokenFile, `${browser}-httpauth-a.log`, { BEIFAHRER_SESSION_LABEL: 'e2e auth' });
+  const proc = await launch(browser, profile);
+  const answered = async (pending, answer) => {
+    await sleep(1_000);
+    await tool(a.client, 'tab_open', {
+      url: `${ALLOWED}/__beifahrer_e2e/confirm?answer=${answer}`,
+      active: false,
+    });
+    return Promise.race([pending, sleep(20_000).then(() => null)]);
+  };
+  const waiting = async (tabId) => {
+    for (let i = 0; i < 20; i++) {
+      const r = await tool(a.client, 'page_auth_status', { tabId });
+      if (!r.error && JSON.parse(r.text).pending === true) return r;
+      await sleep(500);
+    }
+    return null;
+  };
+  const everything = [];
+  try {
+    await until(a.client, (s) => s.browsers?.length === 1, 60);
+    AUTH_SEEN.length = 0;
+    // Cancel.
+    const first = await tool(a.client, 'tab_open', { url: `${ALLOWED}/auth-basic` });
+    const tabId = first.error ? null : JSON.parse(first.text).tab?.tabId;
+    if (tabId == null) {
+      check(name, 'the 401 tab opened', false, first.text.slice(0, 200));
+      return;
+    }
+    const status = await waiting(tabId);
+    everything.push(status?.text ?? '');
+    const seen = status ? JSON.parse(status.text) : null;
+    check(
+      name,
+      'page_auth_status names host, realm and scheme while the dialog waits',
+      !!seen && seen.challenge?.realm === 'e2e area' && seen.challenge?.scheme === 'basic',
+      status?.text.slice(0, 300) ?? 'never pending',
+    );
+    const read = await tool(a.client, 'page_read', { tabId });
+    check(
+      name,
+      'another page tool on that tab says auth_required instead of hanging',
+      read.error && /auth_required/.test(read.text),
+      read.text.slice(0, 240),
+    );
+    const cancelled = await tool(a.client, 'page_auth_respond', { tabId, action: 'cancel' });
+    everything.push(cancelled.text);
+    check(name, 'cancel is accepted', !cancelled.error, cancelled.text.slice(0, 240));
+    await sleep(1_500);
+    const after = await tool(a.client, 'page_read', { tabId });
+    check(
+      name,
+      'after the cancel the dialog is gone (Chromium shows the 401 body, Firefox an empty page) and the server got no credentials',
+      AUTH_SEEN.length === 0 &&
+        (after.text.includes('not signed in') || /non-web page/.test(after.text)) &&
+        !/auth_required/.test(after.text),
+      after.text.slice(0, 200),
+    );
+
+    // Login, denied first: the person's no hands the dialog back, and nothing was sent.
+    await tool(a.client, 'tabs_close', { tabIds: [tabId] }).catch(() => undefined);
+    const second = await tool(a.client, 'tab_open', { url: `${ALLOWED}/auth-basic` });
+    const tab2 = second.error ? null : JSON.parse(second.text).tab?.tabId;
+    if (tab2 == null || !(await waiting(tab2))) {
+      check(name, 'the second 401 tab waits', false, second.text.slice(0, 200));
+      return;
+    }
+    const denied = await answered(
+      tool(a.client, 'page_auth_respond', {
+        tabId: tab2,
+        action: 'login',
+        username: AUTH_USER,
+        password: AUTH_PASS,
+      }),
+      'deny',
+    );
+    everything.push(denied?.text ?? '');
+    check(
+      name,
+      'a login the person denied answers "denied", and nothing reached the server',
+      !!denied && denied.error && denied.text.startsWith('denied:') && AUTH_SEEN.length === 0,
+      String(denied?.text).slice(0, 240),
+    );
+    await tool(a.client, 'tabs_close', { tabIds: [tab2] }).catch(() => undefined);
+
+    // Login, allowed.
+    const third = await tool(a.client, 'tab_open', { url: `${ALLOWED}/auth-basic` });
+    const tab3 = third.error ? null : JSON.parse(third.text).tab?.tabId;
+    if (tab3 == null || !(await waiting(tab3))) {
+      check(name, 'the third 401 tab waits', false, third.text.slice(0, 200));
+      return;
+    }
+    const ok = await answered(
+      tool(a.client, 'page_auth_respond', {
+        tabId: tab3,
+        action: 'login',
+        username: AUTH_USER,
+        password: AUTH_PASS,
+      }),
+      'allow',
+    );
+    everything.push(ok?.text ?? '');
+    await sleep(1_500);
+    const page = await tool(a.client, 'page_read', { tabId: tab3 });
+    check(
+      name,
+      'a login the person allowed signs in: the page loads and the server got that exact account',
+      !!ok && !ok.error && page.text.includes('welcome ann') && AUTH_SEEN.length >= 1,
+      `${String(ok?.text).slice(0, 160)} | ${page.text.slice(0, 120)}`,
+    );
+    const log = await tool(a.client, 'access_check', { method: 'page.authRespond', tabId: tab3 });
+    everything.push(log.text);
+    check(
+      name,
+      'no answer the agent received contained the password',
+      everything.every((t) => !t.includes(AUTH_PASS)),
+      everything.find((t) => t.includes(AUTH_PASS))?.slice(0, 200) ?? '',
+    );
+  } finally {
+    await a.client.close().catch(() => undefined);
+    await stopBrowser(proc, browser === 'firefox');
+    rmSync(profile, { recursive: true, force: true });
+  }
+}
+/**
  * ADR 0027: `page_upload` end to end. A form with four file fields (single, `multiple`,
  * `accept=".pdf"`, and a hidden one behind a button) listens for `input`/`change` AND posts its
  * FormData to the fixture server, which records name, size and sha256 of what ARRIVED. So the
@@ -3795,6 +3929,8 @@ async function pausedChecks(browser, client) {
     ['page_download', { tabId: 1, url }],
     ['page_rows', { tabId: 1 }],
     ['page_capture', { tabId: 1, ref: 'e1' }],
+    ['page_auth_status', { tabId: 1 }],
+    ['page_auth_respond', { tabId: 1, action: 'cancel' }],
     ['page_upload', { tabId: 1, ref: 'e1', paths: ['x.pdf'] }],
     ['recipes_for_tab', { tabId: 1 }],
     ['recipe_run', { tabId: 1, id: 'openproject/add-comment', params: { text: 'x' } }],
@@ -4593,6 +4729,9 @@ const page = (req) =>
                       : req.url?.startsWith('/frame')
                         ? FRAME_FIXTURE
                         : FIXTURE;
+const AUTH_USER = 'ann';
+const AUTH_PASS = 'e2e-synthetic-pass';
+const AUTH_SEEN = [];
 const fixture = createServer((req, res) => {
   // Issue #35: the two API paths, before anything is HTML. `/api/submit` answers 500 on purpose —
   // a failing POST with a status is the row an agent is looking for, and a page that answered 200
@@ -4601,6 +4740,21 @@ const fixture = createServer((req, res) => {
   if (srcFile) {
     res.writeHead(200, { 'content-type': 'text/javascript' });
     res.end(srcFile);
+    return;
+  }
+  // ADR 0033: a synthetic HTTP Basic area. 401 + WWW-Authenticate until the right account arrives;
+  // the server remembers what it was given, so the test reads what the BROWSER sent.
+  if (req.url?.startsWith('/auth-basic')) {
+    const sent = req.headers.authorization ?? '';
+    if (sent) AUTH_SEEN.push(sent);
+    const good = `Basic ${Buffer.from(`${AUTH_USER}:${AUTH_PASS}`).toString('base64')}`;
+    if (sent === good) {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.end('<!doctype html><title>area</title><p>welcome ann</p>');
+      return;
+    }
+    res.writeHead(401, { 'content-type': 'text/html', 'www-authenticate': 'Basic realm="e2e area"' });
+    res.end('<!doctype html><title>no</title><p>not signed in</p>');
     return;
   }
   if (req.url?.startsWith('/api/ping')) {
@@ -4725,6 +4879,14 @@ const BUILDS = {
     features: { upload: true },
     e2eHostOrigins: [FORBIDDEN],
   },
+  // ADR 0033: a held browser sign-in dialog. The switch on, and both names the browsers use for the
+  // permission that answers it: a test cannot click the options page's prompt.
+  httpauth: {
+    ...seed,
+    policy: { origins: { [ALLOWED]: { level: 'write' } } },
+    features: { httpAuth: true },
+    e2eApiPermissions: ['webRequest', 'webRequestAuthProvider', 'webRequestBlocking'],
+  },
   // ADR 0019: capture takes a blob the page saves out of sight. The switch on, and the browser's
   // `downloads` grant in the manifest because a test cannot click the options page's prompt.
   saves: {
@@ -4736,7 +4898,12 @@ const BUILDS = {
 for (const [gate, build] of Object.entries(BUILDS)) {
   if (
     ONLY &&
-    gate !== (['saves', 'upload', 'restricted'].includes(ONLY) ? ONLY : ONLY === 'sources' ? 'on' : 'off')
+    gate !==
+      (['saves', 'upload', 'restricted', 'httpauth'].includes(ONLY)
+        ? ONLY
+        : ONLY === 'sources'
+          ? 'on'
+          : 'off')
   )
     continue;
   buildExtension(build);
@@ -4751,14 +4918,21 @@ for (const [gate, build] of Object.entries(BUILDS)) {
       }
       continue;
     }
-    if (gate === 'access' || gate === 'confirm' || gate === 'saves' || gate === 'upload') {
+    if (
+      gate === 'access' ||
+      gate === 'confirm' ||
+      gate === 'saves' ||
+      gate === 'upload' ||
+      gate === 'httpauth'
+    ) {
       console.log(
-        `\n${b} (${{ access: 'temporary access', confirm: 'confirmation', saves: 'hidden downloads', upload: 'file upload' }[gate]})`,
+        `\n${b} (${{ access: 'temporary access', confirm: 'confirmation', saves: 'hidden downloads', upload: 'file upload', httpauth: 'browser sign-in dialog' }[gate]})`,
       );
       try {
         if (gate === 'access') await accessScenario(b);
         else if (gate === 'saves') await savesScenario(b);
         else if (gate === 'upload') await uploadScenario(b);
+        else if (gate === 'httpauth') await httpAuthScenario(b);
         else await confirmScenario(b);
       } catch (err) {
         check(b, `${gate} scenario ran`, false, err.stack ?? String(err));

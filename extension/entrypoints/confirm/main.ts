@@ -22,6 +22,7 @@ async function main(): Promise<void> {
   $('where').setAttribute('subtitle', req.origin);
   if (req.action === 'access') return askAccess(req);
   if (req.action === 'script') return askScript(req);
+  if (req.action === 'httpAuth') return askHttpAuth(req);
   $('what').textContent = changeSentence(req);
   if (req.action === 'close') {
     $('heading').textContent = t('confirm_heading_close');
@@ -117,6 +118,31 @@ function askScript(req: ConfirmRequest): void {
   $('allow').addEventListener('click', answer(true));
   $('deny').addEventListener('click', answer(false));
   // Deny has the focus: Enter on a window that popped up unexpectedly must not run code.
+  $<Gtk.Button>('deny').button.focus();
+}
+
+/**
+ * "Sign in at <host> as <user>?" (ADR 0033). Host, realm and user name are all the window knows: the
+ * password never reaches it. No "Always allow": a credential is a decision per call, never a rule.
+ */
+function askHttpAuth(req: ConfirmRequest): void {
+  const who = req.session || t('confirm_agent');
+  $('heading').textContent = t('confirm_heading_httpAuth');
+  document.title = t('confirm_heading_httpAuth');
+  // Set as text: session, realm and user name are all someone else's words.
+  $('what').textContent = t('confirm_httpAuth', who, req.target, req.text ?? '');
+  if (req.realm) {
+    $('text').hidden = false;
+    $('text').textContent = t('confirm_httpAuth_realm', req.realm);
+  }
+  $('always').hidden = true;
+  const answer = (allow: boolean) => async () => {
+    await browser.runtime.sendMessage({ type: 'confirm:answer', id, allow, remember: false });
+    window.close();
+  };
+  $('allow').addEventListener('click', answer(true));
+  $('deny').addEventListener('click', answer(false));
+  // Deny has the focus: Enter on a window that popped up unexpectedly must not sign in anywhere.
   $<Gtk.Button>('deny').button.focus();
 }
 

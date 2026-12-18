@@ -127,6 +127,7 @@ export const BROWSER_WAIT_MS = 15_000;
 const WRITES: ReadonlySet<Method> = new Set([
   'page.fill',
   'page.enterCode',
+  'page.authRespond',
   'page.click',
   'page.upload',
   'tabs.close',

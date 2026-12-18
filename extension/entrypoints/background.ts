@@ -9,6 +9,7 @@ import { GRANTS_MESSAGE, handleGrantsMessage } from '../src/grants-messages.ts';
 import { installGrants } from '../src/grants.ts';
 import { installFrameCleanup, noteFrame } from '../src/frames.ts';
 import { installInflightWatch } from '../src/inflight.ts';
+import { installHttpAuth } from '../src/http-auth.ts';
 import { installNetworkCleanup, installNetworkWatch } from '../src/network.ts';
 import { installSourcesWatch } from '../src/sources.ts';
 import { installAutosave } from '../src/sessions-store.ts';
@@ -30,6 +31,8 @@ installNetworkCleanup();
 // At LOAD, not when the feature is switched on: a `webRequest` listener added later is not reliably
 // delivered, and an MV3 worker that sleeps and wakes has to find its listeners again (network.ts).
 installNetworkWatch();
+// The browser's own sign-in dialog, held for an agent only while the person's switch is on (http-auth.ts).
+installHttpAuth();
 // The in-flight count for "is the page quiet": numbers only, no rows (inflight.ts).
 installInflightWatch();
 installSourcesWatch();

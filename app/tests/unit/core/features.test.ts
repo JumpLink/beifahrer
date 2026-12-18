@@ -157,6 +157,8 @@ export default async () => {
         oneTimeCodes: false,
         // A login QR code is a session challenge; reading it for the person is switched on deliberately.
         qrCodes: false,
+        // A browser sign-in dialog holds a password: answering it is switched on deliberately.
+        httpAuth: false,
         click: true,
         // Hands a file from the person's disk to a site: switched on deliberately.
         upload: false,

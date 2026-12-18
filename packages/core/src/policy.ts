@@ -214,6 +214,11 @@ export const REQUIRED_LEVEL = {
   // Decodes a QR code the page shows for the person to scan (ADR 0022). It reads what the page displays, so
   // `read`; its own feature switch is off by default.
   'page.readQr': 'read',
+  // The browser's own sign-in dialog for the tab (ADR 0033). Reading that one is waiting, and which
+  // host asks, is `read`; answering it hands a credential to a site, so it is a `write`, and it
+  // confirms every time (ALWAYS_ASK).
+  'page.authChallenge': 'read',
+  'page.authRespond': 'write',
   'page.click': 'write',
   // Puts files from the person's upload folder into a file field (ADR 0027). A write like any other: it
   // confirms under `confirmWrites`, and its own feature switch is off by default.
@@ -267,6 +272,14 @@ export type Method = keyof typeof REQUIRED_LEVEL;
  * ADR 0012 puts around the method is unchanged.
  */
 export const ALWAYS_CONFIRM: ReadonlySet<Method> = new Set<Method>(['page.evaluate']);
+
+/**
+ * Methods that confirm EVERY time, whatever a rule or a grant says. A password the person hands an
+ * agent is not something `confirmWrites: false` ("I watch it fill forms") may be taken to cover
+ * (ADR 0033), and unlike a script it has no switch of its own that could be quiet: the answer is a
+ * per-call yes, always.
+ */
+export const ALWAYS_ASK: ReadonlySet<Method> = new Set<Method>(['page.authRespond']);
 
 /**
  * Which field of a rule or a grant silences `method`. A method outside `ALWAYS_CONFIRM` answers to
@@ -328,6 +341,7 @@ export function decide(
   }
   // A method with a switch of its own confirms unless THAT switch is off, whatever level it needs;
   // every other write confirms unless `confirmWrites` is off.
+  if (ALWAYS_ASK.has(method)) return { allow: true, confirm: true };
   const own = ALWAYS_CONFIRM.has(method);
   const quiet = quietFor(access, policy, ctx, confirmFieldOf(method));
   return { allow: true, confirm: (need === 'write' || own) && !quiet };

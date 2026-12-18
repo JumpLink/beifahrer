@@ -29,6 +29,7 @@ export const FEATURES = [
   'fill',
   'oneTimeCodes',
   'qrCodes',
+  'httpAuth',
   'click',
   'upload',
   'script',
@@ -88,6 +89,13 @@ export const FEATURE_INFO: Record<Feature, { label: string; detail: string }> = 
       'recipes only — decodes the QR code image a login page shows and hands its content to YOU through the ' +
       'messenger, so you can scan it. Never logged, never kept (ADR 0022)',
   },
+  httpAuth: {
+    label: 'Answer browser login dialogs',
+    detail:
+      "page_auth_status, page_auth_respond — sees the browser's own sign-in dialog (HTTP Basic or Digest) " +
+      'and can cancel it. Signing in with a name and password YOU hand over is confirmed every time; the ' +
+      'password stays out of every log (ADR 0033)',
+  },
   click: { label: 'Click', detail: 'page_click — still needs Read + edit on the site' },
   upload: {
     label: 'Upload files',
@@ -142,6 +150,8 @@ export const DEFAULT_FEATURES: Features = {
   // Off: the content of a login QR code is a session challenge. Decoding it so the person can scan it is
   // a decision they make once, per browser, behind a warning (ADR 0022).
   qrCodes: false,
+  // A browser sign-in dialog holds a password; answering it for the person is switched on deliberately.
+  httpAuth: false,
   click: true,
   // Off, like downloads: it hands a file from the person's disk to a site, which is a decision made
   // once per browser (ADR 0027).
@@ -189,6 +199,8 @@ export const FEATURE_OF = {
   'page.fill': 'fill',
   'page.enterCode': 'oneTimeCodes',
   'page.readQr': 'qrCodes',
+  'page.authChallenge': 'httpAuth',
+  'page.authRespond': 'httpAuth',
   // press, select and check ride on `fill`, not on switches of their own. They are the same act —
   // putting a value into a form control — and a page agent needs all four to get through one form.
   // The reason is consent, not tidiness: a person who switches OFF "Fill fields" means "do not type

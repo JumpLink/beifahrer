@@ -42,5 +42,8 @@ they relayed, only via `page.enterCode` into a field marked as one, behind the
 off-by-default switch `oneTimeCodes`, redacted everywhere
 ([ADR 0020](../adr/0020-one-time-codes-the-person-relays.md)). A login QR code is
 decoded only by `page.readQr` for the person to scan, behind the off-by-default
-switch `qrCodes` ([ADR 0022](../adr/0022-login-qr-code-for-the-person.md)). Never
+switch `qrCodes` ([ADR 0022](../adr/0022-login-qr-code-for-the-person.md)). The browser's own HTTP sign-in dialog (Basic or Digest) is no page; `page.authRespond`, behind the
+off-by-default switch `httpAuth`, may cancel it or hand it an account the person gave the agent. A
+login is confirmed every time whatever the site rule says, the window never sees the password, and
+no log or answer holds it ([ADR 0033](../adr/0033-browser-sign-in-dialog.md)). Never
 read or replay credentials, tokens or cookies.

@@ -271,6 +271,19 @@ feature), and the absence of a console tool is a decision to keep, not a backlog
 - **A permission in both `permissions` and `optional_permissions` loads fine** (the e2e build does
   exactly that for `downloads` and `webRequest`).
 
+## The browser's sign-in dialog (ADR 0033)
+
+- **`onAuthRequired` needs a blocking form.** Firefox takes `["blocking"]` and a returned Promise;
+  Chromium MV3 has no promise return and no `webRequestBlocking`, so use `["asyncBlocking"]` with
+  the callback (Chromium 120+, Firefox 128+). That works in both.
+- **Permission names differ.** Chromium MV3: `webRequest` + `webRequestAuthProvider`. Firefox MV2:
+  `webRequest` + `webRequestBlocking`. Both are optional here.
+- **`addListener` throws without the auth permission** (Chromium), so it is wrapped and retried on
+  `permissions.onAdded`; unguarded it would take the background script down.
+- **After a cancel** Chromium shows the 401 body; Firefox leaves an empty page, so the tab's URL is
+  not a web page for the gate (measured in the e2e run).
+- Safari has no such API; the capability is absent and the options row is hidden.
+
 ## The macOS app bundle and Safari's registration (ADR 0026 § 9)
 
 - **Only the bundle's `CFBundleExecutable` may ask SafariServices.**

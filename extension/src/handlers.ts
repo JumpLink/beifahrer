@@ -47,6 +47,9 @@ import {
   parseNavigate,
   parseOneTimeCode,
   REDACTED_CODE,
+  authRequiredMessage,
+  describeChallenge,
+  parseAuthRespond,
   parseMetaQuery,
   parseRef,
   namespaceRefs,
@@ -82,6 +85,7 @@ import { correctFrame, frameByIndex, framesOf, isWebUrl, type FrameRow } from '.
 import { fetchDocument } from './fetch-document.ts';
 import { loadGrants, settle } from './grants.ts';
 import { networkAvailable, rowsOf } from './network.ts';
+import { cancelAuth, challengeFor, handBack, httpAuthAvailable, loginAuth, pauseHold } from './http-auth.ts';
 import { listSources, searchSources, sourcesAvailable, textOf } from './sources.ts';
 import { savesAvailable, watchSaves, type Save } from './saves.ts';
 import { askPage, inject, installChooserHookInPage } from './inject.ts';
@@ -1064,6 +1068,78 @@ const handlers: { [M in Method]: Handler<M> } = {
     return { text } as Result<'page.readQr'>;
   },
 
+  /**
+   * Is the tab waiting on the browser's own sign-in dialog (ADR 0033)? Gated on the ORIGIN THAT ASKS,
+   * not the tab's URL: while a challenge is open the tab still shows the page it came from.
+   */
+  async 'page.authChallenge'(params, policy, ctx) {
+    const tabId = tabIdOf(params);
+    await getTab(tabId);
+    if (!httpAuthAvailable())
+      return {
+        pending: false,
+        note: 'this browser cannot hold a sign-in dialog for an agent',
+      } as Result<'page.authChallenge'>;
+    const challenge = challengeFor(tabId);
+    if (!challenge) return { pending: false } as Result<'page.authChallenge'>;
+    await gate('page.authChallenge', challenge.origin, policy, ctx);
+    return {
+      pending: true,
+      challenge: describeChallenge(challenge, Date.now()),
+    } as Result<'page.authChallenge'>;
+  },
+
+  /**
+   * Cancel the dialog, or sign in with credentials the person gave the agent. A login always asks:
+   * the window names host, realm and user name, and never receives the password. A declined or
+   * unanswered confirmation hands the dialog back to the browser, so the person can still type.
+   */
+  async 'page.authRespond'(params, policy, ctx) {
+    const tabId = tabIdOf(params);
+    const { tabId: _t, browser: _b, ...rest } = params as unknown as Record<string, unknown>;
+    const answer = parseAuthRespond(rest);
+    if (typeof answer === 'string') return fail('invalid', answer);
+    await getTab(tabId);
+    const challenge = challengeFor(tabId);
+    if (!challenge) return fail('not_found', 'no browser sign-in dialog is waiting on this tab');
+    const route = await gate('page.authRespond', challenge.origin, policy, ctx);
+    if (answer.action === 'cancel') {
+      if (!cancelAuth(tabId)) return fail('not_found', 'the sign-in dialog is gone');
+      return {
+        action: 'cancel',
+        host: challenge.host,
+        realm: challenge.realm,
+        submitted: false,
+      } as Result<'page.authRespond'>;
+    }
+    // Stop the hold's clock while the person reads; a no hands the dialog back.
+    pauseHold(tabId);
+    const asked = await askPerson({
+      origin: route.origin,
+      action: 'httpAuth',
+      target: challenge.host,
+      text: answer.username,
+      realm: challenge.realm,
+      session: ctx.session,
+    });
+    if (!asked.allow) {
+      handBack(tabId);
+      return fail(
+        'denied',
+        `the person declined the sign-in at ${challenge.host} (or did not answer within two minutes). The browser's own dialog is back for them.`,
+      );
+    }
+    // The person said yes to THIS challenge; a newer one on the tab is another question.
+    if (challengeFor(tabId)?.at !== challenge.at || !loginAuth(tabId, answer.username, answer.password))
+      return fail('not_found', 'the sign-in dialog changed or went away while the person was deciding');
+    return {
+      action: 'login',
+      host: challenge.host,
+      realm: challenge.realm,
+      submitted: true,
+    } as Result<'page.authRespond'>;
+  },
+
   async 'page.rows'(params, policy, ctx) {
     const tabId = tabIdOf(params);
     const tab = await getTab(tabId);
@@ -1910,6 +1986,31 @@ const handlers: { [M in Method]: Handler<M> } = {
   ...tabHandlers,
 };
 
+/**
+ * A page method on a tab that waits for the browser's sign-in dialog would hang until the page
+ * loads, which it will not. Say why instead (ADR 0033) — but only to an agent that may read the
+ * site that asks, so the host and realm never reach one that may not.
+ */
+async function refuseWhileSigningIn(
+  method: Method,
+  params: unknown,
+  policy: Policy,
+  ctx: CallContext,
+): Promise<void> {
+  if (!method.startsWith('page.') || method === 'page.authChallenge' || method === 'page.authRespond') return;
+  const tabId = (params as { tabId?: unknown } | null)?.tabId;
+  if (typeof tabId !== 'number') return;
+  const challenge = challengeFor(tabId);
+  if (!challenge) return;
+  const decision = decide(
+    { ...policy, grants: await loadGrants() },
+    'page.authChallenge',
+    challenge.origin,
+    accessOf(ctx),
+  );
+  if (decision.allow) fail('auth_required', authRequiredMessage(challenge), { origin: challenge.origin });
+}
+
 export async function runMethod(method: Method, params: unknown, ctx: CallContext = {}): Promise<unknown> {
   return track(method, params, run, ctx.session);
   async function run(): Promise<unknown> {
@@ -1926,6 +2027,7 @@ export async function runMethod(method: Method, params: unknown, ctx: CallContex
       );
     }
     ctx.family ??= (await browserInfo()).family;
+    await refuseWhileSigningIn(method, params, policy, ctx);
     const handler = handlers[method] as Handler<Method>;
     // The temporary grants join the stored policy here, in the background that owns them.
     const withGrants: Policy = { ...policy, grants: await loadGrants() };

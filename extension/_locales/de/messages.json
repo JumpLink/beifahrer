@@ -958,5 +958,45 @@
   },
   "app_hint_subtitle": {
     "message": "Kostenlos, läuft auf deinem Rechner"
+  },
+  "method_page_authChallenge": {
+    "message": "Nach einem Browser-Anmeldefenster gesucht"
+  },
+  "method_page_authRespond": {
+    "message": "Ein Browser-Anmeldefenster beantwortet"
+  },
+  "feature_httpAuth_label": {
+    "message": "Anmeldefenster des Browsers beantworten"
+  },
+  "httpauth_denied": {
+    "message": "Anmeldefenster zu beantworten braucht die Erlaubnis des Browsers. Das entscheiden Sie."
+  },
+  "httpauth_unsupported": {
+    "message": "Dieser Browser kann ein Anmeldefenster nicht für einen Agenten festhalten"
+  },
+  "confirm_heading_httpAuth": {
+    "message": "Mit diesem Konto anmelden?"
+  },
+  "confirm_httpAuth": {
+    "message": "$WHO$ möchte sich bei $HOST$ als $USER$ anmelden",
+    "placeholders": {
+      "who": {
+        "content": "$1"
+      },
+      "host": {
+        "content": "$2"
+      },
+      "user": {
+        "content": "$3"
+      }
+    }
+  },
+  "confirm_httpAuth_realm": {
+    "message": "Bereich: $REALM$",
+    "placeholders": {
+      "realm": {
+        "content": "$1"
+      }
+    }
   }
 }

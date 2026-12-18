@@ -959,5 +959,45 @@
   },
   "app_hint_subtitle": {
     "message": "Free, runs on your computer"
+  },
+  "method_page_authChallenge": {
+    "message": "Looked for a browser login dialog"
+  },
+  "method_page_authRespond": {
+    "message": "Answered a browser login dialog"
+  },
+  "feature_httpAuth_label": {
+    "message": "Answer browser login dialogs"
+  },
+  "httpauth_denied": {
+    "message": "Answering login dialogs needs the browser's permission, which is your decision"
+  },
+  "httpauth_unsupported": {
+    "message": "This browser cannot hold a login dialog for an agent"
+  },
+  "confirm_heading_httpAuth": {
+    "message": "Sign in with this account?"
+  },
+  "confirm_httpAuth": {
+    "message": "$WHO$ wants to sign in at $HOST$ as $USER$",
+    "placeholders": {
+      "who": {
+        "content": "$1"
+      },
+      "host": {
+        "content": "$2"
+      },
+      "user": {
+        "content": "$3"
+      }
+    }
+  },
+  "confirm_httpAuth_realm": {
+    "message": "Area: $REALM$",
+    "placeholders": {
+      "realm": {
+        "content": "$1"
+      }
+    }
   }
 }
