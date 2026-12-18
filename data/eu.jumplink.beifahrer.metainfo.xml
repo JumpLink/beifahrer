@@ -117,6 +117,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.41" date="2026-12-18">
+      <description>
+        <ul>
+          <li>The Snap package can open its window under strict confinement.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.40" date="2026-12-17">
       <description>
         <ul>
