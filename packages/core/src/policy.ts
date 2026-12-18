@@ -274,11 +274,6 @@ export type Method = keyof typeof REQUIRED_LEVEL;
 export const ALWAYS_CONFIRM: ReadonlySet<Method> = new Set<Method>(['page.evaluate']);
 
 /**
- * Which field of a rule or a grant silences `method`. A method outside `ALWAYS_CONFIRM` answers to
- * `confirmWrites`; one inside it to the field named here, which is what keeps the two switches from
- * ever silencing each other.
- */
-/**
  * Methods that confirm EVERY time, whatever a rule or a grant says. A password the person hands an
  * agent is not something `confirmWrites: false` ("I watch it fill forms") may be taken to cover
  * (ADR 0033), and unlike a script it has no switch of its own that could be quiet: the answer is a
@@ -286,6 +281,11 @@ export const ALWAYS_CONFIRM: ReadonlySet<Method> = new Set<Method>(['page.evalua
  */
 export const ALWAYS_ASK: ReadonlySet<Method> = new Set<Method>(['page.authRespond']);
 
+/**
+ * Which field of a rule or a grant silences `method`. A method outside `ALWAYS_CONFIRM` answers to
+ * `confirmWrites`; one inside it to the field named here, which is what keeps the two switches from
+ * ever silencing each other.
+ */
 export function confirmFieldOf(method: Method): 'confirmWrites' | 'confirmScripts' {
   return ALWAYS_CONFIRM.has(method) ? 'confirmScripts' : 'confirmWrites';
 }
