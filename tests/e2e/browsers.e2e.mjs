@@ -3929,6 +3929,8 @@ async function pausedChecks(browser, client) {
     ['page_download', { tabId: 1, url }],
     ['page_rows', { tabId: 1 }],
     ['page_capture', { tabId: 1, ref: 'e1' }],
+    ['page_auth_status', { tabId: 1 }],
+    ['page_auth_respond', { tabId: 1, action: 'cancel' }],
     ['page_upload', { tabId: 1, ref: 'e1', paths: ['x.pdf'] }],
     ['recipes_for_tab', { tabId: 1 }],
     ['recipe_run', { tabId: 1, id: 'openproject/add-comment', params: { text: 'x' } }],
