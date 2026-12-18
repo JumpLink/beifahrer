@@ -300,6 +300,7 @@ export async function chromiumPages(check, devtoolsPort, shotsDir) {
       awaitPromise: true,
     });
   }
+  if (shotsDir) await authShots(worker, base, list, shotsDir);
   worker.c.close();
 }
 
@@ -343,6 +344,48 @@ async function screenshots(c, page, dir, { width = WIDTH[page], name = page, cli
     const shot = await c.send('Page.captureScreenshot', { format: 'png', clip });
     writeFileSync(join(dir, `${name}-${scheme}.png`), Buffer.from(shot.result.data, 'base64'));
   }
+}
+
+/**
+ * The two pictures of the sign-in feature (ADR 0033) at phone width: its switch row in the options
+ * and its confirmation window, light and dark. Only when BEIFAHRER_E2E_SCREENSHOTS is set.
+ */
+async function authShots(worker, base, list, shotsDir) {
+  const shoot = async (hash, page, name, clipTo) => {
+    const url = `${base}/${page}.html${hash}`;
+    await worker.c.send('Runtime.evaluate', {
+      expression: `chrome.tabs.create({ url: ${JSON.stringify(url)}, active: false }).then(() => 'ok')`,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    let target;
+    for (let i = 0; i < 40 && !target; i++) {
+      await sleep(250);
+      target = (await list()).find((t) => t.type === 'page' && t.url === url);
+    }
+    if (!target) return;
+    const c = await rpc(target.webSocketDebuggerUrl);
+    await c.send('Runtime.enable');
+    await c.send('Page.enable');
+    await c.send('Emulation.setDeviceMetricsOverride', {
+      width: 390,
+      height: 900,
+      deviceScaleFactor: SHOT_SCALE,
+      mobile: false,
+    });
+    const before = contextIds(c);
+    await c.send('Page.reload');
+    await reloaded(c, before);
+    await sleep(1_500);
+    await screenshots(c, page, shotsDir, { width: 390, name, clipTo });
+    c.close();
+    await worker.c.send('Runtime.evaluate', {
+      expression: `chrome.tabs.query({ url: ${JSON.stringify(`${base}/${page}.html*`)} }).then((t) => chrome.tabs.remove(t.map((x) => x.id)))`,
+      awaitPromise: true,
+    });
+  };
+  await shoot('', 'options', 'httpauth-switch', '[data-feature="httpAuth"]');
+  await shoot('#e2e-preview-auth', 'confirm', 'httpauth-confirm');
 }
 
 /**

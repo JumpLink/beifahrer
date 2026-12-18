@@ -57,6 +57,16 @@ export function installE2eHooks(): void {
     target: 'textbox "Comment" (empty)',
     text: 'Fixed in 1.4.2, closing this ticket.',
   });
+  // The sign-in window of ADR 0033, for its screenshot: host, realm and user name, never a password.
+  holdForPreview({
+    id: 'e2e-preview-auth',
+    origin: 'https://files.example',
+    action: 'httpAuth',
+    target: 'files.example',
+    text: 'ann',
+    realm: 'Staff area',
+    session: 'Claude Code',
+  });
   // A tab reports its URL in several updates; each hook acts once per tab.
   const handled = new Set<string>();
   browser.tabs.onUpdated.addListener((tabId, _info, tab) => {
