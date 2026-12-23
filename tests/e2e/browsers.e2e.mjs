@@ -1162,6 +1162,18 @@ async function accessScenario(browser) {
       denied.code !== 0 && /forbidden/.test(denied.out + denied.err),
       `${denied.code} ${(denied.out + denied.err).slice(0, 200)}`,
     );
+
+    // Same tab, same missing level, and the browser's host access IS there: only the policy stands
+    // between the question and the page. A query names no document, and once skipped this gate.
+    const expecting = runTool(tokenFile, 'page_expect', { tabId, role: 'button', state: 'visible' });
+    await hook('answer?scope=deny');
+    const unanswered = await expecting;
+    check(
+      name,
+      'page_expect by query is refused below read, like every other page tool',
+      unanswered.code !== 0 && /forbidden/.test(unanswered.out + unanswered.err),
+      `${unanswered.code} ${(unanswered.out + unanswered.err).slice(0, 200)}`,
+    );
   } finally {
     await a.client.close().catch(() => undefined);
     await stopBrowser(proc, browser === 'firefox');
@@ -4478,7 +4490,7 @@ async function restrictedScenario(browser) {
 
 const which = process.argv[2] ?? 'all';
 const browsers = which === 'all' ? ['chromium', 'firefox'] : [which];
-/** BEIFAHRER_E2E_ONLY=reconnect, =saves, =upload or =sources runs just that scenario (one build, no fixture scenarios). */
+/** BEIFAHRER_E2E_ONLY=reconnect, =access, =saves, =upload or =sources runs just that scenario (one build, no fixture scenarios). */
 const ONLY = process.env.BEIFAHRER_E2E_ONLY;
 
 const FRAME_FIXTURE = `<!doctype html><html><head><title>Frame document</title></head><body>
@@ -4899,7 +4911,7 @@ for (const [gate, build] of Object.entries(BUILDS)) {
   if (
     ONLY &&
     gate !==
-      (['saves', 'upload', 'restricted', 'httpauth'].includes(ONLY)
+      (['access', 'saves', 'upload', 'restricted', 'httpauth'].includes(ONLY)
         ? ONLY
         : ONLY === 'sources'
           ? 'on'
