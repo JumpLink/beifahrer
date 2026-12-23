@@ -26,9 +26,11 @@ bridge's.
 
 With the off-by-default switch `ownTabs` on, a tab the agent session opened itself is at
 `write` on every site the person set no level for, with no confirmation for writes or
-scripts. An explicit rule beats it in both directions: `none` blocks, `read` stays read,
+scripts. An explicit rule beats it in both directions: `none` blocks (its sister hosts
+too), `read` stays read,
 `write` asks as its own settings say. The pause, the restricted hosts, the other feature
-switches, `ALWAYS_ASK` and the password ban hold there too.
+switches, `ALWAYS_ASK` and the password ban hold there too, and an upload or a one-time
+code still asks (`OWN_TAB_ASKS`).
 
 Ownership is the extension's own record (`extension/src/own-tabs.ts`), keyed by its id for
 the connection and kept in memory: a lost record narrows access. It ends with the

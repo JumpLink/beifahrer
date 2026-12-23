@@ -43,17 +43,26 @@ export default async () => {
         confirm: true,
       });
     });
+    await it('keeps the other hosts of a blocked site shut, and only those', async () => {
+      const policy: Policy = { origins: { 'https://mail.bank.example': { level: 'none' } } };
+      const www = decide(policy, 'page.read', 'https://www.bank.example/', own);
+      expect(!www.allow && !www.askable).toBe(true);
+      // `bank.example` is the site here; without the switch the person can still be asked.
+      const asked = decide(policy, 'page.read', 'https://www.bank.example/', { now: 1_000, session: 's1' });
+      expect(!asked.allow && asked.askable).toBe(true);
+      expect(decide(policy, 'page.read', url, own).allow).toBe(true);
+      const read: Policy = { origins: { 'https://mail.bank.example': { level: 'read' } } };
+      expect(decide(read, 'page.click', 'https://www.bank.example/', own).allow).toBe(true);
+    });
     await it('reaches no page without a web origin and none the browser closes', async () => {
       for (const u of ['about:config', 'file:///etc/passwd', 'chrome://settings', undefined])
         expect(accessFor(EMPTY_POLICY, u, own).level).toBe('none');
       const store = accessFor(EMPTY_POLICY, 'https://addons.mozilla.org/', { ...own, family: 'firefox' });
       expect(store.level).toBe('none');
     });
-    await it('still asks every time before a sign-in', async () => {
-      expect(decide(EMPTY_POLICY, 'page.authRespond', url, own)).toStrictEqual({
-        allow: true,
-        confirm: true,
-      });
+    await it('still asks before a sign-in, an upload and a one-time code', async () => {
+      for (const m of ['page.authRespond', 'page.upload', 'page.enterCode'] as const)
+        expect(decide(EMPTY_POLICY, m, url, own)).toStrictEqual({ allow: true, confirm: true });
     });
   });
 

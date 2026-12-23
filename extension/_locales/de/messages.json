@@ -1003,7 +1003,7 @@
     "message": "Eigene Tabs frei nutzen"
   },
   "own_tabs_warning": {
-    "message": "In Tabs, die er selbst öffnet, kann der Agent jede Seite besuchen, alles lesen, ausfüllen, klicken und Skripte ausführen, mit deinen Anmeldungen und ohne zu fragen. Seiten, für die du eine Stufe gesetzt hast, behalten sie."
+    "message": "In Tabs, die er selbst öffnet, kann der Agent jede Seite besuchen, alles lesen, ausfüllen, klicken und Skripte ausführen, mit deinen Anmeldungen und ohne zu fragen. Was er anderswo gelesen hat, kann dort landen. Seiten, für die du eine Stufe gesetzt hast, behalten sie."
   },
   "own_tabs_missing": {
     "message": "Eigenen Tabs fehlt der Browserzugriff"

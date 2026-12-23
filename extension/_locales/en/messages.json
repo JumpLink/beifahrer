@@ -1004,7 +1004,7 @@
     "message": "Use its own tabs freely"
   },
   "own_tabs_warning": {
-    "message": "In tabs it opens itself, the agent can visit any site, read everything, fill in, click and run scripts, signed in as you and without asking. Sites you set a level for keep it."
+    "message": "In tabs it opens itself, the agent can visit any site, read everything, fill in, click and run scripts, signed in as you and without asking. What it read elsewhere can end up there. Sites you set a level for keep it."
   },
   "own_tabs_missing": {
     "message": "Own tabs lack browser access"

@@ -91,7 +91,7 @@ import { savesAvailable, watchSaves, type Save } from './saves.ts';
 import { askPage, inject, installChooserHookInPage } from './inject.ts';
 import { decodeQr, type QrCandidate } from './qr.ts';
 import { loadSettings, originPattern, saveSettings } from './settings.ts';
-import { adoptOpenedTabs, claimTab, isOwnCall, ownsTab } from './own-tabs.ts';
+import { adoptOpenedTabs, claimTab, isOwnCall, opensOwnTab, ownsTab } from './own-tabs.ts';
 import type { PageRequest } from './page-messages.ts';
 import { groupApi, sessionsApi } from './sessions-store.ts';
 import { tabHandlers } from './tab-handlers.ts';
@@ -202,9 +202,15 @@ export interface CallContext {
   ownTabs?: boolean;
   /** …and what this call is about is a tab the session opened itself (own-tabs.ts). */
   own?: boolean;
+  /** The one tab an `own` call is about; absent for a call that opens one. */
+  ownTabId?: number;
 }
 
-export const accessOf = (ctx: CallContext, own = ctx.own === true): AccessContext => ({
+/** Own right now, not when the call began: the person may take the tab over while it waits. */
+const stillOwn = (ctx: CallContext): boolean =>
+  ctx.own === true && (ctx.ownTabId === undefined || ownsTab(ctx.ownTabId, ctx.sessionId));
+
+export const accessOf = (ctx: CallContext, own = stillOwn(ctx)): AccessContext => ({
   now: Date.now(),
   ...(ctx.sessionId ? { session: ctx.sessionId } : {}),
   ...(ctx.family ? { family: ctx.family } : {}),
@@ -774,7 +780,7 @@ async function acted(
 ): Promise<Record<string, unknown>> {
   const scope = scopeOf(tabId, policy, ctx);
   const before = (await lookAt(scope, frame, ref)).probe;
-  const stopAdopting = ctx.own && ctx.sessionId ? adoptOpenedTabs(tabId, ctx.sessionId) : undefined;
+  const stopAdopting = stillOwn(ctx) && ctx.sessionId ? adoptOpenedTabs(tabId, ctx.sessionId) : undefined;
   try {
     const data = await run();
     return { ...data, ...(await judge(scope, frame, before, ref)) };
@@ -2050,6 +2056,8 @@ export async function runMethod(method: Method, params: unknown, ctx: CallContex
     // Pause, then the feature switch: before any handler, so none can forget them (features.ts).
     ctx.ownTabs = features.ownTabs === true;
     ctx.own = ctx.ownTabs && (await isOwnCall(method, params, ctx.sessionId));
+    const about = (params as { tabId?: unknown } | null)?.tabId;
+    if (ctx.own && typeof about === 'number' && !opensOwnTab(method, params)) ctx.ownTabId = about;
     const pre = preflight({ paused, features }, method, ctx.own);
     if (!pre.allow) {
       return fail(

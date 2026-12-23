@@ -191,7 +191,7 @@ all (options page):
 | Upload files | `page_upload` — puts files from your upload folder (below) into a page's file field; needs *Read + edit*, and you confirm with the file names shown ([ADR 0027](docs/adr/0027-uploading-local-files.md)) | off |
 | Type one-time codes you relay | `page_enter_code` — types a TAN or SMS code you gave the agent into a field the page marks as a one-time code. Never a password or PIN field, 4 to 10 letters or digits, the code is masked in every log and window, you confirm every time ([ADR 0020](docs/adr/0020-one-time-codes-the-person-relays.md)) | **off** |
 | Read a login QR code for you | a recipe step decodes the QR code a login page shows and hands its content to you through the messenger, so you can scan it with your own app. Only recipes call it, nothing is logged or kept, no tool exists for it ([ADR 0022](docs/adr/0022-login-qr-code-for-the-person.md)) | **off** |
-| Run scripts | `page_evaluate` — the agent runs its own code in the page (Firefox only; Chromium's content-script policy forbids it), still only at *Read + edit*, and you see every script before it runs | **off** |
+| Run scripts | `page_evaluate` — the agent runs its own code in the page (Firefox only; Chromium's content-script policy forbids it), still only at *Read + edit*, and you see every script before it runs, except in the agent's own tabs (below) | **off** |
 | Point the browser at a URL | `tab_open`, `page_navigate` — only sites at *Read* or higher | on |
 | Use its own tabs freely | in a tab the agent opened itself: any site you set no level for, read, fill in and click **without asking**, signed in as you (below) ([ADR 0034](docs/adr/0034-the-agents-own-tabs-and-starting-the-browser.md)) | **off** |
 | Manage tabs and windows | `tabs_move`, `tabs_pin`, `tabs_close`, `tabs_group`, `tabs_ungroup`, `window_create` | **off** |
@@ -206,18 +206,21 @@ For research an agent needs sites nobody can list beforehand. Switch on **Use it
 in the options, and the agent may visit any site in the tabs **it opens itself**, and read, fill in
 and click there without asking you. Your own tabs keep the levels you gave them.
 
-- **A level you set wins.** A site at *Nothing* stays closed to the agent in its own tabs too, one at
+- **A level you set wins.** A site at *Nothing* stays closed to the agent in its own tabs too, with all
+  its subdomains, one at
   *Read* stays readable only, and one at *Read + edit* asks as before.
 - **The other switches still count.** Scripts need *Run scripts*, screenshots need *Screenshots*.
   Password fields stay out of reach, and *Pause* stops everything.
+- **Uploads and one-time codes still ask you**, and so does a browser sign-in: they hand over
+  something of yours.
 - **You can take a tab over.** The popup says when the agent opened the tab in front of you, and
-  *Take over* makes it an ordinary tab. The same happens when the agent's session ends.
+  *Take over* makes it an ordinary tab. Do that before you go on in it yourself. The same happens when the agent's session ends.
 - **It cleans up after itself.** The agent may close its own tabs without *Manage tabs and windows*.
 
 **These tabs are signed in as you**, because it is your browser. A page can try to talk an agent into
-something, and here no window asks you first. Set sites that matter, such as your bank or your mail,
-to *Nothing*. Your browser asks for access to all sites when you switch this on, and Beifahrer gives
-it back when you switch it off.
+something, and here no window asks you first. What the agent read on one site can end up on another. Set sites that matter, such as your bank or your mail,
+to *Nothing*. Your browser asks for access to all sites when you switch this on. Beifahrer gives it
+back when you switch it off and no site is left at *Read* or higher.
 
 `tab_open` with `newWindow: true` opens the page in a window of its own, beside the one you use.
 

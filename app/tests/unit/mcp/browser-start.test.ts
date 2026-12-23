@@ -148,6 +148,21 @@ export default async () => {
       expect(res.ok).toBe(false);
       expect(launched.length).toBe(0);
     });
+    await it('gives a browser that only just went away the time to come back', async () => {
+      const { host, launched } = fakeHost();
+      let asked = 0;
+      const lost = {
+        disconnected: { by: 'lost' as const, browser: 'Firefox', at: new Date().toISOString() },
+      };
+      const res = await startBrowser(
+        host,
+        async () => (++asked > 2 ? statusOf([browser('Firefox', 'f1')]) : statusOf([], lost)),
+        undefined,
+        { ...FAST, settleMs: 5_000 },
+      );
+      expect(res.ok && !res.started).toBe(true);
+      expect(launched.length).toBe(0);
+    });
     await it('starts nothing without the extension or inside a sandbox', async () => {
       const bare = fakeHost({ installed: () => new Map([['firefox', false]]) });
       const boxed = fakeHost({ sandboxed: true });

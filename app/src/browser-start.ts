@@ -178,15 +178,18 @@ export async function startBrowser(
   { waitMs = CONNECT_WAIT_MS, settleMs = SETTLE_MS, pollMs = 500 }: StartTimes = {},
 ): Promise<StartResult> {
   let now = await status();
-  const settled = Date.parse(now.session.startedAt) + settleMs;
+  // A browser that just went away may only be reloading its extension, so that starts the wait anew.
+  const settled = () =>
+    Math.max(Date.parse(now.session.startedAt), Date.parse(now.disconnected?.at ?? '') || 0) + settleMs;
+  const dismissed = () => now.disconnected?.by === 'person';
   const find = (id?: BrowserId) => now.browsers.find((b) => !id || browserOfName(b.browser.name) === id);
-  while (!find(wanted) && !now.disconnected && Date.now() < settled) {
+  while (!find(wanted) && !dismissed() && Date.now() < settled()) {
     await sleep(pollMs);
     now = await status();
   }
   const here = find(wanted);
   if (here) return { ok: true, name: here.browser.name, started: false, connected: true, id: here.id };
-  if (now.disconnected?.by === 'person')
+  if (dismissed())
     return refuse(
       'the person disconnected this session in the browser. That is their decision: do not start a browser, ask them to reconnect it.',
     );

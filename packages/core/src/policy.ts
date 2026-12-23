@@ -10,6 +10,7 @@
  */
 
 import type { BrowserFamily } from './protocol.ts';
+import { registrableDomain } from './download.ts';
 import { isRestrictedUrl } from './restricted-hosts.ts';
 
 export type Level = 'none' | 'read' | 'write';
@@ -135,7 +136,7 @@ export function grantLive(grant: Grant, ctx: AccessContext): boolean {
  *   1. no http(s) origin            → none
  *   2. an explicit `none` rule       → none, whatever is granted (the person blocked this site)
  *   3. an explicit rule              → its level; the "all sites" grant does NOT override it
- *   4. otherwise the agent's own tab → write (ADR 0034)
+ *   4. otherwise the agent's own tab → write, or none where a host of the same site is blocked (ADR 0034)
  *   5. otherwise a live `*` grant    → its level
  *   6. a live grant for this origin → raises the level from 3 or 5 (an answered prompt)
  *
@@ -156,7 +157,10 @@ export function accessFor(policy: Policy, url: string | undefined | null, ctx?: 
   if (!ctx) return { origin, level, source };
   // Only where the person said nothing about the site: a site they set to Read stays at Read in the
   // agent's own tab too, because the tab is the agent's and the account behind the site is not.
-  if (!rule && ctx.own === true) return { origin, level: 'write', source: 'own' };
+  if (!rule && ctx.own === true)
+    return blockedSister(policy, origin)
+      ? { origin, level: 'none', source: 'blocked' }
+      : { origin, level: 'write', source: 'own' };
   const live = (policy.grants ?? []).filter((g) => grantLive(g, ctx));
   if (!rule) {
     for (const g of live) {
@@ -173,6 +177,19 @@ export function accessFor(policy: Policy, url: string | undefined | null, ctx?: 
     }
   }
   return { origin, level, source };
+}
+
+/**
+ * Whether the person set another host of the same site to `none`. Only asked for the agent's own tabs:
+ * there a host without a rule is open, so blocking `mail.example.com` has to keep `www.example.com`
+ * shut too, which shares its sign-in. A wrong guess of `registrableDomain` can only refuse.
+ */
+function blockedSister(policy: Policy, origin: string): boolean {
+  const site = registrableDomain(new URL(origin).hostname);
+  if (site === null) return false;
+  return Object.entries(policy.origins).some(
+    ([other, rule]) => rule.level === 'none' && registrableDomain(new URL(other).hostname) === site,
+  );
 }
 
 export function levelFor(policy: Policy, url: string | undefined | null, ctx?: AccessContext): Level {
@@ -292,6 +309,13 @@ export const ALWAYS_CONFIRM: ReadonlySet<Method> = new Set<Method>(['page.evalua
 export const ALWAYS_ASK: ReadonlySet<Method> = new Set<Method>(['page.authRespond']);
 
 /**
+ * Methods the agent's own tabs do not silence (ADR 0034): what they put into the page comes from the
+ * PERSON, not from the web. Files off their disk and a one-time code sent to them are not covered by
+ * "browse freely", so there they ask as on any other site.
+ */
+export const OWN_TAB_ASKS: ReadonlySet<Method> = new Set<Method>(['page.upload', 'page.enterCode']);
+
+/**
  * Which field of a rule or a grant silences `method`. A method outside `ALWAYS_CONFIRM` answers to
  * `confirmWrites`; one inside it to the field named here, which is what keeps the two switches from
  * ever silencing each other.
@@ -353,28 +377,24 @@ export function decide(
   // every other write confirms unless `confirmWrites` is off.
   if (ALWAYS_ASK.has(method)) return { allow: true, confirm: true };
   const own = ALWAYS_CONFIRM.has(method);
-  const quiet = quietFor(access, policy, ctx, confirmFieldOf(method));
+  const quiet = quietFor(access, policy, ctx, method);
   return { allow: true, confirm: (need === 'write' || own) && !quiet };
 }
 
 /**
- * Whether the access the decision was made on says `field` needs no asking.
+ * Whether the access the decision was made on says `method` needs no asking.
  *
  * One source speaks at a time, and only the source that gave the level may quiet it: an explicit
  * rule for the origin (the person's own setting for that site), or the live "all sites" grant
  * behind a `wildcard` access. An origin a grant of that one origin raised is never quiet — that
  * grant exists because a prompt was answered.
  */
-function quietFor(
-  access: Access,
-  policy: Policy,
-  ctx: AccessContext | undefined,
-  field: 'confirmWrites' | 'confirmScripts',
-): boolean {
+function quietFor(access: Access, policy: Policy, ctx: AccessContext | undefined, method: Method): boolean {
+  const field = confirmFieldOf(method);
   if (access.source === 'rule') return policy.origins[access.origin!]?.[field] === false;
   // The switch behind an own tab says "without asking" for writes and scripts alike, and its warning
   // names both (ADR 0034). `ALWAYS_ASK` methods never get here.
-  if (access.source === 'own') return true;
+  if (access.source === 'own') return !OWN_TAB_ASKS.has(method);
   if (access.source !== 'wildcard' || !ctx) return false;
   // The grant THIS session writes under, not the longest-running one anywhere: a wildcard bound
   // to another session speaks for nobody else, not even to say "no asking".

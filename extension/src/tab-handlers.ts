@@ -31,11 +31,11 @@ import {
   type Result,
   type TabInfo,
 } from '@beifahrer/core';
-import type { CallContext } from './handlers.ts';
+import { accessOf, type CallContext } from './handlers.ts';
 import { askPerson } from './confirm.ts';
 import { plural, t } from './i18n.ts';
 import { fail } from './errors.ts';
-import { claimTab } from './own-tabs.ts';
+import { claimTab, ownsTab } from './own-tabs.ts';
 import {
   capture,
   groupApi,
@@ -171,6 +171,10 @@ export const tabHandlers: { [M in TabMethod]: Handler<M> } = {
     if (tabs.length === 0) return fail('not_found', `no window ${windowId} with tabs`);
     const ids = tabs.map((t) => t.id!).filter((id) => id !== undefined);
     const { confirmClose } = await loadSettings();
+    // Asked again about exactly the tabs that will close: one the person dragged into the window since
+    // the call began is theirs.
+    if (ctx.own && !ids.every((id) => ownsTab(id, ctx.sessionId)))
+      return fail('failed', 'the tabs changed while closing them; list them again and retry');
     // Nothing of the person's is lost with a tab the agent opened itself (ADR 0034).
     if (confirmClose && !ctx.own) {
       const answer = await askPerson({
@@ -232,7 +236,7 @@ export const tabHandlers: { [M in TabMethod]: Handler<M> } = {
   async 'windows.create'(params, policy, ctx) {
     const newTabs = params.tabs ?? [];
     if (!Array.isArray(newTabs) || newTabs.length > MAX_IDS) return fail('invalid', 'tabs must be an array');
-    const access: AccessContext | undefined = ctx.own ? { now: Date.now(), own: true } : undefined;
+    const access = ctx.own ? accessOf(ctx) : undefined;
     const urls = newTabs.map((t) =>
       checkNewUrl('windows.create', (t as { url?: unknown })?.url, policy, access),
     );
@@ -243,26 +247,25 @@ export const tabHandlers: { [M in TabMethod]: Handler<M> } = {
     const win = await browser.windows.create(moved.length ? { tabId: moved[0] } : { url: urls[0] });
     const windowId = win!.id!;
     if (moved.length > 1) await browser.tabs.move(moved.slice(1), { windowId, index: -1 });
-    const firstNew = moved.length ? 0 : 1;
-    for (let i = firstNew; i < urls.length; i++)
-      await browser.tabs.create({ windowId, url: urls[i], active: false });
-    const pinned = newTabs
-      .map((t, i) => ((t as { pinned?: unknown }).pinned === true ? i : -1))
-      .filter((i) => i >= 0);
-    if (pinned.length) {
-      const all = await browser.tabs.query({ windowId });
-      const created = all.sort((a, b) => a.index - b.index).slice(moved.length);
-      for (const i of pinned) {
-        const id = created[i]?.id;
-        if (id !== undefined) await browser.tabs.update(id, { pinned: true });
-      }
+    // By the id the browser gave each new tab, never "whatever else is in the window": the person can
+    // drag a tab of theirs in here while this runs, and it must not become the session's own.
+    const created: (number | undefined)[] = [];
+    const opened = (id: number | undefined): void => {
+      created.push(id);
+      if (ctx.own) claimTab(id, ctx.sessionId);
+    };
+    if (!moved.length) opened((win!.tabs?.[0] ?? (await browser.tabs.query({ windowId }))[0])?.id);
+    for (let i = created.length; i < urls.length; i++)
+      opened((await browser.tabs.create({ windowId, url: urls[i], active: false })).id);
+    for (const [i, t] of newTabs.entries()) {
+      const id = created[i];
+      if ((t as { pinned?: unknown }).pinned === true && id !== undefined)
+        await browser.tabs.update(id, { pinned: true });
     }
     const focused = await focusedWindowId();
     const all = await browser.tabs.query({ windowId });
-    // The tabs opened here are the session's own; the ones moved over stay the person's.
-    if (ctx.own) for (const t of all) if (!moved.includes(t.id!)) claimTab(t.id, ctx.sessionId);
     const tabs = all
-      .map((t) => info(t as RawTab, policy, focused, moved.includes(t.id!) ? undefined : access))
+      .map((t) => info(t as RawTab, policy, focused, created.includes(t.id) ? access : undefined))
       .filter((t): t is TabInfo => t !== null);
     return { windowId, tabs };
   },
