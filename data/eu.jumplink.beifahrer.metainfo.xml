@@ -117,6 +117,17 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.42" date="2026-12-23">
+      <description>
+        <ul>
+          <li>Security: checking a condition on a page no longer reveals text from sites you did not allow, or what a password field holds.</li>
+          <li>New switch, off by default: in tabs it opens itself, the agent may visit any site you set no level for, without asking.</li>
+          <li>The agent can open a window of its own, and start your browser when it is closed.</li>
+          <li>New switch, off by default: the agent can answer the browser's own sign-in window with an account you gave it.</li>
+          <li>A recipe reads the transcript of a YouTube video.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.41" date="2026-12-18">
       <description>
         <ul>
