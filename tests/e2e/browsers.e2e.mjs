@@ -1163,6 +1163,18 @@ async function accessScenario(browser) {
       denied.code !== 0 && /forbidden/.test(denied.out + denied.err),
       `${denied.code} ${(denied.out + denied.err).slice(0, 200)}`,
     );
+
+    // Same tab, same missing level, and the browser's host access IS there: only the policy stands
+    // between the question and the page. A query names no document, and once skipped this gate.
+    const expecting = runTool(tokenFile, 'page_expect', { tabId, role: 'button', state: 'visible' });
+    await hook('answer?scope=deny');
+    const unanswered = await expecting;
+    check(
+      name,
+      'page_expect by query is refused below read, like every other page tool',
+      unanswered.code !== 0 && /forbidden/.test(unanswered.out + unanswered.err),
+      `${unanswered.code} ${(unanswered.out + unanswered.err).slice(0, 200)}`,
+    );
   } finally {
     await a.client.close().catch(() => undefined);
     await stopBrowser(proc, browser === 'firefox');
@@ -3321,6 +3333,20 @@ async function readText(browser, client) {
     t.slice(0, 300),
   );
   check(browser, 'page_read never carries a password value', !/hunter2/.test(t), t.slice(0, 300));
+  // Neither by telling the value nor by confirming a guess at it. The state is no secret.
+  const pw = { tabId, role: 'textbox', name: 'Passwort', timeoutMs: 300 };
+  const told = await tool(client, 'page_expect', { ...pw, value: 'x' });
+  const guessed = await tool(client, 'page_expect', { ...pw, value: 'hunter2-secret' });
+  const states = await tool(client, 'page_expect', { ...pw, state: 'checked' });
+  check(
+    browser,
+    'page_expect never tells a password value or confirms a guess',
+    !told.error &&
+      /password/.test(told.text) &&
+      !/hunter2/.test(told.text + states.text) &&
+      /"pass":\s*false/.test(guessed.text),
+    `${told.text} | ${guessed.text} | ${states.text}`.replace(/\s+/g, ' ').slice(0, 400),
+  );
   check(
     browser,
     'page_read separates neighbouring blocks and components',
@@ -4665,7 +4691,7 @@ async function restrictedScenario(browser) {
 
 const which = process.argv[2] ?? 'all';
 const browsers = which === 'all' ? ['chromium', 'firefox'] : [which];
-/** BEIFAHRER_E2E_ONLY=reconnect, =saves, =upload, =httpauth, =own or =sources runs just that scenario (one build, no fixture scenarios). */
+/** BEIFAHRER_E2E_ONLY=reconnect, =access, =saves, =upload, =httpauth, =own or =sources runs just that scenario (one build, no fixture scenarios). */
 const ONLY = process.env.BEIFAHRER_E2E_ONLY;
 
 const FRAME_FIXTURE = `<!doctype html><html><head><title>Frame document</title></head><body>
@@ -5095,7 +5121,7 @@ for (const [gate, build] of Object.entries(BUILDS)) {
   if (
     ONLY &&
     gate !==
-      (['saves', 'upload', 'restricted', 'httpauth', 'own'].includes(ONLY)
+      (['access', 'saves', 'upload', 'restricted', 'httpauth', 'own'].includes(ONLY)
         ? ONLY
         : ONLY === 'sources'
           ? 'on'

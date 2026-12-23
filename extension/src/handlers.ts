@@ -1449,6 +1449,9 @@ const handlers: { [M in Method]: Handler<M> } = {
     const deadline = started + want.timeoutMs;
     const probe: PageRequest = { beifahrer: 'expect', ...want, timeoutMs: EXPECT_PROBE_MS };
     const attempts = async (): Promise<Answered[]> => {
+      // The top document is gated like any page, and on EVERY look: the tab may have moved to another
+      // site since the last one. The frames are gated by `framesAtLevel` below.
+      const { origin } = await gate('page.expect', (await getTab(tabId)).url, policy, ctx);
       // Injected before the parallel asks, for the same reason `readAcrossFrames` does it: a frame's
       // agent has to be THERE before anything is asked of it, and asking several frames while they
       // are still being injected races the injection rather than the page.
@@ -1461,6 +1464,10 @@ const handlers: { [M in Method]: Handler<M> } = {
           page(tabId, ctx, probe, row.frameId, row.index).catch(() => ({}) as Record<string, unknown>),
         ),
       ]);
+      // Injecting and finding the frames takes time, and so does a person's answer. Where the tab moved
+      // to another site meanwhile, the answers may be that site's: they pass its gate or go nowhere.
+      const landed = (await getTab(tabId)).url;
+      if (originOf(landed) !== origin) await gate('page.expect', landed, policy, ctx);
       return all.map((data, i) => ({ index: i === 0 ? 0 : (rows[i - 1]?.index ?? 0), data }));
     };
     let answers = await attempts();

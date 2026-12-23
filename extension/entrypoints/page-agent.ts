@@ -816,7 +816,13 @@ function stateOf(el: Element): Record<string, boolean> {
 }
 
 /** What a form control holds; for anything else, what it says. */
+/** A password is never read, by its value or by whether a guess at it is right (hard rule). */
+function isPassword(el: Element): boolean {
+  return el instanceof HTMLInputElement && el.type === 'password';
+}
+
 function valueOf(el: Element): string {
+  if (isPassword(el)) return '';
   const field = el as HTMLInputElement;
   if (typeof field.value === 'string' && 'value' in el) return field.value;
   return (el as HTMLElement).innerText ?? el.textContent ?? '';
@@ -871,8 +877,10 @@ function checkExpectation(
       );
     }
   }
-  if (req.value !== undefined && !els.some((el) => valueOf(el) === req.value)) {
-    const lines = [...new Set(els.map((el) => `"${clip(valueOf(el), 40)}"`))];
+  if (req.value !== undefined && !els.some((el) => !isPassword(el) && valueOf(el) === req.value)) {
+    const lines = [
+      ...new Set(els.map((el) => (isPassword(el) ? 'a password, never read' : `"${clip(valueOf(el), 40)}"`))),
+    ];
     unmet.push(els.length ? `values are ${lines.slice(0, 3).join(', ')}` : 'nothing matched the query');
   }
   if (req.text !== undefined) {
