@@ -922,6 +922,8 @@ function expectCondition(req: ExpectRequest, query: ElementQuery | undefined): P
     return {
       ok: true,
       data: {
+        // For the background, which checks that this document is still the one it gated.
+        url: location.href,
         pass: out.pass,
         expected: expectationOf(req),
         seen: out.seen,
