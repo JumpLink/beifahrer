@@ -51,6 +51,16 @@ export default async () => {
       const asked = decide(policy, 'page.read', 'https://www.bank.example/', { now: 1_000, session: 's1' });
       expect(!asked.allow && asked.askable).toBe(true);
       expect(decide(policy, 'page.read', url, own).allow).toBe(true);
+      // No registrable domain: the host itself, on any port and scheme.
+      for (const [set, other, near] of [
+        ['http://192.168.1.1', 'https://192.168.1.1:8443/', 'http://192.168.1.2/'],
+        ['http://[::1]:3000', 'http://[::1]:4000/', 'http://127.0.0.1:3000/'],
+        ['http://localhost:3000', 'http://localhost:4000/', 'http://nas/'],
+      ] as const) {
+        const p: Policy = { origins: { [set]: { level: 'none' } } };
+        expect(decide(p, 'page.read', other, own).allow).toBe(false);
+        expect(decide(p, 'page.read', near, own).allow).toBe(true);
+      }
       const read: Policy = { origins: { 'https://mail.bank.example': { level: 'read' } } };
       expect(decide(read, 'page.click', 'https://www.bank.example/', own).allow).toBe(true);
     });

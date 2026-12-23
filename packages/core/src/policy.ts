@@ -182,13 +182,17 @@ export function accessFor(policy: Policy, url: string | undefined | null, ctx?: 
 /**
  * Whether the person set another host of the same site to `none`. Only asked for the agent's own tabs:
  * there a host without a rule is open, so blocking `mail.example.com` has to keep `www.example.com`
- * shut too, which shares its sign-in. A wrong guess of `registrableDomain` can only refuse.
+ * shut too, which shares its sign-in. A wrong guess of `registrableDomain` can only refuse. A host
+ * without one (an IP address, `localhost`) is a site of its own, on every port, as cookies see it.
  */
 function blockedSister(policy: Policy, origin: string): boolean {
-  const site = registrableDomain(new URL(origin).hostname);
-  if (site === null) return false;
+  const siteOf = (url: string): string => {
+    const host = new URL(url).hostname.replace(/\.$/, '');
+    return registrableDomain(host) ?? host;
+  };
+  const site = siteOf(origin);
   return Object.entries(policy.origins).some(
-    ([other, rule]) => rule.level === 'none' && registrableDomain(new URL(other).hostname) === site,
+    ([other, rule]) => rule.level === 'none' && siteOf(other) === site,
   );
 }
 
