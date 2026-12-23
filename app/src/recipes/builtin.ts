@@ -14,6 +14,7 @@ import atruviaLogin from '../../../recipes/atruvia/login.json' with { type: 'jso
 import atruviaListPostbox from '../../../recipes/atruvia/list-postbox.json' with { type: 'json' };
 import openprojectAddComment from '../../../recipes/openproject/add-comment.json' with { type: 'json' };
 import openprojectEditDescription from '../../../recipes/openproject/edit-description.json' with { type: 'json' };
+import youtubeReadTranscript from '../../../recipes/youtube/read-transcript.json' with { type: 'json' };
 
 import type { RecipeFile } from './sources.ts';
 
@@ -26,4 +27,5 @@ export const BUILTIN: RecipeFile[] = [
   { source: 'built-in:atruvia/list-postbox.json', data: atruviaListPostbox },
   { source: 'built-in:openproject/add-comment.json', data: openprojectAddComment },
   { source: 'built-in:openproject/edit-description.json', data: openprojectEditDescription },
+  { source: 'built-in:youtube/read-transcript.json', data: youtubeReadTranscript },
 ];

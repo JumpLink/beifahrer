@@ -1,0 +1,16 @@
+{
+  "id": "youtube/read-transcript",
+  "title": "Read the transcript of a YouTube video",
+  "description": "On a youtube.com/watch tab: opens the description, opens the transcript panel and returns the page text. The transcript follows the comments in that text, one line of text and one time stamp per segment ('0 Sekunden', '7 Sekunden', ...); cut from the heading 'Transkript' / 'Transcript' on. Reads only, and opens panels on the page but writes nothing. A video without a transcript ends the run at the step 'find-transcript-button'.",
+  "version": "1.0.0",
+  "match": { "urls": ["https://www.youtube.com/watch*"] },
+  "steps": [
+    { "id": "wait-page", "action": "wait", "for": { "role": "button", "text": "mehr" }, "timeoutMs": 25000, "optional": true, "note": "The description is rendered late, and not at all while the tab is in the background." },
+    { "id": "expand-de", "action": "click", "target": { "role": "button", "text": "mehr" }, "optional": true },
+    { "id": "expand-en", "action": "click", "target": { "role": "button", "text": "more" }, "optional": true },
+    { "id": "find-transcript-button", "action": "wait", "for": { "role": "button", "name": ["Transkript anzeigen", "Show transcript"] }, "timeoutMs": 10000, "failMessage": "No transcript button: the video has no transcript, or the page is not a watch page." },
+    { "id": "open-transcript", "action": "click", "target": { "role": "button", "name": ["Transkript anzeigen", "Show transcript"] } },
+    { "id": "wait-transcript", "action": "wait", "for": { "role": "textbox", "name": ["Im Transkript suchen", "Search in transcript"] }, "timeoutMs": 15000, "failMessage": "The transcript panel did not open." },
+    { "id": "read", "action": "read", "maxChars": 200000 }
+  ]
+}
