@@ -96,6 +96,7 @@ const SAMPLES: Record<string, unknown> = {
   tabs_list: { tabs: [READ_TAB] },
   tab_active: { tab: READ_TAB },
   tab_open: OPENED,
+  browser_start: { browser: 'Firefox', started: true, connected: true, id: 'f1' },
   window_create: { windowId: 7, tabs: [READ_TAB, { ...READ_TAB, tabId: 246, index: 1 }] },
   page_find: {
     url: 'https://example.com/invoices/7',

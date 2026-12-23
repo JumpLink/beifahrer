@@ -389,6 +389,90 @@ async function authShots(worker, base, list, shotsDir) {
 }
 
 /**
+ * ADR 0034 as the person meets it: the popup on a tab the agent opened says so and "Take over" ends
+ * it, and the options switch, turned on, goes back and shows its warning instead of storing anything.
+ * Run last: turning the switch off is what makes the agent's tabs ordinary ones.
+ */
+export async function chromiumOwnTabs(check, devtoolsPort, shotsDir, windowId) {
+  const worker = await findWorker(check, devtoolsPort);
+  if (!worker) return;
+  // Not `.origin`: Node answers "null" for a scheme it does not know.
+  const base = `chrome-extension://${new URL(worker.target.url).host}`;
+  const list = () => fetch(`http://127.0.0.1:${devtoolsPort}/json/list`).then((r) => r.json());
+  const open = async (page) => {
+    const url = `${base}/${page}.html`;
+    await worker.c.send('Runtime.evaluate', {
+      expression: `chrome.tabs.create({ url: ${JSON.stringify(url)}, windowId: ${windowId}, active: false }).then(() => 'ok')`,
+      awaitPromise: true,
+    });
+    let target;
+    for (let i = 0; i < 40 && !target; i++) {
+      await sleep(250);
+      target = (await list()).find((t) => t.type === 'page' && t.url === url);
+    }
+    if (!target) return null;
+    const c = await rpc(target.webSocketDebuggerUrl);
+    await c.send('Runtime.enable');
+    await c.send('Page.enable');
+    await sleep(1_500);
+    return c;
+  };
+  const ask = async (c, expression) =>
+    (await c.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.result
+      ?.value;
+  const later = (ms) => `await new Promise((r) => setTimeout(r, ${ms}));`;
+
+  const popup = await open('popup');
+  check('chromium', 'own tabs: popup.html opens', popup !== null);
+  if (popup) {
+    const shown = await ask(popup, "document.getElementById('own-tab').hidden === false");
+    if (shotsDir) await screenshots(popup, 'popup', shotsDir, { width: 390, name: 'popup-own-tab' });
+    const released = await ask(
+      popup,
+      `(async () => { document.getElementById('own-tab-release').click(); ${later(500)} return document.getElementById('own-tab').hidden; })()`,
+    );
+    check(
+      'chromium',
+      'own tabs: the popup names the tab and Take over ends it',
+      shown === true && released === true,
+      JSON.stringify({ shown, released }),
+    );
+    popup.close();
+  }
+  const options = await open('options');
+  check('chromium', 'own tabs: options.html opens', options !== null);
+  if (options) {
+    const raw = await ask(
+      options,
+      `(async () => {
+        const row = document.querySelector('[data-feature="ownTabs"]');
+        const stored = async () => (await chrome.storage.local.get('features')).features.ownTabs;
+        const before = await stored();
+        row.active = false; ${later(500)}
+        const off = await stored();
+        row.active = true; ${later(500)}
+        return JSON.stringify({ before, off, after: await stored(), row: row.active,
+          warned: document.getElementById('own-warning').hidden === false });
+      })()`,
+    );
+    check(
+      'chromium',
+      'own tabs: switching on warns first and stores nothing',
+      raw === JSON.stringify({ before: true, off: false, after: false, row: false, warned: true }),
+      String(raw),
+    );
+    if (shotsDir)
+      await screenshots(options, 'options', shotsDir, {
+        width: 390,
+        name: 'options-own-tabs',
+        clipTo: '#own-warning',
+      });
+    options.close();
+  }
+  worker.c.close();
+}
+
+/**
  * A page the browser closes to every extension, as the person meets it: the active tab is on the
  * Chrome Web Store and the policy holds a rule for that origin (the e2e build seeds it). The page
  * need not load (the e2e has no network); the tab's URL is all the popup reads.

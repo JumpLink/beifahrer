@@ -47,6 +47,19 @@
 
       <section class="stack">
         <adw-preferences-group id="features" data-i18n-title="features_title"></adw-preferences-group>
+        <adw-preferences-group id="own-warning" hidden>
+          <adw-action-row class="warning" data-i18n-title="own_tabs_warning">
+            <gtk-image slot="prefix" icon-name="dialog-warning-symbolic"></gtk-image>
+            <gtk-button id="own-cancel" slot="suffix" data-i18n-label="action_cancel"></gtk-button>
+            <gtk-button id="own-allow" slot="suffix" data-i18n-label="action_allow_anyway"></gtk-button>
+          </adw-action-row>
+        </adw-preferences-group>
+        <adw-preferences-group id="own-missing" hidden>
+          <adw-action-row class="warning" data-i18n-title="own_tabs_missing">
+            <gtk-image slot="prefix" icon-name="dialog-warning-symbolic"></gtk-image>
+            <gtk-button id="own-grant" slot="suffix" flat data-i18n-label="action_grant"></gtk-button>
+          </adw-action-row>
+        </adw-preferences-group>
         <adw-preferences-group id="shots-warning" hidden>
           <adw-action-row id="shots-missing" class="warning" data-i18n-title="screenshots_missing">
             <gtk-image slot="prefix" icon-name="dialog-warning-symbolic"></gtk-image>

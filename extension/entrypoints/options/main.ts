@@ -28,7 +28,7 @@ import {
   sessionsApi,
   updateSessions,
 } from '../../src/sessions-store.ts';
-import { loadSettings, originPattern, saveSettings } from '../../src/settings.ts';
+import { WILDCARD_PATTERNS, loadSettings, originPattern, saveSettings } from '../../src/settings.ts';
 import { renderBanner } from '../../src/ui/banner.ts';
 import { siteUrl } from '../../src/ui/site-links.ts';
 import {
@@ -298,6 +298,51 @@ async function renderShotsWarning(): Promise<void> {
 }
 
 /**
+ * The agent's own tabs (ADR 0034): a standing yes to every site without a level, so the click on the
+ * switch writes nothing. The switch goes back, the warning says what it means, and only "Allow
+ * anyway" asks the browser for all sites and stores it, the way scripts without asking do (ADR 0016).
+ */
+async function setOwnTabs(row: Adw.SwitchRow, on: boolean): Promise<void> {
+  if (on) {
+    setQuietly(row, false);
+    $('own-warning').hidden = false;
+    return;
+  }
+  $('own-warning').hidden = true;
+  // The background gives the browser's access back, unless a site or a grant still needs it.
+  await setFeature('ownTabs', false);
+  await renderOwnTabs();
+}
+
+function setupOwnTabs(): void {
+  $('own-cancel').addEventListener('click', () => ($('own-warning').hidden = true));
+  $('own-allow').addEventListener('click', async () => {
+    // permissions.request must be the FIRST await after the click (Firefox's user gesture).
+    const granted = await browser.permissions.request({ origins: WILDCARD_PATTERNS });
+    $('own-warning').hidden = true;
+    if (!granted) return toast(t('access_denied'));
+    await setFeature('ownTabs', true);
+    await renderOwnTabs();
+  });
+  $('own-grant').addEventListener('click', async () => {
+    if (await browser.permissions.request({ origins: WILDCARD_PATTERNS })) await renderOwnTabs();
+    else toast(t('access_denied'));
+  });
+}
+
+/**
+ * The missing-access row, as with screenshots. Safari grants access per site only (popup's "all
+ * sites" is hidden there for the same reason), so it does not offer the switch.
+ */
+async function renderOwnTabs(): Promise<void> {
+  const row = document.querySelector<HTMLElement>('[data-feature="ownTabs"]');
+  if (row) row.hidden = family === 'safari';
+  const { features } = await loadSettings();
+  const granted = await browser.permissions.contains({ origins: WILDCARD_PATTERNS });
+  $('own-missing').hidden = !features.ownTabs || granted;
+}
+
+/**
  * Seeing what a page requests is ONE decision for the person, though it takes two things: the
  * feature switch and the browser's `webRequest` grant. Unlike the hosts, that permission cannot be
  * narrowed to a site — it is every request this browser makes — so the switch asks in the same click
@@ -414,7 +459,7 @@ function renderMethods(): void {
   const expander = $<Adw.ExpanderRow>('methods');
   for (const feature of FEATURES) {
     const methods = (Object.keys(FEATURE_OF) as Method[]).filter((m) => FEATURE_OF[m] === feature);
-    // A switch no method is behind (captureSaves) has nothing to list; the listed AMO build has no scripts.
+    // A switch no method is behind (captureSaves, ownTabs) has nothing to list; the listed AMO build has no scripts.
     if (!methods.length || (__AMO_LISTED__ && feature === 'script')) continue;
     const row = document.createElement('adw-action-row');
     row.className = 'monospace-subtitle';
@@ -652,6 +697,7 @@ async function main(): Promise<void> {
     if (await browser.permissions.request(DOWNLOADS)) await renderSavesWarning();
     else toast(t('saves_denied'));
   });
+  setupOwnTabs();
   renderMethods();
 
   const features = $('features');
@@ -660,6 +706,7 @@ async function main(): Promise<void> {
     network: (row: Adw.SwitchRow, on: boolean) => void setNetwork(row, on),
     captureSaves: (row: Adw.SwitchRow, on: boolean) => void setCaptureSaves(row, on),
     httpAuth: (row: Adw.SwitchRow, on: boolean) => void setHttpAuth(row, on),
+    ownTabs: (row: Adw.SwitchRow, on: boolean) => void setOwnTabs(row, on),
   };
   // Each part on its own: one failing call must leave the others rendered. The section's own name
   // and the error go in the FIRST string argument — Safari's error list in Settings → Extensions
@@ -673,7 +720,7 @@ async function main(): Promise<void> {
     guarded('renderSites', renderSites),
     guarded('setupTabs', setupTabs),
     guarded('setupHistory', async () => setupHistory()),
-    guarded('renderFeatures', () => renderFeatures(features, onChange)),
+    guarded('renderFeatures', () => renderFeatures(features, onChange).then(renderOwnTabs)),
     guarded('renderShotsWarning', renderShotsWarning),
     guarded('renderNetWarning', renderNetWarning),
     guarded('renderSavesWarning', renderSavesWarning),
@@ -684,6 +731,7 @@ async function main(): Promise<void> {
     if (changes.paused) void renderState();
     if (changes.features || changes.grants) {
       void renderFeatures(features, onChange);
+      void renderOwnTabs();
       void renderShotsWarning();
       void renderNetWarning();
       void renderSavesWarning();

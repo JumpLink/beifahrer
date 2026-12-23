@@ -9,6 +9,7 @@ import {
   FEATURE_OF,
   REQUIRED_LEVEL,
   activityEntry,
+  featureFor,
   featureOf,
   parseFeatures,
   parsePaused,
@@ -37,7 +38,8 @@ export default async () => {
       const used = new Set<string>(Object.values(FEATURE_OF));
       // `captureSaves` is a switch on something the browser does while `page.capture` waits (ADR
       // 0019), not a method of its own: nothing is called through it.
-      for (const f of FEATURES.filter((f) => f !== 'captureSaves')) {
+      // `ownTabs` widens what other methods may do in a tab the agent opened (ADR 0034).
+      for (const f of FEATURES.filter((f) => f !== 'captureSaves' && f !== 'ownTabs')) {
         expect(used.has(f)).toBe(true);
         expect(FEATURE_INFO[f].label.length > 0).toBe(true);
       }
@@ -138,6 +140,25 @@ export default async () => {
     });
   });
 
+  await describe('own tabs (ADR 0034)', async () => {
+    await it("lets the agent close its own tabs with the own-tabs switch, never the person's", async () => {
+      const gates = { paused: false, features: { ...DEFAULT_FEATURES, ownTabs: true } };
+      expect(featureFor('tabs.close', true)).toBe('ownTabs');
+      expect(featureFor('tabs.close')).toBe('manageTabs');
+      expect(preflight(gates, 'tabs.close', true).allow).toBe(true);
+      expect(preflight(gates, 'tabs.close').allow).toBe(false);
+    });
+    await it('changes the switch of nothing else, and pause still refuses', async () => {
+      for (const m of methods.filter((m) => m !== 'tabs.close'))
+        expect(featureFor(m, true)).toBe(featureOf(m));
+      expect(preflight({ paused: true, features: allOn }, 'tabs.close', true)).toStrictEqual({
+        allow: false,
+        code: 'paused',
+      });
+      expect(preflight({ paused: false, features: allOff }, 'tabs.close', true).allow).toBe(false);
+    });
+  });
+
   await describe('defaults', async () => {
     await it('reading, outlining, opening and page writes on; the far-reaching ones off', async () => {
       expect(DEFAULT_FEATURES).toStrictEqual({
@@ -165,6 +186,8 @@ export default async () => {
         // With the other far-reaching capabilities: a script is off until the person says so.
         script: false,
         open: true,
+        // A standing yes to every site without a level: switched on deliberately, behind a warning.
+        ownTabs: false,
         manageTabs: false,
         sessions: false,
       });

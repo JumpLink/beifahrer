@@ -12,6 +12,7 @@ import { installInflightWatch } from '../src/inflight.ts';
 import { installHttpAuth } from '../src/http-auth.ts';
 import { installNetworkCleanup, installNetworkWatch } from '../src/network.ts';
 import { installSourcesWatch } from '../src/sources.ts';
+import { OWN_TAB_MESSAGE, handleOwnTabMessage, installOwnTabs } from '../src/own-tabs.ts';
 import { installAutosave } from '../src/sessions-store.ts';
 import { installToolbar } from '../src/toolbar.ts';
 import { DISCONNECT_MESSAGE } from '../src/ui/sessions.ts';
@@ -24,6 +25,7 @@ installAutosave();
 installToolbar();
 installPauseCommand();
 installGrants();
+installOwnTabs();
 installE2eHooks();
 installWelcome();
 installFrameCleanup();
@@ -68,6 +70,7 @@ browser.runtime.onMessage.addListener((message: unknown, sender) => {
   if ((message as { type?: string } | null)?.type === 'status') return Promise.resolve(currentStatus());
   if ((message as { type?: string } | null)?.type === GRANTS_MESSAGE)
     return handleGrantsMessage(message, sessionIdOf);
+  if ((message as { type?: string } | null)?.type === OWN_TAB_MESSAGE) return handleOwnTabMessage(message);
   if ((message as { type?: string } | null)?.type === 'activity')
     return activityLog().then((log) => ({ log, ...activityState() }));
   const m = message as { type?: string; port?: unknown } | null;

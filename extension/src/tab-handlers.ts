@@ -22,6 +22,7 @@ import {
   summarizeSession,
   toTabInfo,
   upsertSession,
+  type AccessContext,
   type GroupColor,
   type Method,
   type Params,
@@ -30,9 +31,11 @@ import {
   type Result,
   type TabInfo,
 } from '@beifahrer/core';
+import { accessOf, type CallContext } from './handlers.ts';
 import { askPerson } from './confirm.ts';
 import { plural, t } from './i18n.ts';
 import { fail } from './errors.ts';
+import { claimTab, ownsTab } from './own-tabs.ts';
 import {
   capture,
   groupApi,
@@ -59,7 +62,7 @@ type TabMethod =
   | 'sessions.recentlyClosed'
   | 'sessions.restoreClosed';
 
-type Handler<M extends Method> = (params: Params<M>, policy: Policy) => Promise<Result<M>>;
+type Handler<M extends Method> = (params: Params<M>, policy: Policy, ctx: CallContext) => Promise<Result<M>>;
 
 const MAX_IDS = 500;
 
@@ -92,8 +95,8 @@ async function focusedWindowId(): Promise<number | null> {
 type RawTab = Parameters<typeof toTabInfo>[0] & { pendingUrl?: string };
 
 /** Chromium reports a tab that is still loading with an empty `url` and the target in `pendingUrl`. */
-function info(tab: RawTab, policy: Policy, focused: number | null): TabInfo | null {
-  return toTabInfo({ ...tab, url: tab.url || tab.pendingUrl }, policy, focused);
+function info(tab: RawTab, policy: Policy, focused: number | null, access?: AccessContext): TabInfo | null {
+  return toTabInfo({ ...tab, url: tab.url || tab.pendingUrl }, policy, focused, access);
 }
 
 async function tabInfos(tabIds: number[], policy: Policy): Promise<TabInfo[]> {
@@ -113,9 +116,9 @@ async function existingTabs(tabIds: number[]) {
 }
 
 /** Refuse a URL the agent supplies unless its site is at `read` — the `tabs.open` rule. */
-function checkNewUrl(method: Method, url: unknown, policy: Policy): string {
+function checkNewUrl(method: Method, url: unknown, policy: Policy, access?: AccessContext): string {
   if (typeof url !== 'string') return fail('invalid', 'url must be a string');
-  const decision = decide(policy, method, url);
+  const decision = decide(policy, method, url, access);
   if (!decision.allow) {
     return fail(
       'forbidden',
@@ -158,7 +161,7 @@ export const tabHandlers: { [M in TabMethod]: Handler<M> } = {
     return { tabs: await tabInfos(tabIds, policy) };
   },
 
-  async 'tabs.close'(params, policy) {
+  async 'tabs.close'(params, policy, ctx) {
     const windowId = optionalInt(params.windowId, 'windowId');
     const hasIds = params.tabIds !== undefined;
     if (hasIds === (windowId !== undefined)) return fail('invalid', 'give either tabIds or windowId');
@@ -168,7 +171,12 @@ export const tabHandlers: { [M in TabMethod]: Handler<M> } = {
     if (tabs.length === 0) return fail('not_found', `no window ${windowId} with tabs`);
     const ids = tabs.map((t) => t.id!).filter((id) => id !== undefined);
     const { confirmClose } = await loadSettings();
-    if (confirmClose) {
+    // Asked again about exactly the tabs that will close: one the person dragged into the window since
+    // the call began is theirs.
+    if (ctx.own && !ids.every((id) => ownsTab(id, ctx.sessionId)))
+      return fail('failed', 'the tabs changed while closing them; list them again and retry');
+    // Nothing of the person's is lost with a tab the agent opened itself (ADR 0034).
+    if (confirmClose && !ctx.own) {
       const answer = await askPerson({
         origin: '',
         action: 'close',
@@ -225,10 +233,13 @@ export const tabHandlers: { [M in TabMethod]: Handler<M> } = {
     return { tabs: await tabInfos(tabIds, policy) };
   },
 
-  async 'windows.create'(params, policy) {
+  async 'windows.create'(params, policy, ctx) {
     const newTabs = params.tabs ?? [];
     if (!Array.isArray(newTabs) || newTabs.length > MAX_IDS) return fail('invalid', 'tabs must be an array');
-    const urls = newTabs.map((t) => checkNewUrl('windows.create', (t as { url?: unknown })?.url, policy));
+    const access = ctx.own ? accessOf(ctx) : undefined;
+    const urls = newTabs.map((t) =>
+      checkNewUrl('windows.create', (t as { url?: unknown })?.url, policy, access),
+    );
     const moved = params.tabIds === undefined ? [] : intArray(params.tabIds, 'tabIds');
     if (urls.length + moved.length === 0)
       return fail('invalid', 'give tabs to open, tabIds to move, or both');
@@ -236,23 +247,25 @@ export const tabHandlers: { [M in TabMethod]: Handler<M> } = {
     const win = await browser.windows.create(moved.length ? { tabId: moved[0] } : { url: urls[0] });
     const windowId = win!.id!;
     if (moved.length > 1) await browser.tabs.move(moved.slice(1), { windowId, index: -1 });
-    const firstNew = moved.length ? 0 : 1;
-    for (let i = firstNew; i < urls.length; i++)
-      await browser.tabs.create({ windowId, url: urls[i], active: false });
-    const pinned = newTabs
-      .map((t, i) => ((t as { pinned?: unknown }).pinned === true ? i : -1))
-      .filter((i) => i >= 0);
-    if (pinned.length) {
-      const all = await browser.tabs.query({ windowId });
-      const created = all.sort((a, b) => a.index - b.index).slice(moved.length);
-      for (const i of pinned) {
-        const id = created[i]?.id;
-        if (id !== undefined) await browser.tabs.update(id, { pinned: true });
-      }
+    // By the id the browser gave each new tab, never "whatever else is in the window": the person can
+    // drag a tab of theirs in here while this runs, and it must not become the session's own.
+    const created: (number | undefined)[] = [];
+    const opened = (id: number | undefined): void => {
+      created.push(id);
+      if (ctx.own) claimTab(id, ctx.sessionId);
+    };
+    if (!moved.length) opened((win!.tabs?.[0] ?? (await browser.tabs.query({ windowId }))[0])?.id);
+    for (let i = created.length; i < urls.length; i++)
+      opened((await browser.tabs.create({ windowId, url: urls[i], active: false })).id);
+    for (const [i, t] of newTabs.entries()) {
+      const id = created[i];
+      if ((t as { pinned?: unknown }).pinned === true && id !== undefined)
+        await browser.tabs.update(id, { pinned: true });
     }
     const focused = await focusedWindowId();
-    const tabs = (await browser.tabs.query({ windowId }))
-      .map((t) => info(t as RawTab, policy, focused))
+    const all = await browser.tabs.query({ windowId });
+    const tabs = all
+      .map((t) => info(t as RawTab, policy, focused, created.includes(t.id) ? access : undefined))
       .filter((t): t is TabInfo => t !== null);
     return { windowId, tabs };
   },

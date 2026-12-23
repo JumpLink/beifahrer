@@ -475,12 +475,16 @@ export class Bridge extends EventEmitter implements BrowserAccess {
   #drop(conn: Live, code: number): void {
     this.#live.delete(conn.id);
     conn.chunks.clear();
-    this.#disconnected = {
-      by: code === CLOSE.personDisconnected ? 'person' : 'lost',
-      browser: label(conn),
-      at: new Date().toISOString(),
-    };
-    this.#goneName = conn.hello.browser.name;
+    // The person's no outlives another browser that merely went away after it.
+    const refused = this.#disconnected?.by === 'person' && code !== CLOSE.personDisconnected;
+    if (!refused) {
+      this.#disconnected = {
+        by: code === CLOSE.personDisconnected ? 'person' : 'lost',
+        browser: label(conn),
+        at: new Date().toISOString(),
+      };
+      this.#goneName = conn.hello.browser.name;
+    }
     this.#broadcastBrowsers();
     conn.pending.rejectAll(() => new BridgeError({ code: 'failed', message: goneMessage(conn, code) }));
     this.emit('disconnected', conn.id);
@@ -553,7 +557,8 @@ export function resolveBrowser<C extends BrowserConnection>(
         (gone ? goneSentence(gone) : '') +
         'The person needs the extension installed and ' +
         'paired (`beifahrer token`), the browser open, and this session not disconnected in the popup. ' +
-        'A session that just started is found within a few seconds.',
+        'A session that just started is found within a few seconds.' +
+        (gone?.by === 'person' ? '' : ' If the browser is not running, browser_start opens it.'),
     });
   }
   if (!browser) {

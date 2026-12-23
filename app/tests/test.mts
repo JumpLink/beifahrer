@@ -68,6 +68,8 @@ import mcpGate from './unit/mcp/gate.test.ts';
 import mcpTools from './unit/mcp/tools.test.ts';
 import mcpOutput from './unit/mcp/output.test.ts';
 import mcpSaveDir from './unit/mcp/save-dir.test.ts';
+import mcpBrowserStart from './unit/mcp/browser-start.test.ts';
+import ownTabs from './unit/core/own-tabs.test.ts';
 import mcpUploadDir from './unit/mcp/upload-dir.test.ts';
 import recipePersonQr from './unit/recipes/person-qr.test.ts';
 import recipeRunner from './unit/recipes/runner.test.ts';
@@ -125,6 +127,8 @@ run({
   historyRules,
   networkRules,
   httpAuth,
+  ownTabs,
+  mcpBrowserStart,
   sourcesRules,
   navigate,
   wait,
