@@ -3154,6 +3154,20 @@ async function readText(browser, client) {
     t.slice(0, 300),
   );
   check(browser, 'page_read never carries a password value', !/hunter2/.test(t), t.slice(0, 300));
+  // Neither by telling the value nor by confirming a guess at it. The state is no secret.
+  const pw = { tabId, role: 'textbox', name: 'Passwort', timeoutMs: 300 };
+  const told = await tool(client, 'page_expect', { ...pw, value: 'x' });
+  const guessed = await tool(client, 'page_expect', { ...pw, value: 'hunter2-secret' });
+  const states = await tool(client, 'page_expect', { ...pw, state: 'checked' });
+  check(
+    browser,
+    'page_expect never tells a password value or confirms a guess',
+    !told.error &&
+      /password/.test(told.text) &&
+      !/hunter2/.test(told.text + states.text) &&
+      /"pass":\s*false/.test(guessed.text),
+    `${told.text} | ${guessed.text} | ${states.text}`.replace(/\s+/g, ' ').slice(0, 400),
+  );
   check(
     browser,
     'page_read separates neighbouring blocks and components',
