@@ -1382,7 +1382,7 @@ const handlers: { [M in Method]: Handler<M> } = {
       // `read`. Routing it through the frame table is what keeps a `b2e12` from being resolved in the
       // top document, where the ref would silently point at a different element or at nothing.
       const route = await routeFor('page.expect', tabId, want.ref, policy, ctx);
-      const answered = (await page(
+      const { url: _url, ...answered } = (await page(
         tabId,
         ctx,
         // `route.ref`, the LOCAL ref, and not the one that came in: each document has its own
@@ -1391,7 +1391,7 @@ const handlers: { [M in Method]: Handler<M> } = {
         { beifahrer: 'expect', ...want, ref: route.ref },
         route.frame,
         route.index,
-      )) as unknown as Result<'page.expect'>;
+      )) as unknown as Result<'page.expect'> & { url?: string };
       // The page agent names no frame — it is a document and does not know it is one of several. The
       // answer says which document decided, so a `b2e12` that fails inside an embedded widget cannot
       // be read as a statement about the page around it.
@@ -1417,6 +1417,9 @@ const handlers: { [M in Method]: Handler<M> } = {
     const deadline = started + want.timeoutMs;
     const probe: PageRequest = { beifahrer: 'expect', ...want, timeoutMs: EXPECT_PROBE_MS };
     const attempts = async (): Promise<Answered[]> => {
+      // The top document is gated like any page, and on EVERY look: the tab may have moved to another
+      // site since the last one. The frames are gated by `framesAtLevel` below.
+      const { origin } = await gate('page.expect', (await getTab(tabId)).url, policy, ctx);
       // Injected before the parallel asks, for the same reason `readAcrossFrames` does it: a frame's
       // agent has to be THERE before anything is asked of it, and asking several frames while they
       // are still being injected races the injection rather than the page.
@@ -1429,7 +1432,16 @@ const handlers: { [M in Method]: Handler<M> } = {
           page(tabId, ctx, probe, row.frameId, row.index).catch(() => ({}) as Record<string, unknown>),
         ),
       ]);
-      return all.map((data, i) => ({ index: i === 0 ? 0 : (rows[i - 1]?.index ?? 0), data }));
+      // Injecting and finding the frames takes time, and so does a person's answer. Each document says
+      // where it is in the SAME message as its answer, so one that moved to another site meanwhile is
+      // caught: the page passes that site's gate or the call ends, a frame's answer is dropped.
+      const saidUrl = String(all[0]?.url ?? '');
+      if (originOf(saidUrl) !== origin) await gate('page.expect', saidUrl, policy, ctx);
+      return all.map(({ url, ...data }, i) => {
+        const row = i === 0 ? undefined : rows[i - 1];
+        const moved = row !== undefined && originOf(String(url ?? '')) !== originOf(row.url);
+        return { index: row?.index ?? 0, data: moved ? {} : data };
+      });
     };
     let answers = await attempts();
     // Is the condition an ABSENCE or a PRESENCE? It decides how the documents combine, and getting
