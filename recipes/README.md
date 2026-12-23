@@ -118,6 +118,7 @@ code field by role and name.
 |---|---|---|
 | `openproject/add-comment` | OpenProject (metas `app_base_path` + `app_title`), any domain | de: measured; en: OpenProject's `label_type_to_comment`, `label_submit_comment` |
 | `openproject/edit-description` | same | de: measured + `js-de.yml` `placeholders.description`, `inplace.button_save`; en: `js-en.yml` |
+| `youtube/read-transcript` | a `youtube.com/watch` page | de: measured on the live page; en: untested guess ("more", "Show transcript", "Search in transcript") |
 | `atruvia/login` | the logged-out page and the login page of an Atruvia / VR banking portal, any bank's domain (by path) | de: measured on the portal |
 | `aok/login` | the login pages and the client pages of Meine AOK (`login.meine.aok.de`, `meine.aok.de/client`), every AOK member | de: measured on the portal |
 
