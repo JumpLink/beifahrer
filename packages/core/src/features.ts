@@ -34,6 +34,7 @@ export const FEATURES = [
   'upload',
   'script',
   'open',
+  'ownTabs',
   'manageTabs',
   'sessions',
 ] as const;
@@ -112,6 +113,12 @@ export const FEATURE_INFO: Record<Feature, { label: string; detail: string }> = 
     label: 'Point the browser at a URL',
     detail: 'tab_open, page_navigate — opening a tab, following a link by URL, back/forward/reload',
   },
+  ownTabs: {
+    label: 'Use its own tabs freely',
+    detail:
+      'In a tab the agent opened itself it may visit any site, read, fill in and click without asking, ' +
+      'signed in as you. Sites you set a level for keep it, and your own tabs are not touched (ADR 0034)',
+  },
   manageTabs: {
     label: 'Manage tabs and windows',
     detail: 'tabs_move, tabs_pin, tabs_close, tabs_group, tabs_ungroup, window_create',
@@ -162,6 +169,8 @@ export const DEFAULT_FEATURES: Features = {
   // (ADR 0012).
   script: false,
   open: true,
+  // Off: it is a standing yes to every site the person set no level for, in their signed-in browser.
+  ownTabs: false,
   manageTabs: false,
   sessions: false,
 };
@@ -246,6 +255,17 @@ export function featureOf(method: string): Feature | null {
   return FEATURE_OF[method as Method];
 }
 
+/**
+ * What an agent may do to a tab it opened itself without the switch that covers the PERSON's tabs
+ * (ADR 0034). Closing only: an agent that opens tabs has to be able to clean up after itself.
+ */
+const OWN_TAB_METHODS: ReadonlySet<string> = new Set<Method>(['tabs.close']);
+
+/** The switch a call answers to; `own` when every tab it names is one the agent opened itself. */
+export function featureFor(method: string, own = false): Feature | null {
+  return own && OWN_TAB_METHODS.has(method) ? 'ownTabs' : featureOf(method);
+}
+
 export interface Gates {
   paused: boolean;
   features: Features;
@@ -257,9 +277,9 @@ export type Preflight =
   | { allow: false; code: 'feature_disabled'; feature: Feature | null };
 
 /** Steps 1 and 2 of the check order. The per-site level, grant and confirmation follow in the handler. */
-export function preflight(gates: Gates, method: string): Preflight {
+export function preflight(gates: Gates, method: string, own = false): Preflight {
   if (gates.paused !== false) return { allow: false, code: 'paused' };
-  const feature = featureOf(method);
+  const feature = featureFor(method, own);
   if (feature === null) return { allow: false, code: 'feature_disabled', feature: null };
   if (gates.features[feature] !== true) return { allow: false, code: 'feature_disabled', feature };
   const also = ALSO_NEEDS[method as Method];

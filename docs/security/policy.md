@@ -20,7 +20,8 @@ none can forget them.
 
 Features are the person's switches, parsed fail-closed; tab management, sessions
 and screenshots are off by default. A new URL the agent supplies still needs `read`;
-closing asks first. Sessions live in the extension's storage, never on the bridge
+closing asks first, except for tabs the agent opened itself under `ownTabs`
+([ADR 0034](../adr/0034-the-agents-own-tabs-and-starting-the-browser.md)). Sessions live in the extension's storage, never on the bridge
 ([ADR 0004](../adr/0004-sessions-live-in-the-browser.md)).
 
 ## Only the person resumes

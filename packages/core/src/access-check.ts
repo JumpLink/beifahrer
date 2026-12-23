@@ -18,7 +18,14 @@
  * is read from `decide`, which answers it in both branches.
  */
 
-import { type Feature, type Features, FEATURE_OF, preflight, preflightMessage } from './features.ts';
+import {
+  type Feature,
+  type Features,
+  FEATURE_OF,
+  featureFor,
+  preflight,
+  preflightMessage,
+} from './features.ts';
 import {
   REQUIRED_LEVEL,
   accessFor,
@@ -161,11 +168,12 @@ export function accessCheck(input: AccessCheckInput): AccessCheck | string {
   // Steps 1 and 2. `paused: false` is a FACT here, not a guess: `runMethod` runs `preflight` before
   // any handler and refuses EVERY method while paused, this one included, so a paused call never
   // reaches the function that would have had to report it. That refusal is the answer.
-  const pre = preflight({ paused: false, features }, method);
+  const own = ctx?.own === true;
+  const pre = preflight({ paused: false, features }, method, own);
   // The ONE feature, from the table `preflight` just read — so a refusal can be named without
   // reaching into a union whose `paused` branch has no feature at all, and without a second lookup
   // that could ever disagree with the gate.
-  const feature: Feature = FEATURE_OF[method];
+  const feature: Feature = featureFor(method, own) ?? FEATURE_OF[method];
   const checked = { ...common, feature, featureOn: features[feature] === true };
   if (!pre.allow) {
     return { ...checked, allowed: false, stage: 'feature', reason: preflightMessage(pre, method) };

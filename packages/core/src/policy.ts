@@ -77,6 +77,12 @@ export interface AccessContext {
    * extension (restricted-hosts.ts). Absent means no such list applies.
    */
   family?: BrowserFamily;
+  /**
+   * The page is in a tab this agent session opened itself, and the person switched "Let the agent
+   * use its own tabs freely" on (ADR 0034). The extension sets it from its own record of who opened
+   * which tab, never from anything the agent says.
+   */
+  own?: boolean;
 }
 
 export interface Policy {
@@ -108,7 +114,7 @@ export function originOf(url: string | undefined | null): string | null {
 }
 
 /** Where an origin's level came from, which decides whether its writes are confirmed. */
-export type AccessSource = 'none' | 'rule' | 'blocked' | 'restricted' | 'wildcard' | 'grant';
+export type AccessSource = 'none' | 'rule' | 'blocked' | 'restricted' | 'own' | 'wildcard' | 'grant';
 
 export interface Access {
   origin: string | null;
@@ -129,8 +135,9 @@ export function grantLive(grant: Grant, ctx: AccessContext): boolean {
  *   1. no http(s) origin            → none
  *   2. an explicit `none` rule       → none, whatever is granted (the person blocked this site)
  *   3. an explicit rule              → its level; the "all sites" grant does NOT override it
- *   4. otherwise a live `*` grant    → its level
- *   5. a live grant for this origin → raises the level from 3 or 4 (an answered prompt)
+ *   4. otherwise the agent's own tab → write (ADR 0034)
+ *   5. otherwise a live `*` grant    → its level
+ *   6. a live grant for this origin → raises the level from 3 or 5 (an answered prompt)
  *
  * Without `ctx` no grant applies: a caller that does not say when it asks gets the policy only.
  */
@@ -147,6 +154,9 @@ export function accessFor(policy: Policy, url: string | undefined | null, ctx?: 
   let level: Level = rule?.level ?? 'none';
   let source: AccessSource = rule ? 'rule' : 'none';
   if (!ctx) return { origin, level, source };
+  // Only where the person said nothing about the site: a site they set to Read stays at Read in the
+  // agent's own tab too, because the tab is the agent's and the account behind the site is not.
+  if (!rule && ctx.own === true) return { origin, level: 'write', source: 'own' };
   const live = (policy.grants ?? []).filter((g) => grantLive(g, ctx));
   if (!rule) {
     for (const g of live) {
@@ -362,6 +372,9 @@ function quietFor(
   field: 'confirmWrites' | 'confirmScripts',
 ): boolean {
   if (access.source === 'rule') return policy.origins[access.origin!]?.[field] === false;
+  // The switch behind an own tab says "without asking" for writes and scripts alike, and its warning
+  // names both (ADR 0034). `ALWAYS_ASK` methods never get here.
+  if (access.source === 'own') return true;
   if (access.source !== 'wildcard' || !ctx) return false;
   // The grant THIS session writes under, not the longest-running one anywhere: a wildcard bound
   // to another session speaks for nobody else, not even to say "no asking".
@@ -557,6 +570,9 @@ export interface HeldHosts {
  * permission for "all sites" can outlive the grant a little longer than the popup's timer
  * suggests, until the last site that needs it stops needing it (a policy change re-checks this,
  * grants.ts).
+ *
+ * `keepWildcard` is the person's "own tabs" switch (ADR 0034): the agent may open any site there, so
+ * the "all sites" patterns are needed for as long as it is on, grant or no grant.
  */
 export function hostsToRelease(
   held: HeldHosts,
@@ -564,6 +580,7 @@ export function hostsToRelease(
   grants: readonly Grant[],
   now: number,
   patternOf: (origin: string) => string,
+  keepWildcard = false,
 ): HeldHosts {
   const live = pruneGrants(grants, now);
   const needed = new Set<string>();
@@ -571,7 +588,7 @@ export function hostsToRelease(
     if (rule.level !== 'none') needed.add(patternOf(origin));
   for (const g of live) if (g.scope !== '*') needed.add(patternOf(g.scope));
   return {
-    wildcard: held.wildcard && wildcardGrant(live, now) === null && needed.size === 0,
+    wildcard: held.wildcard && !keepWildcard && wildcardGrant(live, now) === null && needed.size === 0,
     origins: held.origins.filter((o) => !needed.has(patternOf(o))),
   };
 }

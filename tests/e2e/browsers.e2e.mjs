@@ -39,6 +39,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
   rmSync,
   symlinkSync,
@@ -56,7 +57,7 @@ import { WebSocketServer } from 'ws';
 // properties, which the index would pull in. config-dir.ts has no imports of its own.
 import { configDir } from '../../packages/local/src/config-dir.ts';
 import { chromiumBinary, firefoxBinary, localBin } from '../../extension/scripts/platform.ts';
-import { chromiumPages, chromiumRestricted, firefoxPages } from './ui-pages.mjs';
+import { chromiumOwnTabs, chromiumPages, chromiumRestricted, firefoxPages } from './ui-pages.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 /** Every port of a run is derived from this, so a parallel run can pick another base. */
@@ -1296,6 +1297,184 @@ async function confirmScenario(browser) {
     );
   } finally {
     await a.client.close().catch(() => undefined);
+    await stopBrowser(proc, browser === 'firefox');
+    rmSync(profile, { recursive: true, force: true });
+  }
+}
+/**
+ * ADR 0034: `browser_start` for real, with no browser running. PATH leads to a `chromium` that is the
+ * e2e's headless one, HOME to a profile that lists the extension. The browser has to connect, get no
+ * argument from Beifahrer, and still run when the agent session that started it is gone.
+ * Linux only: elsewhere a browser is found by its install location, which a test cannot stand in for.
+ */
+async function browserStartScenario() {
+  const name = 'chromium start';
+  const profile = mkdtempSync(join(tmpdir(), 'beifahrer-e2e-start-'));
+  const tokenFile = join(profile, 'token');
+  writeFileSync(tokenFile, `${TOKEN}\n`, { mode: 0o600 });
+  const seen = join(profile, 'seen');
+  const bin = join(profile, 'bin');
+  const known = join(profile, '.config/chromium/Default');
+  for (const dir of [bin, known]) mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(known, 'Preferences'),
+    JSON.stringify({ extensions: { settings: { e2e: { manifest: { name: 'Beifahrer' } } } } }),
+  );
+  const ext = join(ROOT, 'extension/.output-e2e/chrome-mv3');
+  writeFileSync(
+    join(bin, 'chromium'),
+    `#!/bin/sh\necho "$$ $#" > '${seen}'\nexec '${chromiumBinary()}' --headless=new --no-first-run ` +
+      `--user-data-dir='${join(profile, 'data')}' --load-extension='${ext}' --disable-extensions-except='${ext}'\n`,
+    { mode: 0o755 },
+  );
+  const a = await startMcp(tokenFile, 'chromium-start.log', {
+    HOME: profile,
+    PATH: `${bin}:${process.env.PATH}`,
+    WAYLAND_DISPLAY: 'beifahrer-e2e',
+  });
+  let pid = 0;
+  try {
+    const res = await tool(a.client, 'browser_start', { browser: 'chromium' });
+    const said = res.error ? {} : JSON.parse(res.text);
+    const [started, args] = existsSync(seen)
+      ? readFileSync(seen, 'utf8').trim().split(' ').map(Number)
+      : [0, -1];
+    pid = started;
+    check(
+      name,
+      'browser_start opens a browser that was not running, and it connects',
+      said.started === true && said.connected === true && args === 0,
+      `${res.text.slice(0, 300)} args=${args}`,
+    );
+    const tabs = await quickly(a.client, 'tabs_list');
+    check(name, 'the tools work in it at once', !tabs.error, tabs.text.slice(0, 160));
+    await a.client.close();
+    await sleep(1_000);
+    check(name, 'it keeps running when the agent session ends', pid > 0 && alive(pid), `pid ${pid}`);
+  } finally {
+    await a.client.close().catch(() => undefined);
+    if (pid > 0 && alive(pid)) process.kill(pid, 'SIGTERM');
+    for (let i = 0; i < 50 && pid > 0 && alive(pid); i++) await sleep(100);
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+}
+
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * ADR 0034: the agent's own tabs. No site has a level, so every answer here comes from who opened the
+ * tab: the session that did reads and writes without a window, another session gets nothing, a blocked
+ * site stays blocked, and the agent closes what it opened.
+ */
+async function ownTabsScenario(browser) {
+  const name = `${browser} own tabs`;
+  const profile = mkdtempSync(join(tmpdir(), `beifahrer-e2e-own-${browser}-`));
+  const tokenFile = join(profile, 'token');
+  writeFileSync(tokenFile, `${TOKEN}\n`, { mode: 0o600 });
+  const a = await startMcp(tokenFile, `${browser}-own-a.log`, { BEIFAHRER_SESSION_LABEL: 'e2e own a' });
+  const b = await startMcp(tokenFile, `${browser}-own-b.log`, { BEIFAHRER_SESSION_LABEL: 'e2e own b' });
+  const proc = await launch(browser, profile);
+  const tabsOf = async (client) => JSON.parse((await tool(client, 'tabs_list')).text).tabs ?? [];
+  try {
+    await until(a.client, (s) => s.browsers?.length === 1, 60);
+    await until(b.client, (s) => s.browsers?.length === 1, 60);
+
+    const started = await quickly(a.client, 'browser_start', {});
+    check(
+      name,
+      'browser_start starts nothing when a browser is connected',
+      !started.error && JSON.parse(started.text).started === false,
+      started.text.slice(0, 200),
+    );
+
+    const before = await tabsOf(a.client);
+    const opened = await quickly(a.client, 'tab_open', { url: `${FORBIDDEN}/fixture`, newWindow: true });
+    const tab = opened.error ? null : JSON.parse(opened.text).tab;
+    check(
+      name,
+      'a site without a level opens in a window of its own, marked own and at write',
+      tab?.own === true && tab.level === 'write' && !before.some((t) => t.windowId === tab.windowId),
+      opened.text.slice(0, 300),
+    );
+    if (!tab) return;
+    const { tabId } = tab;
+    await tool(a.client, 'page_wait', { tabId, for: 'load' });
+    const outline = await tool(a.client, 'page_outline', { tabId });
+    const note = /\[(e\d+)\] [a-z]+ "Gate note/.exec(outline.text)?.[1];
+    const filled = await quickly(a.client, 'page_fill', { tabId, ref: note, text: 'open' });
+    const after = await tool(a.client, 'page_read', { tabId });
+    check(
+      name,
+      'a write there needs no answer, and the page changed',
+      !filled.error && after.text.includes('gate:enabled'),
+      `${filled.text.slice(0, 200)} | ${after.text.slice(-200)}`,
+    );
+
+    const other = await quickly(b.client, 'page_read', { tabId });
+    const seen = (await tabsOf(b.client)).find((t) => t.tabId === tabId);
+    check(
+      name,
+      'another session gets nothing in it, and sees the host only',
+      other.error && other.text.startsWith('forbidden:') && !!seen && !seen.own && seen.url === undefined,
+      `${other.text.slice(0, 160)} | ${JSON.stringify(seen)}`,
+    );
+
+    const personal = before.find((t) => t.host !== null) ?? before[0];
+    const closeTheirs = await quickly(a.client, 'tabs_close', { tabIds: [personal.tabId, tabId] });
+    check(
+      name,
+      "closing one of the person's tabs along with an own one is refused",
+      closeTheirs.error && closeTheirs.text.startsWith('feature_disabled:'),
+      closeTheirs.text.slice(0, 200),
+    );
+
+    const blocked = await quickly(a.client, 'page_navigate', { tabId, url: `${BLOCKED}/fixture` });
+    check(
+      name,
+      'a site the person blocked stays blocked in an own tab',
+      blocked.error && blocked.text.startsWith('forbidden:'),
+      blocked.text.slice(0, 200),
+    );
+
+    const moved = await tool(a.client, 'page_navigate', { tabId, url: `${ALLOWED}/link` });
+    const links = await tool(a.client, 'page_outline', { tabId });
+    const next = /\[(e\d+)\] link "Next tab/.exec(links.text)?.[1];
+    await tool(a.client, 'page_click', { tabId, ref: next });
+    await sleep(500);
+    const child = (await tabsOf(a.client)).find((t) => t.own && t.tabId !== tabId);
+    check(
+      name,
+      'the own tab moves to another site, and the tab its link opens is own too',
+      !moved.error && !!child && String(child.url).endsWith('/readtext'),
+      `${moved.text.slice(0, 160)} | ${JSON.stringify(child)}`,
+    );
+
+    const ids = [tabId, ...(child ? [child.tabId] : [])];
+    const closed = await quickly(a.client, 'tabs_close', { tabIds: ids });
+    const left = await tabsOf(a.client);
+    check(
+      name,
+      'the agent closes its own tabs without the tab switch and without a window',
+      !closed.error && !left.some((t) => ids.includes(t.tabId)),
+      closed.text.slice(0, 200),
+    );
+
+    if (browser === 'chromium') {
+      const last = await quickly(a.client, 'tab_open', { url: `${ALLOWED}/link`, newWindow: true });
+      await tool(a.client, 'page_wait', { tabId: JSON.parse(last.text).tab.tabId, for: 'load' });
+      const { windowId } = JSON.parse(last.text).tab;
+      await chromiumOwnTabs(check, DEVTOOLS_PORT, process.env.BEIFAHRER_E2E_SCREENSHOTS, windowId);
+    }
+  } finally {
+    await a.client.close().catch(() => undefined);
+    await b.client.close().catch(() => undefined);
     await stopBrowser(proc, browser === 'firefox');
     rmSync(profile, { recursive: true, force: true });
   }
@@ -3950,13 +4129,21 @@ async function pausedChecks(browser, client) {
     ['sessions_restore_closed', { sessionId: 'x' }],
   ];
   const { tools } = await client.listTools();
-  // browsers_list and recipes_list answer from the bridge; they never reach the browser.
-  const browserTools = tools.map((t) => t.name).filter((n) => n !== 'browsers_list' && n !== 'recipes_list');
+  // These answer from the bridge; they never reach the browser.
+  const fromBridge = ['browsers_list', 'recipes_list', 'browser_start'];
+  const browserTools = tools.map((t) => t.name).filter((n) => !fromBridge.includes(n));
   check(
     browser,
     'the paused check covers every browser tool',
     browserTools.every((n) => calls.some(([c]) => c === n)),
     browserTools.filter((n) => !calls.some(([c]) => c === n)).join(', '),
+  );
+  const start = await tool(client, 'browser_start', {});
+  check(
+    browser,
+    'browser_start opens nothing while the connected browser is paused',
+    !start.error && JSON.parse(start.text).started === false,
+    start.text,
   );
   const notPaused = [];
   for (const [name, args] of calls) {
@@ -4478,7 +4665,7 @@ async function restrictedScenario(browser) {
 
 const which = process.argv[2] ?? 'all';
 const browsers = which === 'all' ? ['chromium', 'firefox'] : [which];
-/** BEIFAHRER_E2E_ONLY=reconnect, =saves, =upload or =sources runs just that scenario (one build, no fixture scenarios). */
+/** BEIFAHRER_E2E_ONLY=reconnect, =saves, =upload, =httpauth, =own or =sources runs just that scenario (one build, no fixture scenarios). */
 const ONLY = process.env.BEIFAHRER_E2E_ONLY;
 
 const FRAME_FIXTURE = `<!doctype html><html><head><title>Frame document</title></head><body>
@@ -4698,6 +4885,7 @@ const READ_FIXTURE = `<!doctype html><html><head><title>Read text</title>
 const FILE_HITS = { count: 0 };
 const LINK_FIXTURE = `<!doctype html><html><head><title>Link</title></head><body>
 <a id="file" href="/file.bin">Get file</a>
+<a id="blank" href="/readtext" target="_blank">Next tab</a>
 </body></html>`;
 const page = (req) =>
   req.url?.startsWith('/sources')
@@ -4887,6 +5075,14 @@ const BUILDS = {
     features: { httpAuth: true },
     e2eApiPermissions: ['webRequest', 'webRequestAuthProvider', 'webRequestBlocking'],
   },
+  // ADR 0034: the agent's own tabs. The switch on and the browser's access given; no site has a level
+  // but the blocked one, so whatever works here works because the agent opened the tab.
+  own: {
+    ...seed,
+    policy: { origins: { [BLOCKED]: { level: 'none' } } },
+    features: { ownTabs: true },
+    e2eHostOrigins: [ALLOWED, FORBIDDEN],
+  },
   // ADR 0019: capture takes a blob the page saves out of sight. The switch on, and the browser's
   // `downloads` grant in the manifest because a test cannot click the options page's prompt.
   saves: {
@@ -4899,7 +5095,7 @@ for (const [gate, build] of Object.entries(BUILDS)) {
   if (
     ONLY &&
     gate !==
-      (['saves', 'upload', 'restricted', 'httpauth'].includes(ONLY)
+      (['saves', 'upload', 'restricted', 'httpauth', 'own'].includes(ONLY)
         ? ONLY
         : ONLY === 'sources'
           ? 'on'
@@ -4923,17 +5119,21 @@ for (const [gate, build] of Object.entries(BUILDS)) {
       gate === 'confirm' ||
       gate === 'saves' ||
       gate === 'upload' ||
-      gate === 'httpauth'
+      gate === 'httpauth' ||
+      gate === 'own'
     ) {
       console.log(
-        `\n${b} (${{ access: 'temporary access', confirm: 'confirmation', saves: 'hidden downloads', upload: 'file upload', httpauth: 'browser sign-in dialog' }[gate]})`,
+        `\n${b} (${{ access: 'temporary access', confirm: 'confirmation', saves: 'hidden downloads', upload: 'file upload', httpauth: 'browser sign-in dialog', own: 'own tabs' }[gate]})`,
       );
       try {
         if (gate === 'access') await accessScenario(b);
         else if (gate === 'saves') await savesScenario(b);
         else if (gate === 'upload') await uploadScenario(b);
         else if (gate === 'httpauth') await httpAuthScenario(b);
-        else await confirmScenario(b);
+        else if (gate === 'own') {
+          await ownTabsScenario(b);
+          if (b === 'chromium' && process.platform === 'linux') await browserStartScenario();
+        } else await confirmScenario(b);
       } catch (err) {
         check(b, `${gate} scenario ran`, false, err.stack ?? String(err));
       }

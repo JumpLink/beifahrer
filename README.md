@@ -193,11 +193,38 @@ all (options page):
 | Read a login QR code for you | a recipe step decodes the QR code a login page shows and hands its content to you through the messenger, so you can scan it with your own app. Only recipes call it, nothing is logged or kept, no tool exists for it ([ADR 0022](docs/adr/0022-login-qr-code-for-the-person.md)) | **off** |
 | Run scripts | `page_evaluate` — the agent runs its own code in the page (Firefox only; Chromium's content-script policy forbids it), still only at *Read + edit*, and you see every script before it runs | **off** |
 | Point the browser at a URL | `tab_open`, `page_navigate` — only sites at *Read* or higher | on |
+| Use its own tabs freely | in a tab the agent opened itself: any site you set no level for, read, fill in and click **without asking**, signed in as you (below) ([ADR 0034](docs/adr/0034-the-agents-own-tabs-and-starting-the-browser.md)) | **off** |
 | Manage tabs and windows | `tabs_move`, `tabs_pin`, `tabs_close`, `tabs_group`, `tabs_ungroup`, `window_create` | **off** |
 | Saved sessions | `sessions_*` | **off** |
 
 A tool whose feature is off answers `feature_disabled` and names the feature. Why and how:
 [ADR 0005](docs/adr/0005-the-person-sees-and-stops-the-agent.md).
+
+## The agent's own tabs
+
+For research an agent needs sites nobody can list beforehand. Switch on **Use its own tabs freely**
+in the options, and the agent may visit any site in the tabs **it opens itself**, and read, fill in
+and click there without asking you. Your own tabs keep the levels you gave them.
+
+- **A level you set wins.** A site at *Nothing* stays closed to the agent in its own tabs too, one at
+  *Read* stays readable only, and one at *Read + edit* asks as before.
+- **The other switches still count.** Scripts need *Run scripts*, screenshots need *Screenshots*.
+  Password fields stay out of reach, and *Pause* stops everything.
+- **You can take a tab over.** The popup says when the agent opened the tab in front of you, and
+  *Take over* makes it an ordinary tab. The same happens when the agent's session ends.
+- **It cleans up after itself.** The agent may close its own tabs without *Manage tabs and windows*.
+
+**These tabs are signed in as you**, because it is your browser. A page can try to talk an agent into
+something, and here no window asks you first. Set sites that matter, such as your bank or your mail,
+to *Nothing*. Your browser asks for access to all sites when you switch this on, and Beifahrer gives
+it back when you switch it off.
+
+`tab_open` with `newWindow: true` opens the page in a window of its own, beside the one you use.
+
+**When the browser is closed**, `browser_start` opens it and waits until it is connected (up to 45
+seconds). It needs `--allow-write`, opens the browser with no page of the agent's choosing, and does
+nothing when you disconnected the session yourself. The Flatpak cannot start other programs, so there
+it asks you to open the browser.
 
 ## Tabs, windows and saved sessions
 
@@ -494,7 +521,8 @@ checkout the command is `gjsify`:
 
 **A session that just started.** The extension finds a new session within a few seconds, so the
 first call waits up to 15 s for the first browser (`--wait <seconds>` or `BEIFAHRER_BROWSER_WAIT`).
-After a browser has left, a call fails at once: a person's disconnect is never retried.
+After a browser has left, a call fails at once: a person's disconnect is never retried. With no
+browser running, `browser_start` opens one.
 
 **Files on disk instead of base64.** `page_capture` and `recipe_run` return a captured document as
 base64, which costs an agent that only wants to hand the file on (to a Paperless upload, say) its

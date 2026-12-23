@@ -89,6 +89,7 @@ export function registerTabTools(server: McpServer, call: Call): void {
       description:
         'Close the given tabs, or every tab of one window (windowId). The person confirms in a browser window that lists the tabs, unless they switched that off — this may take up to two minutes. ' +
         'Save a session first when the person may want them back. ' +
+        'Tabs marked `own` in tabs_list are yours: they close without the feature and without asking. ' +
         MANAGE_NOTE,
       inputSchema: {
         tabIds: tabIds.optional(),

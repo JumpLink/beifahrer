@@ -50,6 +50,7 @@ export function toTabInfo(
   if (typeof tab.index === 'number') info.index = tab.index;
   if (typeof tab.pinned === 'boolean') info.pinned = tab.pinned;
   if (typeof tab.groupId === 'number' && tab.groupId >= 0) info.groupId = tab.groupId;
+  if (ctx?.own === true) info.own = true;
   if (level !== 'none') {
     info.url = tab.url;
     info.title = tab.title ?? '';

@@ -149,6 +149,8 @@ export interface TabInfo {
   pinned?: boolean;
   /** Tab group, where the browser has them; absent when the tab is in none. */
   groupId?: number;
+  /** This session opened the tab itself and may use it freely (ADR 0034). Absent otherwise. */
+  own?: true;
 }
 
 /** One element `page.find` / `page.wait` found: a ref for fill/click and the outline line for it. */
@@ -498,7 +500,11 @@ export interface MethodMap {
     };
     result: { url: string; world: ScriptWorld; value: unknown; truncated: boolean };
   };
-  'tabs.open': { params: { url: string; active?: boolean }; result: { tab: TabInfo } };
+  /** `newWindow`: in a window of its own instead of the person's current one. */
+  'tabs.open': {
+    params: { url: string; active?: boolean; newWindow?: boolean };
+    result: { tab: TabInfo };
+  };
   'tabs.move': {
     /** `index` -1 = end of the window. Several tabs keep their given order from `index` on. */
     params: { tabIds: number[]; index: number; windowId?: number };

@@ -51,6 +51,7 @@ import { rememberDesktop } from './accent.ts';
 import { browserInfo, manifestVersion } from './browser-info.ts';
 import { endSession, liveSessions, loadGrants, onGrantsChange } from './grants.ts';
 import { MethodError, capabilities, runMethod, unsupportedReasons } from './handlers.ts';
+import { releaseSession } from './own-tabs.ts';
 import { loadSettings } from './settings.ts';
 
 export type Status =
@@ -83,6 +84,7 @@ function endSessionOn(port: number): void {
   if (!id) return;
   sessionIds.delete(port);
   forgetDenials(id);
+  releaseSession(id);
   void endSession(id);
 }
 let token = '';

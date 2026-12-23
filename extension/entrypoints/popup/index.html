@@ -41,6 +41,21 @@
           <adw-action-row id="site-restricted" class="warning" hidden data-i18n-title="site_restricted">
             <gtk-image slot="prefix" icon-name="dialog-information-symbolic"></gtk-image>
           </adw-action-row>
+          <adw-action-row
+            id="own-tab"
+            class="accent"
+            hidden
+            data-i18n-title="own_tab_title"
+            data-i18n-subtitle="own_tab_detail"
+          >
+            <gtk-image slot="prefix" icon-name="web-browser-symbolic"></gtk-image>
+            <gtk-button
+              id="own-tab-release"
+              slot="suffix"
+              flat
+              data-i18n-label="own_tab_release"
+            ></gtk-button>
+          </adw-action-row>
           <adw-toggle-group id="levels" data-i18n-aria-label="level_group_label">
             <adw-toggle
               name="none"

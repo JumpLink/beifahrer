@@ -26,6 +26,7 @@ const READ = [
   'recipes_for_tab',
 ];
 const WRITE = [
+  'browser_start',
   'page_navigate',
   'page_fill',
   'page_enter_code',

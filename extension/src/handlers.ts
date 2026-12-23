@@ -91,6 +91,7 @@ import { savesAvailable, watchSaves, type Save } from './saves.ts';
 import { askPage, inject, installChooserHookInPage } from './inject.ts';
 import { decodeQr, type QrCandidate } from './qr.ts';
 import { loadSettings, originPattern, saveSettings } from './settings.ts';
+import { adoptOpenedTabs, claimTab, isOwnCall, ownsTab } from './own-tabs.ts';
 import type { PageRequest } from './page-messages.ts';
 import { groupApi, sessionsApi } from './sessions-store.ts';
 import { tabHandlers } from './tab-handlers.ts';
@@ -197,13 +198,22 @@ export interface CallContext {
   once?: Map<string, Level>;
   /** The browser family, read once per call, so pages the browser closes to extensions are known. */
   family?: BrowserFamily;
+  /** The person's `ownTabs` switch is on (ADR 0034), read once per call with the other settings. */
+  ownTabs?: boolean;
+  /** …and what this call is about is a tab the session opened itself (own-tabs.ts). */
+  own?: boolean;
 }
 
-const accessOf = (ctx: CallContext): AccessContext => ({
+export const accessOf = (ctx: CallContext, own = ctx.own === true): AccessContext => ({
   now: Date.now(),
   ...(ctx.sessionId ? { session: ctx.sessionId } : {}),
   ...(ctx.family ? { family: ctx.family } : {}),
+  ...(own ? { own } : {}),
 });
+
+/** The same for ONE tab of a list, where each tab has its own answer. */
+const accessToTab = (ctx: CallContext, tabId: number | undefined): AccessContext =>
+  accessOf(ctx, ctx.ownTabs === true && ownsTab(tabId, ctx.sessionId));
 
 function refuse(
   method: Method,
@@ -764,8 +774,13 @@ async function acted(
 ): Promise<Record<string, unknown>> {
   const scope = scopeOf(tabId, policy, ctx);
   const before = (await lookAt(scope, frame, ref)).probe;
-  const data = await run();
-  return { ...data, ...(await judge(scope, frame, before, ref)) };
+  const stopAdopting = ctx.own && ctx.sessionId ? adoptOpenedTabs(tabId, ctx.sessionId) : undefined;
+  try {
+    const data = await run();
+    return { ...data, ...(await judge(scope, frame, before, ref)) };
+  } finally {
+    stopAdopting?.();
+  }
 }
 
 /**
@@ -861,6 +876,17 @@ async function committedUrl(opened: { id?: number; url?: string }, asked: string
   }
 }
 
+/** A new tab, in the person's current window or in a window of its own. */
+async function openTab(url: string, active: boolean, newWindow: boolean) {
+  if (!newWindow) return browser.tabs.create({ url, active });
+  // Firefox for Android has tabs and no windows.
+  if (typeof browser.windows?.create !== 'function')
+    return fail('unsupported', 'this browser cannot open a window of its own; open a tab instead');
+  const win = await browser.windows.create({ url, focused: active });
+  const tab = win?.tabs?.[0] ?? (await browser.tabs.query({ windowId: win!.id! }))[0];
+  return tab ?? fail('failed', 'the browser opened a window without a tab');
+}
+
 type Handler<M extends Method> = (params: Params<M>, policy: Policy, ctx: CallContext) => Promise<Result<M>>;
 
 /**
@@ -944,7 +970,7 @@ const handlers: { [M in Method]: Handler<M> } = {
     return {
       tabs: tabs
         // Chromium: a tab still loading has an empty `url` and its target in `pendingUrl`.
-        .map((t) => toTabInfo({ ...t, url: t.url || t.pendingUrl }, policy, focused, accessOf(ctx)))
+        .map((t) => toTabInfo({ ...t, url: t.url || t.pendingUrl }, policy, focused, accessToTab(ctx, t.id)))
         .filter((t): t is TabInfo => t !== null),
     };
   },
@@ -954,7 +980,7 @@ const handlers: { [M in Method]: Handler<M> } = {
     const query =
       focused !== null ? { active: true, windowId: focused } : { active: true, currentWindow: true };
     const [tab] = await browser.tabs.query(query);
-    return { tab: tab ? toTabInfo(tab, policy, focused, accessOf(ctx)) : null };
+    return { tab: tab ? toTabInfo(tab, policy, focused, accessToTab(ctx, tab.id)) : null };
   },
 
   /**
@@ -1967,12 +1993,16 @@ const handlers: { [M in Method]: Handler<M> } = {
         'forbidden',
         `opening ${decision.origin ?? params.url} needs level "read" on that site; it is "${decision.have}". ` +
           (decision.askable
-            ? 'Ask the person to allow the site first.'
+            ? 'Ask the person to allow the site first' +
+              (ctx.ownTabs
+                ? '.'
+                : ', or to switch on "Use its own tabs freely" in the Beifahrer options if you are to visit sites on your own.')
             : 'The person blocked it or it is not a web page.'),
         { origin: decision.origin, have: decision.have, need: decision.need },
       );
     }
-    const opened = await browser.tabs.create({ url: params.url, active: params.active !== false });
+    const opened = await openTab(params.url, params.active !== false, params.newWindow === true);
+    if (ctx.own) claimTab(opened.id, ctx.sessionId);
     const info = toTabInfo(
       { ...opened, url: await committedUrl(opened, params.url) },
       policy,
@@ -2018,7 +2048,9 @@ export async function runMethod(method: Method, params: unknown, ctx: CallContex
     if (__AMO_LISTED__ && method === 'page.evaluate') return fail('unsupported', NO_CODE_AMO);
     const { policy, paused, features } = await loadSettings();
     // Pause, then the feature switch: before any handler, so none can forget them (features.ts).
-    const pre = preflight({ paused, features }, method);
+    ctx.ownTabs = features.ownTabs === true;
+    ctx.own = ctx.ownTabs && (await isOwnCall(method, params, ctx.sessionId));
+    const pre = preflight({ paused, features }, method, ctx.own);
     if (!pre.allow) {
       return fail(
         pre.code,

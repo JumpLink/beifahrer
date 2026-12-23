@@ -999,5 +999,23 @@
         "content": "$1"
       }
     }
+  },
+  "feature_ownTabs_label": {
+    "message": "Use its own tabs freely"
+  },
+  "own_tabs_warning": {
+    "message": "In tabs it opens itself, the agent can visit any site, read everything, fill in, click and run scripts, signed in as you and without asking. Sites you set a level for keep it."
+  },
+  "own_tabs_missing": {
+    "message": "Own tabs lack browser access"
+  },
+  "own_tab_title": {
+    "message": "The agent opened this tab"
+  },
+  "own_tab_detail": {
+    "message": "It may use it without asking, except on sites you set a level for"
+  },
+  "own_tab_release": {
+    "message": "Take over"
   }
 }

@@ -18,6 +18,7 @@ export const FEATURE_ICON: Record<Feature, string> = {
   upload: 'document-send-symbolic',
   script: 'utilities-terminal-symbolic',
   open: 'tab-new-symbolic',
+  ownTabs: 'web-browser-symbolic',
   manageTabs: 'view-grid-symbolic',
   sessions: 'document-save-symbolic',
 };

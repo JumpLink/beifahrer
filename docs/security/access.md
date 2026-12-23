@@ -22,6 +22,22 @@ session asking, [ADR 0013](../adr/0013-all-sites-without-asking.md)) —
 Session-bound grants name the extension's own id for the connection, never the
 bridge's.
 
+## The agent's own tabs
+
+With the off-by-default switch `ownTabs` on, a tab the agent session opened itself is at
+`write` on every site the person set no level for, with no confirmation for writes or
+scripts. An explicit rule beats it in both directions: `none` blocks, `read` stays read,
+`write` asks as its own settings say. The pause, the restricted hosts, the other feature
+switches, `ALWAYS_ASK` and the password ban hold there too.
+
+Ownership is the extension's own record (`extension/src/own-tabs.ts`), keyed by its id for
+the connection and kept in memory: a lost record narrows access. It ends with the
+session, the tab, the switch, or *Take over* in the popup. A call that names several tabs
+is own only when all of them are.
+
+The tab is signed in as the person, which the warning in front of the switch says
+([ADR 0034](../adr/0034-the-agents-own-tabs-and-starting-the-browser.md)).
+
 ## Asking on demand fails closed
 
 Below the level, `gate` may open the confirm window (`access-prompt.ts`): not when

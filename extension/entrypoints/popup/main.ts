@@ -13,6 +13,7 @@ import type { Status } from '../../src/bridge-client.ts';
 import { GRANTS_MESSAGE, type WideDuration, type WideView } from '../../src/grants-messages.ts';
 import { browserInfo } from '../../src/browser-info.ts';
 import { t, uiLanguage, type MessageKey } from '../../src/i18n.ts';
+import { OWN_TAB_MESSAGE } from '../../src/own-tabs.ts';
 import { WILDCARD_PATTERNS, loadSettings, originPattern, saveSettings } from '../../src/settings.ts';
 import { reportPageScheme } from '../../src/scheme.ts';
 import { openOptions as openOptionsPage } from '../../src/ui/open-options.ts';
@@ -81,6 +82,14 @@ let state: UiState = 'unpaired';
 // extension gets no level to pick, because nobody can honour it (restricted-hosts.ts).
 let tabUrl: string | undefined;
 let family: BrowserFamily | undefined;
+
+/** The agent opened this tab itself and may use it freely (ADR 0034); "Take over" ends that. */
+async function renderOwnTab(tabId: number | undefined): Promise<void> {
+  const own = (await browser.runtime
+    .sendMessage({ type: OWN_TAB_MESSAGE, op: 'get', tabId })
+    .catch(() => false)) as boolean;
+  $('own-tab').hidden = own !== true;
+}
 
 function renderState(status: Status | undefined, paused: boolean, activity: ActivitySnapshot): void {
   state = stateOf(status?.state, paused, activity);
@@ -237,7 +246,11 @@ async function main(): Promise<void> {
     });
     $('activity-empty').hidden = count !== 0;
   };
-  await Promise.all([refresh(), renderSite()]);
+  await Promise.all([refresh(), renderSite(), renderOwnTab(tab?.id)]);
+  $('own-tab-release').addEventListener('click', async () => {
+    await browser.runtime.sendMessage({ type: OWN_TAB_MESSAGE, op: 'release', tabId: tab?.id });
+    await renderOwnTab(tab?.id);
+  });
   // While the popup is open: follow the agent live, and a pause set from the page or shortcut.
   setInterval(() => void refresh().catch(() => undefined), 1000);
   browser.storage.onChanged.addListener((_changes, area) => {

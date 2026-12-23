@@ -164,8 +164,8 @@ async function settleNow(): Promise<void> {
   const now = Date.now();
   const grants = await loadGrants(now);
   await storeGrants(grants);
-  const [{ policy }, held] = await Promise.all([loadSettings(), loadHeld()]);
-  const release = hostsToRelease(held, policy, grants, now, originPattern);
+  const [{ policy, features }, held] = await Promise.all([loadSettings(), loadHeld()]);
+  const release = hostsToRelease(held, policy, grants, now, originPattern, features.ownTabs);
   // hostsToRelease holds `wildcard` back while any site is `needed` (see its doc comment in
   // policy.ts): in Chromium this remove() does not act on WILDCARD_PATTERNS by identity, it
   // revokes every host permission those two patterns cover, including a site's own that was
@@ -204,7 +204,14 @@ export function installGrants(): void {
   });
   // The policy changed (a site set to None, say): host access a grant held may be due back.
   browser.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes.policy) void settle();
+    if (area !== 'local') return;
+    if (changes.policy) void settle();
+    // The options page asked the browser for "all sites" when the person switched own tabs on (ADR
+    // 0034). Held from here, so switching it off gives the access back like the end of a grant does.
+    if (changes.features) {
+      const on = (changes.features.newValue as { ownTabs?: unknown } | undefined)?.ownTabs === true;
+      void (on ? holdHosts({ wildcard: true }) : settle());
+    }
   });
   void settle();
 }

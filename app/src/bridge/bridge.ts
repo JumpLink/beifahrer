@@ -553,7 +553,8 @@ export function resolveBrowser<C extends BrowserConnection>(
         (gone ? goneSentence(gone) : '') +
         'The person needs the extension installed and ' +
         'paired (`beifahrer token`), the browser open, and this session not disconnected in the popup. ' +
-        'A session that just started is found within a few seconds.',
+        'A session that just started is found within a few seconds.' +
+        (gone?.by === 'person' ? '' : ' If the browser is not running, browser_start opens it.'),
     });
   }
   if (!browser) {
