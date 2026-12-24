@@ -33,8 +33,11 @@ msgstr "Fügt den Seiten-Agenten ein, der eine Seite liest und darauf handelt, e
 msgid "Opens an empty offscreen document that reads the browser's light/dark colour scheme, so the toolbar icon matches it."
 msgstr "Öffnet ein leeres Offscreen-Dokument, das das helle/dunkle Farbschema des Browsers liest, damit das Symbolleistensymbol dazu passt."
 
-msgid "Optional. Lists network requests of a tab so the agent can see why a button did nothing; requested only when the person switches it on."
-msgstr "Optional. Listet Netzwerkanfragen eines Tabs auf, damit der Agent sieht, warum eine Schaltfläche nichts tat; wird nur angefragt, wenn die Person es einschaltet."
+msgid "Optional. Lists network requests of a tab so the agent can see why a button did nothing, and notices a site's HTTP sign-in dialog; each use has its own switch, and the permission is requested only when the person turns one on."
+msgstr "Optional. Listet Netzwerkanfragen eines Tabs auf, damit der Agent sieht, warum eine Schaltfläche nichts tat, und erkennt den HTTP-Anmeldedialog einer Website; beides hat einen eigenen Schalter, und die Berechtigung wird nur angefragt, wenn die Person einen davon einschaltet."
+
+msgid "Optional. Lets the agent answer a site's HTTP Basic or Digest sign-in dialog with a user name and password the person gave it. Requested only when the person switches this feature on; every sign-in is confirmed by the person, and the password is not stored."
+msgstr "Optional. Lässt den Agenten den HTTP-Anmeldedialog (Basic oder Digest) einer Website mit Benutzername und Passwort beantworten, die die Person ihm gegeben hat. Wird nur angefragt, wenn die Person die Funktion einschaltet; jede Anmeldung bestätigt die Person, und das Passwort wird nicht gespeichert."
 
 msgid "Optional. Captures a page as a file for the agent; requested only when the person switches it on, and used only for that capture."
 msgstr "Optional. Speichert eine Seite als Datei für den Agenten; wird nur angefragt, wenn die Person es einschaltet, und nur für diese Aufnahme genutzt."
