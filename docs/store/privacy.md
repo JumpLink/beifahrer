@@ -109,8 +109,8 @@ on your computer as transmission, and the page content, addresses and actions yo
 to the Beifahrer app and on to the agent you connected. So the Firefox manifest declares
 `data_collection_permissions` with `websiteContent`, `websiteActivity` and `browsingActivity` as
 required (that is what the add-on is for), and `authenticationInfo` as optional (one-time codes you
-relay, only with their switch on). Firefox shows this when you install. The only channel is still the
-loopback socket, and the app it reaches is the one you started.
+relay and browser sign-ins you hand over, each only with its switch on). Firefox shows this when you
+install. The only channel is still the loopback socket, and the app it reaches is the one you started.
 
 ## 5. Where your data lives
 
@@ -201,6 +201,7 @@ on, and the switch stays off if you say no.
 | `webRequest` | **See page requests** — a log of what a page requested, with timings. Off by default. | `extension/entrypoints/options/main.ts:203` | a request log of everything your browser does is a browsing history with timestamps, and unlike a host permission it **cannot** be narrowed to one site — there is no per-origin form of it (`extension/manifest.ts:29-38`, `packages/core/src/features.ts:101-105`) |
 | `<all_urls>` | **Screenshots** — the browser's `captureVisibleTab` accepts nothing narrower, and Firefox does not even define it without the grant. Off by default. | `extension/entrypoints/options/main.ts:172` | the browser's own API has no narrower form (`extension/manifest.ts:21-23`, checked per call at `extension/src/handlers.ts:1039`) |
 | `http://*/*` + `https://*/*` | **Saved sessions and tab management** — saving, restoring, sorting, pinning, closing, grouping windows and tabs. Off by default. | `extension/entrypoints/popup/main.ts:202` | a session is a list of your tabs, so this is your browsing history; it belongs behind a switch you set, not in the install prompt |
+| `webRequest` + `webRequestAuthProvider` (Firefox: `webRequestBlocking`) | **Answer a browser sign-in dialog** with a user name and password you gave the agent. Off by default; every sign-in opens a window, and the password is not stored. | `extension/entrypoints/options/main.ts` | it is a grant over every site, not one, so it is optional and behind its own switch ([ADR 0033](../adr/0033-browser-sign-in-dialog.md)) |
 | `downloads` | **Take hidden downloads** — see a download the page starts out of sight and remove the browser's copy once the agent has the bytes. Off by default; the permission is asked for in the same click and only listened to while a capture runs. | `extension/src/saves.ts`; `extension/entrypoints/options/main.ts` | the permission can list and erase downloads, so it is optional, its own switch, and never used outside a capture ([ADR 0019](../adr/0019-capture-a-download-the-page-starts-out-of-sight.md)) |
 | `webRequest` + `script` feature | **Running the agent's own script in a page** — off by default, needs the `write` level, and **always** asks, showing you the whole script | `extension/entrypoints/confirm/main.ts:134`; `packages/core/src/policy.ts:219` | a script is code you have not read running in a page you are logged into; it gets its own switch, and no setting can silence it ([ADR 0012](../adr/0012-running-the-agents-own-script-in-the-page.md)) |
 
@@ -221,7 +222,8 @@ The remaining declared permissions need no prompt and touch no site by themselve
   (ADR 0020).
 - It does not fill a password field: the page agent refuses the call by name
   (`extension/entrypoints/page-agent.ts:830-836` for a fill, `extension/entrypoints/page-agent.ts:943-949`
-  for a typed key press).
+  for a typed key press). The browser's own sign-in dialog is no page field: Beifahrer answers it only
+  with its switch on, and only after you confirmed that sign-in (ADR 0033).
 - It does not run code in a page's own JavaScript world. A Manifest V3 content script cannot compile
   a string into code at all, so `page_evaluate` answers `unsupported` on Chromium and Safari. It
   also answers `unsupported` in the Firefox build listed on AMO, which contains no code that runs a

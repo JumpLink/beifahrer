@@ -44,6 +44,7 @@ import bridge from './unit/bridge/bridge.test.ts';
 import configDir from './unit/bridge/config-dir.test.ts';
 import bridgeDesktop from './unit/bridge/desktop.test.ts';
 import extensionManifest from './unit/extension/manifest.test.ts';
+import extensionStoreListing from './unit/extension/store-listing.test.ts';
 import extensionQr from './unit/extension/qr.test.ts';
 import extensionIconLooks from './unit/extension/icon-looks.test.ts';
 import extensionIconNames from './unit/extension/icon-names.test.ts';
@@ -145,6 +146,7 @@ run({
   bridgeDesktop,
   configDir,
   extensionManifest,
+  extensionStoreListing,
   extensionQr,
   extensionIconLooks,
   extensionIconNames,

@@ -231,8 +231,10 @@ jobs:
       - name: One product version
         run: node tools/version.mjs check
 
-      # The store listings are derived from the metainfo and `gjsify.webext.listing`; a permission
-      # without a justification or a string without a German translation fails here, not at review.
+      # The store listings are derived from the metainfo and `gjsify.webext.listing`; an empty
+      # justification or a string without a German translation fails here, not at review. This never
+      # reads the manifest: that every permission HAS a justification is a unit test
+      # (app/tests/unit/extension/store-listing.test.ts).
       - name: Store listing
         run: gjsify webext listing --check
 
